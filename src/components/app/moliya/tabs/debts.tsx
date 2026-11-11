@@ -89,7 +89,7 @@ export function DebtsTab({ filter, onFilter }: { filter: DebtType; onFilter: (f:
         <div className="px-6 py-10 text-center">
           <span className="mx-auto grid size-14 place-items-center rounded-full bg-subtle text-faint"><Users className="size-6" /></span>
           <p className="mt-3 text-[17px] font-semibold">{filter === "LENT" ? "Sizga qarzdorlar yo'q" : "Siz qarzdor emassiz"}</p>
-          <p className="mx-auto mt-1 max-w-[260px] text-[14px] leading-relaxed text-muted">Qarz berganingiz yoki olganingizni yozib qo&apos;ying — muddatida eslatamiz.</p>
+          <p className="mx-auto mt-1 max-w-[260px] text-[14px] leading-relaxed text-muted">Qarz bersangiz yoki olsangiz, yozib qo&apos;ying. Muddati kelganda eslatamiz.</p>
         </div>
       ) : active.length > 0 ? (
         <List className="mt-2.5">{active.map((d) => <DebtRow key={d.id} d={d} onOpen={() => openDebt(d.id)} />)}</List>
@@ -188,7 +188,7 @@ export function DebtSheet({ state }: { state: SheetState }) {
           {!d.settledAt && d.paidAmount > 0 && (
             <>
               <span className="mt-3 block h-2 overflow-hidden rounded-full bg-subtle"><span className="block h-full rounded-full transition-[width] duration-300" style={{ width: `${(d.paidAmount / d.amount) * 100}%`, background: meta.color }} /></span>
-              <p className="mt-1.5 text-[13px] text-muted">Jami {formatMoney(d.amount, d.currency)} — {formatMoney(d.paidAmount, d.currency)} qaytarildi</p>
+              <p className="mt-1.5 text-[13px] text-muted">Jami {formatMoney(d.amount, d.currency)}, shundan {formatMoney(d.paidAmount, d.currency)} qaytarildi</p>
             </>
           )}
           {d.note && <p className="mt-3 rounded-[16px] bg-subtle px-3.5 py-2.5 text-[15px] leading-snug">{d.note}</p>}
@@ -247,7 +247,7 @@ export function DebtSheet({ state }: { state: SheetState }) {
       <ConfirmDialog
         open={confirm}
         title="Qarzni o'chirish"
-        description={`"${d.counterparty} — ${formatMoney(d.amount, d.currency)}" o'chiriladi. Bu amalni qaytarib bo'lmaydi.`}
+        description={`"${d.counterparty}, ${formatMoney(d.amount, d.currency)}" o'chiriladi. Bu amalni qaytarib bo'lmaydi.`}
         confirmLabel="O'chirish"
         destructive
         onClose={() => setConfirm(false)}

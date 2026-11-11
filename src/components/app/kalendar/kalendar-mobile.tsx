@@ -323,7 +323,7 @@ function DayList({ date, today, list, onOpen, onToggle, onAdd, onClear }: { date
       </LayoutGroup>
       <Glide>
       <button type="button" onClick={onAdd} className="mt-2 flex h-11 w-full items-center justify-center gap-1.5 rounded-[18px] border border-dashed border-border text-[14px] font-medium text-muted">
-        <Plus className="size-4" /> {list.length ? "Shu kunga qo'shish" : "Bu kun bo'sh — reja qo'shish"}
+        <Plus className="size-4" /> {list.length ? "Shu kunga qo'shish" : "Bu kun bo'sh, reja qo'shish"}
       </button>
       </Glide>
     </>

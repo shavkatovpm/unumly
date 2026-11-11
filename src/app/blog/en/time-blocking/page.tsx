@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 const FAQ: QA[] = [
   {
     q: "Is time blocking the same as using Google Calendar?",
-    a: "No. Google Calendar is one tool; time blocking is the method. A calendar usually holds meetings. With time blocking every piece of work — writing a report, coding, reading — goes in too, as if it were a meeting.",
+    a: "No. Google Calendar is one tool; time blocking is the method. A calendar usually holds meetings. With time blocking, every piece of work goes in too (writing a report, coding, reading), as if it were a meeting.",
   },
   {
     q: "How long should a block be?",
@@ -46,11 +46,11 @@ const FAQ: QA[] = [
   },
   {
     q: "Who is time blocking wrong for?",
-    a: "People whose day is made of unpredictable incoming work — support agents, doctors on call. There a \"protected block\" format works better: only breaks and rest are scheduled, the rest of the day stays reactive.",
+    a: "People whose day is made of unpredictable incoming work, like support agents or doctors on call. There a \"protected block\" format works better: only breaks and rest are scheduled, the rest of the day stays reactive.",
   },
   {
     q: "What do I do when a meeting appears out of nowhere?",
-    a: "Rearrange the blocks, but do not throw away the plan. If one block slips the others shift after it, and the calendar shows you that. If two or three blocks slip in a day, write down the reasons that evening — that is the raw material for tuning the system.",
+    a: "Rearrange the blocks, but do not throw away the plan. If one block slips the others shift after it, and the calendar shows you that. If two or three blocks slip in a day, write down the reasons that evening. Those notes are what you use to tune the system.",
   },
   {
     q: "Can I combine time blocking and Pomodoro?",
@@ -97,7 +97,7 @@ export default function Page() {
           Time blocking is a planning technique that splits the day into time
           blocks. Every task enters the calendar the way a meeting does, with a
           start and an end. The reason is simple: a task with no assigned time has
-          no protection — it slides through the day and often never happens.
+          no protection. It slides through the day and often never happens.
         </p>
         <p className="mt-3 text-muted">
           The technique was widely popularised by Cal Newport, author of{" "}
@@ -119,20 +119,20 @@ export default function Page() {
       <Section title="Which work suits it">
         <ul className="space-y-2 text-muted">
           <li>
-            <strong className="text-foreground">Deep work</strong> — coding,
+            <strong className="text-foreground">Deep work</strong>: coding,
             writing, design, studying. Blocks of 90-120 minutes are ideal.
           </li>
           <li>
-            <strong className="text-foreground">Meetings</strong> — with a clear
+            <strong className="text-foreground">Meetings</strong>: with a clear
             start and end.
           </li>
           <li>
-            <strong className="text-foreground">Email and messages</strong> — once
+            <strong className="text-foreground">Email and messages</strong>: once
             or twice a day inside a 30-minute block. Notifications stay off the
             rest of the time.
           </li>
           <li>
-            <strong className="text-foreground">Exercise, meals, rest</strong> —
+            <strong className="text-foreground">Exercise, meals, rest</strong>:
             it feels unnecessary to schedule these, but without the blocks the day
             fills with something else.
           </li>

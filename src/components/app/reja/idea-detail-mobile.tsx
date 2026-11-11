@@ -186,7 +186,7 @@ function Body({ idea, categories, onClose, onPatch, onToggleDone, onDelete, onSc
             <MonoTile icon={Timer} label="Davomiylik" value={duration ? durLabel(duration) : undefined} filled={!!duration} onClick={() => setPicker("duration")} />
           </div>
           <p className="mt-2.5 px-0.5 text-[12.5px] leading-relaxed text-faint">
-            {date ? `${formatUzDate(fromDateInputValue(date))} — reja shu kunga o'tadi va Bugun, Agenda, Kalendarda ko'rinadi.` : "Sana qo'yilsa, reja ro'yxatdan chiqib, o'sha kunning vazifasiga aylanadi."}
+            {date ? `${formatUzDate(fromDateInputValue(date))}. Reja shu kunga o'tadi va Bugun, Agenda, Kalendarda ko'rinadi.` : "Sana qo'yilsa, reja ro'yxatdan chiqib, o'sha kunning vazifasiga aylanadi."}
           </p>
           {date && (
             <button type="button" disabled={timePast} onClick={schedule} className="mt-3 flex h-[52px] w-full items-center justify-center gap-2 rounded-[22px] bg-accent text-[15.5px] font-bold text-accent-ink disabled:bg-subtle disabled:text-faint">

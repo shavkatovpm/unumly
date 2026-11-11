@@ -588,7 +588,7 @@ function HabitsTab({ cats, habits, archived, logs, onOpen, onAdd, onAddCat, onEd
         {cats.map((c) => {
           const on = cur === c.id;
           return (
-            <button key={c.id} type="button" onClick={() => (on ? setMenu(c.id) : setSel(c.id))} aria-label={on ? `${c.label} — amallar` : c.label} className={cn(tabCls(on), "pl-3", on && "pr-3")}>
+            <button key={c.id} type="button" onClick={() => (on ? setMenu(c.id) : setSel(c.id))} aria-label={on ? `${c.label}: amallar` : c.label} className={cn(tabCls(on), "pl-3", on && "pr-3")}>
               <CategoryIcon k={c.icon} className="size-4" /> {c.label}
               <span className={cn("tabular-nums", on ? "opacity-70" : "text-faint")}>{habits.filter((h) => h.categoryId === c.id).length}</span>
               {on && <ChevronDown className="-ml-0.5 size-3.5 opacity-70" strokeWidth={2.6} />}
@@ -602,7 +602,7 @@ function HabitsTab({ cats, habits, archived, logs, onOpen, onAdd, onAddCat, onEd
 
       {items.length === 0 ? (
         <div className="mt-3">
-          <EmptyCard icon={Repeat} title="Hali odat yo'q" text="Kichik, har kungi odatdan boshlang — masalan, suv ichish." action={
+          <EmptyCard icon={Repeat} title="Hali odat yo'q" text="Kichik, har kungi odatdan boshlang. Masalan, suv ichish." action={
             <button type="button" onClick={() => onAdd(cur === "all" ? undefined : cur)} className="inline-flex h-11 items-center gap-1.5 rounded-full bg-accent px-5 text-[14px] font-semibold text-accent-ink"><Plus className="size-4" strokeWidth={2.6} /> Odat qo&apos;shish</button>
           } />
         </div>
@@ -833,7 +833,7 @@ function HabitDetailBody({ habit, cats, plans, logs, onClose, onToggle, onSave, 
             const dn = doneOn(logs, habit, d);
             const isToday = iso(d) === TODAY_ISO;
             return (
-              <button key={iso(d)} type="button" disabled={fut || archived} onClick={() => onToggle(d)} aria-label={`${UZ_DAYS_LONG[d.getDay()]} — ${dn ? "bajarilgan" : "belgilash"}`} className="flex flex-col items-center gap-1 py-1 disabled:opacity-35">
+              <button key={iso(d)} type="button" disabled={fut || archived} onClick={() => onToggle(d)} aria-label={`${UZ_DAYS_LONG[d.getDay()]}: ${dn ? "bajarilgan" : "belgilash"}`} className="flex flex-col items-center gap-1 py-1 disabled:opacity-35">
                 <span className={cn("text-[11px] font-semibold", isToday ? "text-foreground" : "text-faint")}>{UZ_DAYS_SHORT[d.getDay()]}</span>
                 <span className={cn(
                   "grid size-9 place-items-center rounded-full text-[13px] font-semibold tabular-nums transition-colors",

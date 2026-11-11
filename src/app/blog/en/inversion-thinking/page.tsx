@@ -64,7 +64,7 @@ const STEPS: Step[] = [
 const FAQ: QA[] = [
   {
     q: "What is inversion thinking?",
-    a: "Inversion thinking means solving a problem from its end — the failure side. Instead of asking \"how do I achieve this?\", you ask \"what would stop me from achieving this?\", list the answers, and start the plan by removing that list.",
+    a: "Inversion thinking means solving a problem from the other end, starting with how it could fail. Instead of asking \"how do I achieve this?\", you ask \"what would stop me from achieving this?\", list the answers, and start the plan by removing that list.",
   },
   {
     q: "How is inversion different from pessimism?",
@@ -80,11 +80,11 @@ const FAQ: QA[] = [
   },
   {
     q: "When should you not use inversion?",
-    a: "During idea generation and at the start of creative work — a list of constraints arrives too early and shuts down thinking. Also, once a list grows past fifteen or twenty items it stops being a plan and becomes anxiety. Keep the three to five that matter.",
+    a: "During idea generation and at the start of creative work, when a list of constraints arrives too early and shuts down thinking. Also, once a list grows past fifteen or twenty items it stops being a plan and becomes anxiety. Keep the three to five that matter.",
   },
   {
     q: "What about causes outside my control?",
-    a: "Mark them separately. Those get a fallback rather than a counter-action: \"internet goes down — an offline version of the work\", \"client delays — a second source of tasks\". That still closes the item.",
+    a: "Mark them separately. Those get a fallback rather than a counter-action: \"internet goes down: an offline version of the work\", \"client delays: a second source of tasks\". That still closes the item.",
   },
   {
     q: "How do I fit inversion into a daily plan?",
@@ -108,7 +108,7 @@ export default function Page() {
           thinking looks for the reasons you will miss a goal instead of the path
           to reaching it. Rather than &quot;how do I succeed?&quot;, you ask
           &quot;what will take me down?&quot;. The second question returns a short,
-          concrete list — and the first part of your plan is removing it.
+          concrete list, and removing it becomes the first part of your plan.
         </>
       }
       faq={FAQ}
@@ -123,7 +123,7 @@ export default function Page() {
       cta={{
         eyebrow: "Start",
         title: "Write your failure list today",
-        text: "Pick one goal, write down three things that would break it, and add one task against each. Start in the bot or on the web — whichever is closer.",
+        text: "Pick one goal, write down three things that would break it, and add one task against each. Start in the bot or on the web, whichever is handier.",
         botLabel: "Open in Telegram bot",
         siteLabel: "Open on the web",
         siteHref: "/bugun",
@@ -138,7 +138,7 @@ export default function Page() {
         <p className="mt-3 text-muted">
           The logic is simple: a recipe for success is hard to find, while the
           causes of failure are easier and more precise to name. There is never
-          one correct road — there are dozens. But the things that knock you off
+          just one correct road; there are dozens. But the things that knock you off
           the road usually fit on one hand.
         </p>
         <p className="mt-3 text-muted">
@@ -169,7 +169,7 @@ export default function Page() {
         <p className="text-muted">
           A positive question produces many vague answers. The inverted question
           produces a short, specific list. And removing a list is practical work
-          — you can start on it today.
+          you can start today.
         </p>
         <p className="mt-3 text-muted">
           &quot;How do I save money?&quot; leads to hundreds of pieces of advice:
@@ -205,8 +205,8 @@ export default function Page() {
         </p>
         <p className="mt-3 text-muted">
           The list is a starting point, not a conclusion. If nothing on your page
-          has a counter-action next to it, you are not inverting — you are
-          worrying. The test is easy: after reading the list, do you have a
+          has a counter-action next to it, you are not inverting, you are
+          just worrying. The test is easy: after reading the list, do you have a
           specific thing to do tomorrow?
         </p>
       </Section>
@@ -269,7 +269,7 @@ export default function Page() {
           The last row has a team name:{" "}
           <strong className="text-foreground">the premortem</strong>. Before a
           project starts, the team sits down and answers &quot;imagine this
-          failed completely — why?&quot; (method described at{" "}
+          failed completely. Why?&quot; (method described at{" "}
           <a
             href="https://hbr.org/2007/09/performing-a-project-premortem"
             rel="noopener nofollow"
@@ -289,19 +289,19 @@ export default function Page() {
         </p>
         <ul className="mt-3 space-y-3 text-muted">
           <li>
-            <strong className="text-foreground">Early idea stage</strong> — when
+            <strong className="text-foreground">Early idea stage</strong>: when
             you are still inventing something, a constraint list arrives too soon
             and smothers it. Write the idea down first, invert afterwards.
           </li>
           <li>
-            <strong className="text-foreground">Long lists</strong> — twenty
+            <strong className="text-foreground">Long lists</strong>: twenty
             causes is anxiety, not a plan. Keep the three to five most likely and
             most damaging.
           </li>
           <li>
-            <strong className="text-foreground">Lists without actions</strong> — a
+            <strong className="text-foreground">Lists without actions</strong>: a
             cause with no counter-action just sits there and drains motivation.
-            One item, one task — do not break that rule.
+            One item, one task. Do not break that rule.
           </li>
         </ul>
       </Section>
@@ -322,7 +322,7 @@ export default function Page() {
             Maqsad
           </Link>{" "}
           (goals), and the steps under it are not vague intentions but
-          counter-actions — &quot;move the buffer out on payday&quot;, &quot;shift
+          counter-actions such as &quot;move the buffer out on payday&quot;, &quot;shift
           training to 07:00&quot;. They appear in{" "}
           <Link href="/bugun" className={A}>
             Bugun
@@ -336,8 +336,8 @@ export default function Page() {
             Loyiha
           </Link>{" "}
           (projects) and keep the premortem there. The interface is in Uzbek for
-          now, but the sections are simple: Bugun — today, Maqsad — goals,
-          Kalendar — calendar.
+          now, but the sections are simple: Bugun means today, Maqsad means goals,
+          Kalendar means calendar.
         </p>
         <p className="mt-3 text-muted">
           Inversion sits on top of normal planning rather than replacing it. Once

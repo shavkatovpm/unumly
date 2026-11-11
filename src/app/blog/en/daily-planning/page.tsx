@@ -44,7 +44,7 @@ const STEPS: Step[] = [
   },
   {
     name: "Get the tasks out of your head",
-    text: "Open your list and add everything on your mind, including the small things. Order does not matter yet — what matters is that nothing stays in memory.",
+    text: "Open your list and add everything on your mind, including the small things. Don't worry about order yet. The point is to get everything out of your head.",
   },
   {
     name: "Set priorities",
@@ -178,7 +178,7 @@ export default function Page() {
           (today), adding a task asks for its priority and time right away. When
           the time comes, the Telegram bot sends a reminder and you can close the
           task with the &quot;Bajardim&quot; (done) button inside the chat. Step
-          five — the evening review — then happens gradually across the day.
+          five, the evening review, ends up happening bit by bit through the day.
         </p>
         <p className="mt-3 text-muted">
           If your days keep falling apart, two more pieces help:{" "}

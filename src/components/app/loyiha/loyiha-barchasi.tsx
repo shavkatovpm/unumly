@@ -67,7 +67,7 @@ export function LoyihaBarchasi() {
           </span>
           <p className="mt-4 text-[15px] font-medium text-foreground">Hali loyiha yo&apos;q</p>
           <p className="mx-auto mt-1.5 max-w-xs text-[13px] leading-relaxed text-muted">
-            Instagram mavzulari, TZ hujjatlar, tasklar jadvali — har biri uchun
+            Instagram mavzulari, TZ hujjatlar, tasklar jadvali: har biri uchun
             alohida loyiha oching.
           </p>
           <button

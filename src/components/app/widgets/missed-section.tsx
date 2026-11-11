@@ -144,7 +144,7 @@ function MissedRow({
           type="button"
           onClick={handleToggle}
           aria-label={pendingDone ? "Bekor qilish" : "Bajarildi"}
-          title="Bajardim — belgilash esdan chiqqan bo'lsa"
+          title="Bajarganman, faqat belgilashni unutibman"
           className="group/check mt-px shrink-0 cursor-pointer"
         >
           <span
@@ -192,7 +192,7 @@ function MissedRow({
           onClick={() => onDefer(plan.id)}
           title={
             blocked
-              ? `${DEFER_LIMIT} marta ko'chirilgan — endi ko'chirib bo'lmaydi. Bajaring yoki "Kerak emas ekan" deng.`
+              ? `${DEFER_LIMIT} marta ko'chirildi, endi ko'chirib bo'lmaydi. Bajaring yoki "Kerak emas ekan" ni bosing.`
               : undefined
           }
           className={cn(
@@ -217,7 +217,7 @@ function MissedRow({
 
       {blocked && (
         <p className="mt-1.5 pl-[31px] text-[10.5px] text-warning">
-          {DEFER_LIMIT} marta ko&apos;chirilgan — bugun bajaring yoki kerak emas deb belgilang.
+          {DEFER_LIMIT} marta ko&apos;chirildi. Bugun bajaring yoki kerak emas deb belgilang.
         </p>
       )}
     </li>

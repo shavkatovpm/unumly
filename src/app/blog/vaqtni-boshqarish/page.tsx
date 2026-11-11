@@ -41,11 +41,11 @@ export const metadata: Metadata = {
 const STEPS: Step[] = [
   {
     name: "Hamma ishni bitta joyga yozib oling",
-    text: "Boshda rejalashtirish emas — bo'shatish. Miyangizdagi barcha vazifalarni, «keyin qilaman» deganlaringizni bitta ro'yxatga tushiring. Yodda saqlash kuch talab qiladi; qog'ozga yoki ilovaga chiqargan vazifa boshni bo'shatadi.",
+    text: "Avval rejalashtirmaysiz, boshni bo'shatasiz. Xayolingizdagi barcha vazifalarni, «keyin qilaman» deganlaringizni bitta ro'yxatga yozing. Hammasini eslab yurish kuch talab qiladi, qog'ozga yoki ilovaga yozilgan vazifa esa boshni yengillatadi.",
   },
   {
     name: "Har bir vazifaga «nima natija?» degan savolni bering",
-    text: "«Loyiha ustida ishlash» — bu vazifa emas, mavzu. «Taqdimotning birinchi 3 slaydini yozish» — mana bu vazifa. Aniq, tugaydigan va belgilash mumkin bo'lgan ishlarga bo'ling.",
+    text: "«Loyiha ustida ishlash» vazifa emas, mavzu. «Taqdimotning birinchi 3 slaydini yozish» esa vazifa. Ishlarni aniq, tugaydigan va belgilab qo'ysa bo'ladigan qismlarga bo'ling.",
   },
   {
     name: "Muhimni shoshilinchdan ajrating",
@@ -53,57 +53,57 @@ const STEPS: Step[] = [
   },
   {
     name: "Kuniga 3 ta asosiy vazifa tanlang",
-    text: "Uzun ro'yxat ruhni tushiradi. Ertalab faqat 3 ta eng muhim ishni belgilang — kun shulardan iborat. Qolgani bajarilsa — bonus. Bu kichik chegara aslida ko'proq ish bitirishga olib keladi.",
+    text: "Uzun ro'yxat ruhni tushiradi. Ertalab faqat 3 ta eng muhim ishni belgilang, kuningiz shulardan iborat bo'ladi. Qolgani bajarilsa, bu bonus. Shu kichik chegara tufayli aslida ko'proq ish bitadi.",
   },
   {
     name: "Vazifalarga kun davomida vaqt ajrating",
-    text: "«Bugun qachondir qilaman» degan ish ko'pincha qilinmaydi. Har vazifaga kalendarda aniq vaqt bo'ling — masalan, 10:00–11:00 hisobot. Bu usul time blocking deyiladi va e'tiborni bitta ishga qaratadi.",
+    text: "«Bugun qachondir qilaman» degan ish ko'pincha qilinmaydi. Har vazifaga kalendarda aniq vaqt ajrating, masalan, 10:00–11:00 hisobot. Bu usul time blocking deyiladi va e'tiborni bitta ishga qaratadi.",
   },
   {
     name: "Bitta ish bilan ishlang, telefonni uzoqlashtiring",
-    text: "Bir vaqtda bir necha ishni qilish (multitasking) samaradorlikni oshirmaydi, balki har safar diqqatni qaytadan yig'ishga vaqt ketadi. Bildirishnomalarni o'chiring, telefonni boshqa xonaga qo'ying.",
+    text: "Bir vaqtda bir necha ishni qilish (multitasking) samaradorlikni oshirmaydi: har safar diqqatni qaytadan yig'ishga vaqt ketadi. Bildirishnomalarni o'chiring, telefonni boshqa xonaga qo'ying.",
   },
   {
     name: "Kun oxirida 5 daqiqa sharhlang",
-    text: "Nima bitdi, nima qoldi, nega qoldi? Bu qisqa sharh ertangi kunni rejalashtirishni osonlashtiradi va vaqtingiz qayerga ketayotganini ko'rsatadi. Vaqtni boshqarish — bir martalik harakat emas, takrorlanadigan odat.",
+    text: "Nima bitdi, nima qoldi, nega qoldi? Bu qisqa sharh ertangi kunni rejalashtirishni osonlashtiradi va vaqtingiz qayerga ketayotganini ko'rsatadi. Vaqtni boshqarish bir martalik ish emas, har kungi odat.",
   },
 ];
 
 const MISTAKES = [
   {
     title: "Hammasini bir kunga tiqish",
-    text: "10 soatlik ishni 8 soatlik kunga rejalashtirish — kechikishning kafolati. Kam rejalang, bajaring, keyin qo'shing.",
+    text: "10 soatlik ishni 8 soatlik kunga sig'dirmoqchi bo'lsangiz, albatta kechikasiz. Kamroq rejalang, bajaring, keyin qo'shing.",
   },
   {
     title: "Dam olishni rejaga kiritmaslik",
-    text: "Tanaffussiz kun samaradorlikni oshirmaydi. Damni ham vazifa kabi belgilang — aks holda u baribir o'g'rincha vaqt sifatida keladi.",
+    text: "Tanaffussiz kun samaradorlikni oshirmaydi. Dam olishni ham vazifa kabi belgilang, aks holda u baribir ish vaqtidan o'g'irlanadi.",
   },
   {
     title: "Mukammal tizim qidirish",
-    text: "Eng to'g'ri ilova yoki uslubni izlab haftalar ketadi. Oddiy ro'yxatdan boshlang; tizim ishlatgan sari shakllanadi.",
+    text: "Eng zo'r ilova yoki uslubni izlab haftalar o'tib ketadi. Oddiy ro'yxatdan boshlang, tizim ishlatgan sari o'zi shakllanadi.",
   },
 ];
 
 const FAQ: QA[] = [
   {
     q: "Vaqtni boshqarish nima?",
-    a: "Vaqtni boshqarish — vaqtingizni qaysi ishlarga sarflashni ongli ravishda rejalashtirish va nazorat qilish ko'nikmasi. Maqsad — ko'proq ishlash emas, balki muhim ishlarni o'z vaqtida bajarish va keraksiz shoshilinchlikni kamaytirish.",
+    a: "Vaqtni boshqarish bu vaqtingizni qaysi ishlarga sarflashni o'ylab rejalashtirish va nazorat qilish ko'nikmasi. Maqsad ko'proq ishlash emas, muhim ishlarni o'z vaqtida bajarish va ortiqcha shoshilishni kamaytirish.",
   },
   {
     q: "Vaqtni boshqarishni qayerdan boshlash kerak?",
-    a: "Eng oddiy qadam — barcha vazifalarni bitta ro'yxatga yozish. Keyin ulardan kuniga 3 ta eng muhimini tanlang va shularga vaqt ajrating. Murakkab tizimlar keyin keladi; boshda muhimi — ishlarni boshdan chiqarib, ko'rinadigan qilish.",
+    a: "Eng oddiy qadam: barcha vazifalarni bitta ro'yxatga yozing. Keyin ulardan kuniga 3 ta eng muhimini tanlang va shularga vaqt ajrating. Murakkab tizimlar keyinroq kerak bo'ladi. Boshida eng muhimi ishlarni xayoldan chiqarib, ko'z oldingizga qo'yish.",
   },
   {
     q: "Eng yaxshi vaqtni boshqarish usuli qaysi?",
-    a: "Hamma uchun yagona «eng yaxshi» usul yo'q. Boshlash qiyin bo'lsa — Pomodoro; kun tartibsiz bo'lsa — time blocking; ishlar ko'payib ketsa — Eisenhower matritsasi. Ko'pchilik ularni aralashtirib ishlatadi: kunni bloklarga bo'lib, ichida Pomodoro sessiyalari qiladi.",
+    a: "Hamma uchun yagona «eng yaxshi» usul yo'q. Boshlash qiyin bo'lsa, Pomodoro; kun tartibsiz bo'lsa, time blocking; ishlar ko'payib ketsa, Eisenhower matritsasi. Ko'pchilik ularni aralashtirib ishlatadi: kunni bloklarga bo'lib, ichida Pomodoro sessiyalari qiladi.",
   },
   {
     q: "Vaqtni boshqarish bilan ko'proq ishlash kerakmi?",
-    a: "Yo'q. Aksincha — yaxshi vaqtni boshqarish keraksiz ishlarni kamaytiradi va dam olishga ham joy qoldiradi. Maqsad band ko'rinish emas, balki muhim natijalarga erishish.",
+    a: "Yo'q, aksincha. Vaqtni to'g'ri boshqarsangiz, keraksiz ishlar kamayadi va dam olishga ham vaqt qoladi. Maqsad band ko'rinish emas, muhim natijaga erishish.",
   },
   {
     q: "To-do ro'yxati nega ishlamaydi?",
-    a: "Ko'pincha sabab — ro'yxat juda uzun va vazifalar noaniq («loyiha» kabi mavzular). Yechim: vazifalarni aniq, tugaydigan qadamlarga bo'ling va har biriga kalendarda vaqt ajrating. Vaqtsiz ro'yxat shunchaki istaklar to'plamiga aylanadi.",
+    a: "Ko'pincha ro'yxat juda uzun, vazifalar esa noaniq bo'ladi («loyiha» kabi mavzular). Yechim: vazifalarni aniq, tugaydigan qadamlarga bo'ling va har biriga kalendarda vaqt ajrating. Vaqtsiz ro'yxat shunchaki istaklar to'plamiga aylanadi.",
   },
   {
     q: "Talaba uchun vaqtni boshqarish boshqacha bo'ladimi?",
@@ -124,10 +124,10 @@ export default function Page() {
       answer={
         <>
           <strong className="text-foreground">Qisqa javob:</strong> Vaqtni
-          boshqarish — vaqtingizni qaysi ishlarga sarflashni ongli rejalashtirish
+          boshqarish bu vaqtingizni qaysi ishlarga sarflashni o&apos;ylab rejalashtirish
           ko&apos;nikmasi. Boshlash uchun barcha vazifalarni bitta ro&apos;yxatga
           yozing, kuniga 3 ta eng muhimini tanlang va har biriga kalendarda aniq
-          vaqt ajrating. Maqsad ko&apos;proq ishlash emas — muhim ishlarni
+          vaqt ajrating. Maqsad ko&apos;proq ishlash emas, muhim ishlarni
           o&apos;z vaqtida bajarish.
         </>
       }
@@ -143,7 +143,7 @@ export default function Page() {
       cta={{
         eyebrow: "Boshlash",
         title: "Vaqtingizni bugundan boshqaring",
-        text: "Birinchi qadam oddiy: bugungi 3 ta asosiy vazifani yozing. Buni bot yoki saytda boshlang — qaysi biri qulay bo'lsa.",
+        text: "Birinchi qadam oddiy: bugungi 3 ta asosiy vazifani yozing. Bot yoki saytda, qaysi biri qulay bo'lsa, o'shanda boshlang.",
         botLabel: "Telegram botda boshlash",
         siteLabel: "Saytda Bugunni ochish",
         siteHref: "/bugun",
@@ -151,15 +151,15 @@ export default function Page() {
     >
       <Section title="Vaqtni boshqarish nima?">
         <p className="text-muted">
-          Vaqtni boshqarish — bu vaqtingizni qaysi ishlarga sarflashni
+          Vaqtni boshqarish bu vaqtingizni qaysi ishlarga sarflashni
           rejalashtirish, tartibga solish va nazorat qilish ko&apos;nikmasi.
-          Oddiy qilib aytganda: kun cheklangan, ishlar esa ko&apos;p — shuning
-          uchun qaysi biriga, qachon va qancha vaqt berishni siz tanlaysiz.
+          Oddiy qilib aytganda, kun cheklangan, ishlar esa ko&apos;p. Shuning
+          uchun qaysi biriga, qachon va qancha vaqt berishni o&apos;zingiz tanlaysiz.
         </p>
         <p className="mt-3 text-muted">
-          Muhim nuqta: vaqtni boshqarish vaqtni «ko&apos;paytirish» emas.
-          Hammaning kuni 24 soat. Farq shundaki, bu 24 soatni ongli
-          taqsimlaysizmi yoki kun sizni o&apos;zi bilan olib ketadimi. Birinchi
+          Bir narsani yodda tuting: vaqtni boshqarish vaqtni «ko&apos;paytirish» emas.
+          Hammaning kuni 24 soat. Farqi shundaki, bu 24 soatni o&apos;zingiz
+          taqsimlaysizmi yoki kun sizni o&apos;z oqimiga solib ketadimi. Birinchi
           holatda muhim ishlar bajariladi, ikkinchisida esa kun oxirida «nima
           qildim?» degan savol qoladi.
         </p>
@@ -167,11 +167,11 @@ export default function Page() {
 
       <Section title="Vaqtni boshqarish nega muhim?">
         <p className="text-muted">
-          Men o&apos;zim ko&apos;p yillar «xotiramga ishonib» yashadim — hamma
-          ish boshda edi. Natija: tunda yodga tushgan vazifalar, esdan chiqqan
-          va&apos;dalar, doimiy ichki bezovtalik. Ishlarni yozib borishni
-          boshlaganimda eng katta o&apos;zgarish samaradorlikda emas, tinchlikda
-          bo&apos;ldi — bosh bo&apos;shadi.
+          Men o&apos;zim ko&apos;p yillar «xotiramga ishonib» yashadim, hamma
+          ish boshimda edi. Natijada tunda yodga tushgan vazifalar, esdan chiqqan
+          va&apos;dalar va doimiy ichki bezovtalik bo&apos;ldi. Ishlarni yozib borishni
+          boshlaganimda eng katta o&apos;zgarish samaradorlikda emas, xotirjamlikda
+          bo&apos;ldi: boshim yengil tortdi.
         </p>
         <p className="mt-3 text-muted">
           Yaxshi vaqtni boshqarish uchta narsani beradi:{" "}
@@ -189,21 +189,21 @@ export default function Page() {
 
       <Section title="Mashhur vaqtni boshqarish usullari">
         <p className="text-muted">
-          Usul — bu yuqoridagi qadamlarni amalga oshirishning aniq shakli. Boshda
-          bittasini tanlab, sinab ko&apos;ring; keyin o&apos;zingizga mosini
-          aralashtirasiz.
+          Usul bu yuqoridagi qadamlarni qo&apos;llashning aniq shakli. Avval
+          bittasini tanlab sinab ko&apos;ring, keyin o&apos;zingizga mosini
+          aralashtirib ishlatasiz.
         </p>
         <ul className="mt-3 space-y-3 text-muted">
           <li>
-            <strong className="text-foreground">Time blocking</strong> — kun soat
+            <strong className="text-foreground">Time blocking</strong>: kun soat
             bloklariga bo&apos;linadi, har blok bitta ishga ajratiladi. Batafsil:{" "}
             <Link href="/blog/time-blocking" className={A}>
-              time blocking — vaqt blok usuli
+              time blocking, ya&apos;ni vaqt bloklari usuli
             </Link>
             .
           </li>
           <li>
-            <strong className="text-foreground">Pomodoro</strong> — ish 25
+            <strong className="text-foreground">Pomodoro</strong>: ish 25
             daqiqalik fokus sessiyalariga bo&apos;linadi. Batafsil:{" "}
             <Link href="/blog/pomodoro-texnikasi" className={A}>
               Pomodoro texnikasi
@@ -211,7 +211,7 @@ export default function Page() {
             .
           </li>
           <li>
-            <strong className="text-foreground">Eisenhower matritsasi</strong> —
+            <strong className="text-foreground">Eisenhower matritsasi</strong>:
             ishlar «muhim/shoshilinch» bo&apos;yicha to&apos;rt katakka
             ajratiladi (manba:{" "}
             <a
@@ -225,7 +225,7 @@ export default function Page() {
             ).
           </li>
           <li>
-            <strong className="text-foreground">Kunlik reja</strong> — eng oddiy
+            <strong className="text-foreground">Kunlik reja</strong>: eng oddiy
             va asosiy usul: kunni 3–5 vazifaga bo&apos;lib boshlash. Batafsil:{" "}
             <Link href="/blog/kunlik-rejalashtirish" className={A}>
               kunlik rejalashtirish
@@ -242,8 +242,8 @@ export default function Page() {
             className={A}
           >
             Pareto tamoyili
-          </a>{" "}
-          — natijalarning katta qismi ozchilik ishlardan keladi. Vaqtni
+          </a>
+          : natijaning katta qismi ozgina ishdan keladi. Vaqtni
           boshqarishning mohiyati ham shu ozchilik muhim ishni topib, ularga
           ustunlik berishdir.
         </p>
@@ -253,15 +253,15 @@ export default function Page() {
         <ul className="space-y-3 text-muted">
           {MISTAKES.map((m) => (
             <li key={m.title}>
-              <strong className="text-foreground">{m.title}</strong> — {m.text}
+              <strong className="text-foreground">{m.title}.</strong> {m.text}
             </li>
           ))}
           <li>
             <strong className="text-foreground">
-              Vazifa hajmini noto&apos;g&apos;ri baholash
+              Vazifa hajmini noto&apos;g&apos;ri baholash.
             </strong>{" "}
-            — ish ajratilgan vaqtni to&apos;ldirib kengayadi. Shuning uchun har
-            ishga aniq, biroz kamroq vaqt belgilang — bu{" "}
+            Ish unga ajratilgan vaqtning hammasini egallaydi. Shuning uchun har
+            ishga aniq va biroz kamroq vaqt belgilang. Bu{" "}
             <a
               href="https://en.wikipedia.org/wiki/Parkinson%27s_law"
               rel="noopener nofollow"
@@ -336,8 +336,8 @@ export default function Page() {
         </p>
         <p className="mt-3 text-muted">
           Unumly shuningdek kunlik vazifalarni haftalik, oylik va yillik rejalar
-          bilan bog&apos;laydi — ya&apos;ni bugungi ish katta maqsadning bir
-          bo&apos;lagi ekanini ko&apos;rasiz. Mahsulot haqida batafsil:{" "}
+          bilan bog&apos;laydi, shunda bugungi ish katta maqsadning bir
+          bo&apos;lagi ekanini ko&apos;rib turasiz. Mahsulot haqida batafsil:{" "}
           <Link href="/haqida" className={A}>
             Unumly haqida
           </Link>

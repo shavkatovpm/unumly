@@ -62,7 +62,7 @@ export function DebtReminderRow({
           <span className="text-[11.5px] text-faint"> {borrowed ? "qaytarish" : "olish"}</span>
         </p>
         <p className="mt-0.5 text-[11px]" style={{ color: overdue ? accent : "var(--muted)" }}>
-          {overdue ? "Muddat o'tgan" : "Muddat — bugun/yaqin"} · qarz eslatmasi
+          {overdue ? "Muddat o'tgan" : "Muddati yaqin"} · qarz eslatmasi
         </p>
       </Link>
 

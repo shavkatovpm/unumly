@@ -694,8 +694,8 @@ function RootList({
             Bu yerda hali hech narsa yo&apos;q
           </p>
           <p className="mx-auto mt-2 max-w-xs text-[13px] leading-relaxed text-muted">
-            Mavzular ro&apos;yxati, TZ, checklist yoki jadval — birinchi sahifangizni
-            yarating va yozishni boshlang.
+            Mavzular ro&apos;yxati, TZ, checklist yoki jadval uchun birinchi
+            sahifangizni yarating va yozishni boshlang.
           </p>
           <button
             type="button"

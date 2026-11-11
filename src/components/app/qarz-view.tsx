@@ -81,7 +81,7 @@ export function QarzPanel() {
   );
 
   const confirmItems = useMemo(
-    () => debts.map((d) => ({ id: d.id, title: `${d.counterparty} — ${formatMoney(d.amount, d.currency)}` })),
+    () => debts.map((d) => ({ id: d.id, title: `${d.counterparty}, ${formatMoney(d.amount, d.currency)}` })),
     [debts]
   );
   const { askRemove, confirmEl } = useConfirmRemove(confirmItems, removeDebt, { itemLabel: "Qarzni" });

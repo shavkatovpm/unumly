@@ -57,7 +57,7 @@ const STEPS: Step[] = [
   },
   {
     name: "Give tasks a slot in the calendar",
-    text: "\"Sometime today\" usually means never. Give each task a specific window — 10:00-11:00 for the report, say. This is called time blocking and it keeps attention on one thing at a time.",
+    text: "\"Sometime today\" usually means never. Give each task a specific window, say 10:00-11:00 for the report. This is called time blocking and it keeps attention on one thing at a time.",
   },
   {
     name: "Work on one thing, put the phone away",
@@ -84,7 +84,7 @@ const FAQ: QA[] = [
   },
   {
     q: "Does time management mean working more?",
-    a: "No — usually the opposite. Good time management removes unnecessary work and leaves room for rest. The aim is meaningful results, not looking busy.",
+    a: "No, usually the opposite. Good time management removes unnecessary work and leaves room for rest. The aim is meaningful results, not looking busy.",
   },
   {
     q: "Why doesn't my to-do list work?",
@@ -112,7 +112,7 @@ export default function Page() {
           management is the skill of consciously deciding where your hours go. To
           start, write every task into one list, choose the three that matter most
           today, and give each of them a slot in the calendar. The goal is not to
-          work more — it is to get the important work done on time.
+          work more but to get the important work done on time.
         </>
       }
       faq={FAQ}
@@ -127,7 +127,7 @@ export default function Page() {
       cta={{
         eyebrow: "Start",
         title: "Take control of your time today",
-        text: "The first step is small: write down the three tasks that define today. Do it in the bot or on the web — whichever is closer.",
+        text: "The first step is small: write down the three tasks that define today. Do it in the bot or on the web, whichever is handier.",
         botLabel: "Open in Telegram bot",
         siteLabel: "Open on the web",
         siteHref: "/bugun",
@@ -152,7 +152,7 @@ export default function Page() {
         <p className="text-muted">
           For years I ran everything from memory. The result: tasks surfacing at
           night, forgotten promises, a permanent low-level unease. When I started
-          writing work down, the biggest change was not output — it was calm. My
+          writing work down, the biggest change was a sense of calm, more than output. My
           head emptied out.
         </p>
         <p className="mt-3 text-muted">
@@ -176,7 +176,7 @@ export default function Page() {
         </p>
         <ul className="mt-3 space-y-3 text-muted">
           <li>
-            <strong className="text-foreground">Time blocking</strong> — the day
+            <strong className="text-foreground">Time blocking</strong>: the day
             is split into hour blocks, each dedicated to one thing. Best for
             chaotic schedules. More:{" "}
             <Link href="/blog/en/time-blocking" className={A}>
@@ -185,7 +185,7 @@ export default function Page() {
             .
           </li>
           <li>
-            <strong className="text-foreground">Pomodoro</strong> — work is split
+            <strong className="text-foreground">Pomodoro</strong>: work is split
             into 25-minute focus sessions. Works well when starting is the hard
             part. More:{" "}
             <Link href="/blog/en/pomodoro-technique" className={A}>
@@ -194,7 +194,7 @@ export default function Page() {
             .
           </li>
           <li>
-            <strong className="text-foreground">Eisenhower matrix</strong> — work
+            <strong className="text-foreground">Eisenhower matrix</strong>: work
             is sorted into four important/urgent quadrants, which makes it obvious
             what to do and what to drop (see{" "}
             <a
@@ -208,7 +208,7 @@ export default function Page() {
             ).
           </li>
           <li>
-            <strong className="text-foreground">A daily plan</strong> — the
+            <strong className="text-foreground">A daily plan</strong>: the
             simplest and most fundamental one: start the day with three to five
             tasks. More:{" "}
             <Link href="/blog/en/daily-planning" className={A}>
@@ -226,8 +226,8 @@ export default function Page() {
             className={A}
           >
             Pareto principle
-          </a>{" "}
-          — most of the result comes from a minority of the work. Time management
+          </a>
+          , which says that most of the result comes from a minority of the work. Time management
           is largely about finding that minority and protecting it.
         </p>
       </Section>
@@ -235,22 +235,22 @@ export default function Page() {
       <Section title="Mistakes beginners make">
         <ul className="space-y-3 text-muted">
           <li>
-            <strong className="text-foreground">Overloading the day</strong> —
+            <strong className="text-foreground">Overloading the day</strong>:
             planning ten hours of work into an eight-hour day guarantees a
             backlog. Plan less, finish it, then add.
           </li>
           <li>
-            <strong className="text-foreground">Leaving rest out</strong> — a day
+            <strong className="text-foreground">Leaving rest out</strong>: a day
             without breaks is not more productive. Schedule rest like a task, or
             it arrives anyway, disguised as distraction.
           </li>
           <li>
-            <strong className="text-foreground">Hunting for a perfect system</strong>{" "}
-            — weeks disappear into choosing the right app. Start with a plain
+            <strong className="text-foreground">Hunting for a perfect system</strong>:{" "}
+            weeks disappear into choosing the right app. Start with a plain
             list; the system forms as you use it.
           </li>
           <li>
-            <strong className="text-foreground">Underestimating tasks</strong> —
+            <strong className="text-foreground">Underestimating tasks</strong>:
             work expands to fill the time allotted to it. That is{" "}
             <a
               href="https://en.wikipedia.org/wiki/Parkinson%27s_law"
@@ -319,7 +319,7 @@ export default function Page() {
             Kalendar
           </Link>{" "}
           you give them blocks. When a task is due, the Telegram bot sends a
-          reminder — the phone is in your hand anyway.
+          reminder to the phone that is already in your hand.
         </p>
         <p className="mt-3 text-muted">
           Unumly also links daily tasks to weekly, monthly and yearly plans, so

@@ -15,7 +15,7 @@ export function defaultListName(now: Date = new Date()): string {
   const m = UZ_MONTHS[tz.getUTCMonth()];
   const hh = String(tz.getUTCHours()).padStart(2, "0");
   const mm = String(tz.getUTCMinutes()).padStart(2, "0");
-  return `Ro'yhat — ${day}-${m} ${hh}:${mm}`;
+  return `Ro'yhat, ${day}-${m} ${hh}:${mm}`;
 }
 
 /** Qo'yilgan matnni narsalarga ajratadi; `- `, `•`, `1.`, `2)` boshlanishlari olib tashlanadi. */

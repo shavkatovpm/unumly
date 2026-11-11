@@ -964,7 +964,7 @@ function LeadChips({
           );
         })}
       </div>
-      {timeMissing && <p className="mt-2 text-[12.5px] text-faint">Vaqt belgilanmagan — eslatma yuborilmaydi</p>}
+      {timeMissing && <p className="mt-2 text-[12.5px] text-faint">Vaqt belgilanmagan, shuning uchun eslatma kelmaydi</p>}
     </div>
   );
 }
@@ -1009,9 +1009,9 @@ function LeadPicker({
         onClick={() => onOpenChange(!open)}
         title={
           noLeadRoom
-            ? "Vaqt yaqin — eslatma aynan belgilangan vaqtda keladi"
+            ? "Vaqt yaqin, eslatma aynan belgilangan vaqtda keladi"
             : timeMissing
-            ? "Vaqt belgilanmagan — eslatma yuborilmaydi"
+            ? "Vaqt belgilanmagan, shuning uchun eslatma kelmaydi"
             : "Bosib o'zgartiring"
         }
         className={cn(

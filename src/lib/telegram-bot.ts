@@ -34,7 +34,7 @@ export async function askForContact(chatId: number | string) {
   return sendMessage({
     chat_id: chatId,
     text:
-      "Salom! Unumly'ga kirish uchun telefon raqamingizni ulashing — bu sizga websaytda kod orqali login qilish imkonini beradi.\n\n" +
+      "Salom! Unumly'ga kirish uchun telefon raqamingizni ulashing. Shunda saytga kod orqali kira olasiz.\n\n" +
       "Pastdagi tugmani bosing 👇",
     reply_markup: {
       keyboard: [
@@ -104,7 +104,7 @@ export async function sendOnboardingComplete(
     text:
       `✅ Ro'yxatdan o'tdingiz!\n\n` +
       `Pastdagi tugma orqali ilovani darxol oching.\n\n` +
-      `Saytda kirish kerak bo'lsa — kodingiz:\n\`${code}\` (10 daqiqa amal qiladi)`,
+      `Saytga kirish uchun kodingiz:\n\`${code}\` (10 daqiqa amal qiladi)`,
     parse_mode: "Markdown",
     reply_markup: {
       inline_keyboard: [

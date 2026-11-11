@@ -22,7 +22,7 @@ import { TodayPanel } from "./today-panel";
 import { MonoSheet } from "../widgets/mono-sheet";
 import { ListLoader } from "../widgets/list-loader";
 import {
-  Collapsed, DoneList, Glide, MobileHeader, MoveCard, PRIORITY_COLOR, PriorityDot, ROW_MOTION, Ring, TaskBadges, Tick, byCompletedDesc, groupCls,
+  DoneList, Glide, MobileHeader, MoveCard, PRIORITY_COLOR, PriorityDot, ROW_MOTION, Ring, TaskBadges, Tick, byCompletedDesc, groupCls,
   hasBadges, usePendingDone,
 } from "./mobile-ui";
 
@@ -153,22 +153,15 @@ export function BugunMobile({
           ))}
         </DoneList>
 
-        {/* Muddati o'tgan, 7 kundan kam */}
-        {missed.length > 0 && (
-          <Glide>
-          <Collapsed label="Bajarilmagan" count={missed.length} hint="O'tgan 7 kun" className="mt-2.5">
-            <div className={groupCls}>
-              <AnimatePresence initial={false}>
-                {missed.map((p) => (
-                  <motion.div key={p.id} {...ROW_MOTION}>
-                    <MissedRow plan={p} todayIso={todayIso} onToggle={() => onToggle(p.id)} onOpen={() => onOpen(p.id)} onDefer={() => onDefer(p.id)} onCancel={() => onCancel(p.id)} />
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-            </div>
-          </Collapsed>
-          </Glide>
-        )}
+        {/* Muddati o'tgan, 7 kundan kam — "Bajarilgan" bilan bir xil ochiladi.
+            "Bugunga" bosilsa, reja yuqoridagi bugungi ro'yxatga suzib chiqadi. */}
+        <DoneList label="Bajarilmagan" hint="O'tgan 7 kun" count={missed.length} storageKey="bugun-missed" defaultOpen={false} className="mt-2.5">
+          {missed.map((p) => (
+            <MoveCard key={p.id} id={p.id}>
+              <MissedRow plan={p} todayIso={todayIso} onToggle={() => onToggle(p.id)} onOpen={() => onOpen(p.id)} onDefer={() => onDefer(p.id)} onCancel={() => onCancel(p.id)} />
+            </MoveCard>
+          ))}
+        </DoneList>
         </LayoutGroup>
       </div>
 
@@ -291,7 +284,7 @@ function MissedRow({ plan, todayIso, onToggle, onOpen, onDefer, onCancel }: {
           <Ban className="size-4" /> Kerak emas
         </button>
       </div>
-      {blocked && <p className="mt-2 pl-5 text-[12px] leading-snug text-warning">{DEFER_LIMIT} marta ko&apos;chirilgan — bugun bajaring yoki kerak emas deb belgilang.</p>}
+      {blocked && <p className="mt-2 pl-5 text-[12px] leading-snug text-warning">{DEFER_LIMIT} marta ko&apos;chirildi. Bugun bajaring yoki kerak emas deb belgilang.</p>}
     </div>
   );
 }
@@ -338,7 +331,7 @@ function DebtSheet({ reminder, todayIso, onClose, onSettle, onSnooze }: {
             </div>
             <p className="mt-3 text-[30px] font-bold tabular-nums tracking-[-0.03em]">{formatMoney(r.outstanding, r.debt.currency)}</p>
             <p className={cn("mt-1 text-[13.5px]", r.overdue ? "text-danger" : "text-muted")}>
-              {r.debt.type === "BORROWED" ? "Men oldim — qaytarishim kerak" : "Men berdim — menga qaytaradi"}
+              {r.debt.type === "BORROWED" ? "Men qarz oldim, qaytarishim kerak" : "Men qarz berdim, menga qaytaradi"}
               {r.debt.dueDate && ` · muddat ${formatDateLong(fromDateInputValue(r.debt.dueDate))}${r.debt.dueDate < todayIso ? " (o'tgan)" : ""}`}
             </p>
           </div>

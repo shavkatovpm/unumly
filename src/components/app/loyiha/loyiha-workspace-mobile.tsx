@@ -158,7 +158,7 @@ export function HujjatlarMobile({ projectId, projectTitle }: { projectId: string
         ) : (
           <motion.div key="root" initial={{ x: -24, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -24, opacity: 0 }} transition={{ duration: 0.18 }}>
             {roots.length === 0 && !adding ? (
-              <MonoEmpty icon={FileText} title="Hali sahifa yo'q" text="TZ, checklist, g'oyalar — har biri alohida sahifa. Ichida yana bo'lim sahifa ochish mumkin." action={<button type="button" onClick={() => setAdding(true)} className="flex h-[52px] items-center gap-2 rounded-[22px] bg-accent px-5 text-[15px] font-semibold text-accent-ink"><Plus className="size-5" /> Sahifa qo&apos;shish</button>} />
+              <MonoEmpty icon={FileText} title="Hali sahifa yo'q" text="TZ, checklist, g'oyalar uchun alohida sahifa oching. Sahifa ichida yana ichki sahifa ochsa bo'ladi." action={<button type="button" onClick={() => setAdding(true)} className="flex h-[52px] items-center gap-2 rounded-[22px] bg-accent px-5 text-[15px] font-semibold text-accent-ink"><Plus className="size-5" /> Sahifa qo&apos;shish</button>} />
             ) : (
               <>
                 <MonoLabel aside={roots.length} className="mt-1">Hujjatlar</MonoLabel>
@@ -402,7 +402,7 @@ export function TasklarMobile({ projectId }: { projectId: string }) {
       </div>
       <MonoLabel aside={tasks.length ? `${done.length}/${tasks.length}` : undefined}>Tasklar</MonoLabel>
       {tasks.length === 0 ? (
-        <MonoEmpty icon={ListChecks} title="Hali task yo'q" text="Yuqoridagi maydonga yozing — post mavzulari, ish qatorlari va h.k." />
+        <MonoEmpty icon={ListChecks} title="Hali task yo'q" text="Yuqoridagi maydonga yozing: post mavzulari, ish qatorlari va hokazo." />
       ) : active.length === 0 ? (
         <p className="rounded-[22px] border border-border bg-surface py-6 text-center text-[14px] text-muted">Hammasi bajarildi</p>
       ) : (

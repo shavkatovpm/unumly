@@ -170,7 +170,7 @@ export function RejaMobile({ ideas, categories, hydrated, create, update, toggle
         <div className="mt-6"><ListLoader label="Yuklanmoqda…" /></div>
       ) : categories.length === 0 || !cur ? (
         <div className="mt-4 px-4">
-          <EmptyCard icon={Tag} title="Toifalar yo'q" text="Boshlash uchun birinchi toifani qo'shing — masalan Ish, Uy yoki O'qish." action={
+          <EmptyCard icon={Tag} title="Toifalar yo'q" text="Boshlash uchun birinchi toifani qo'shing, masalan: Ish, Uy yoki O'qish." action={
             <button type="button" onClick={() => setCatForm({ mode: "create" })} className="inline-flex h-11 items-center gap-1.5 rounded-full bg-accent px-5 text-[14px] font-semibold text-accent-ink"><Plus className="size-4" strokeWidth={2.6} /> Yangi toifa</button>
           } />
         </div>
@@ -216,7 +216,7 @@ export function RejaMobile({ ideas, categories, hydrated, create, update, toggle
               className="mt-2.5 min-h-[50vh]"
             >
               {activeList.length === 0 ? (
-                <EmptyCard icon={Lightbulb} title={`${cur.label} bo'sh`} text="Yangi g'oya yoki rejani yozib qo'ying — keyin uni kunga o'tkazasiz." action={
+                <EmptyCard icon={Lightbulb} title={`${cur.label} bo'sh`} text="Yangi g'oya yoki rejani yozib qo'ying, keyin uni kunga o'tkazasiz." action={
                   <button type="button" onClick={() => setAdding(true)} className="inline-flex h-11 items-center gap-1.5 rounded-full bg-accent px-5 text-[14px] font-semibold text-accent-ink"><Plus className="size-4" strokeWidth={2.6} /> Reja yozish</button>
                 } />
               ) : (
@@ -241,7 +241,7 @@ export function RejaMobile({ ideas, categories, hydrated, create, update, toggle
                 onSelect={toggleSelect}
                 onOpen={setDetailId}
                 onToggle={toggleDone}
-                onClear={() => { dismissDoneIdeas(recentDone.map((i) => i.id)); setDismissTick((n) => n + 1); toast("Tozalandi — Arxivda saqlanadi"); }}
+                onClear={() => { dismissDoneIdeas(recentDone.map((i) => i.id)); setDismissTick((n) => n + 1); toast("Tozalandi, Arxivda saqlanib qoladi"); }}
               />
 
               {categories.length > 1 && (
@@ -348,7 +348,7 @@ function CatTabs({ cats, value, counts, onPick, onMenu, onAdd }: { cats: Categor
             ref={(el) => { refs.current[c.id] = el; }}
             type="button"
             onClick={() => (on ? onMenu(c.id) : onPick(c.id))}
-            aria-label={on ? `${c.label} — amallar` : c.label}
+            aria-label={on ? `${c.label}: amallar` : c.label}
             className={cn("flex h-10 shrink-0 items-center gap-1.5 rounded-full border pl-3.5 text-[13.5px] font-semibold transition-colors", on ? "border-accent bg-accent pr-2.5 text-accent-ink" : "border-border bg-surface pr-3.5 text-muted")}
           >
             <span className="size-2 shrink-0 rounded-full" style={{ background: colorOf(c.color), boxShadow: on ? "0 0 0 1.5px var(--accent-ink)" : undefined }} />
@@ -466,7 +466,7 @@ function AddIdeaBody({ categories, initialCat, onClose, onAdd }: { categories: C
       <MonoHeader label="Yangi reja" value={text} onChange={setText} placeholder="Nima qilmoqchisiz?" onClose={onClose} />
       <p className="flex items-center gap-1.5 px-3 text-[12.5px] text-faint">
         <ListChecks className="size-3.5" />
-        {n > 1 ? `${n} ta alohida reja bo'ladi` : "Har bir yangi qator — alohida reja"}
+        {n > 1 ? `${n} ta alohida reja bo'ladi` : "Har bir yangi qator alohida reja bo'ladi"}
       </p>
       <MonoBlock icon={Tag} label="Toifa">
         <CategoryChips categories={categories} value={catId} onChange={setCatId} />

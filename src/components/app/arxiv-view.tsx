@@ -41,7 +41,7 @@ export function ArxivView() {
         </h1>
         <p className="mt-1 text-[12.5px] text-muted">
           Bajarilmay qolgan va kerak emas deb belgilangan rejalar. Bu yerdan
-          hech narsa o&apos;chirilmaydi — istagan vaqtda bugunga qaytarish mumkin.
+          hech narsa o&apos;chirilmaydi, istalgan vaqtda bugunga qaytarsa bo&apos;ladi.
         </p>
       </header>
 

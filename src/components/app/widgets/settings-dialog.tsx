@@ -454,9 +454,9 @@ export function SettingsDialog({
         {/* ── Eslatmalar ── */}
         <section className={cn(tab !== "eslatma" && "hidden")}>
           <p className="mb-3 text-[11.5px] leading-relaxed text-faint">
-            Bot eslatmasi vazifa vaqtidan biroz oldinroq yuboriladi —
-            tayyorlanishga ulgurish uchun. Quyida nechta daqiqa oldinligini
-            sozlang.
+            Tayyorlanishga ulgurishingiz uchun bot eslatmani vazifa vaqtidan
+            biroz oldin yuboradi. Necha daqiqa oldin kelishini quyida
+            tanlang.
           </p>
 
           {/* Lead time selector */}

@@ -577,7 +577,7 @@ function CategoryGrid({ cats, onPick }: { cats: FinanceCategory[]; onPick: (c: F
 }
 
 function EmptyCats() {
-  return <p className="px-4 py-6 text-center text-[13px] text-faint">Hali kategoriya yo&apos;q — yangisini yarating yoki kategoriyasiz davom eting.</p>;
+  return <p className="px-4 py-6 text-center text-[13px] text-faint">Hali kategoriya yo&apos;q. Yangisini yarating yoki kategoriyasiz davom eting.</p>;
 }
 
 function DateNote({

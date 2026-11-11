@@ -284,8 +284,8 @@ export function TaskAnalytics({
                         transition={{ duration: 0.16 }}
                         className="absolute left-0 top-full z-20 mt-1.5 w-44 rounded-md border border-border bg-foreground px-2.5 py-1.5 text-[10.5px] leading-snug text-background shadow-lg"
                       >
-                        Hali 3 oylik ma&apos;lumot yo&apos;q — bir muncha vaqt foydalanganingizdan
-                        so&apos;ng ochiladi.
+                        Hali 3 oylik ma&apos;lumot yo&apos;q. Biroz vaqt foydalanganingizdan
+                        keyin ochiladi.
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -683,7 +683,7 @@ export function TaskAnalyticsMobile({
       <AnimatePresence initial={false}>
         {lockTip && (
           <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden px-1 text-[12.5px] leading-snug text-faint">
-            Hali 3 oylik ma&apos;lumot yo&apos;q — bir muncha vaqt foydalanganingizdan so&apos;ng ochiladi.
+            Hali 3 oylik ma&apos;lumot yo&apos;q. Biroz vaqt foydalanganingizdan keyin ochiladi.
           </motion.p>
         )}
       </AnimatePresence>
@@ -730,7 +730,7 @@ export function TaskAnalyticsMobile({
                     </p>
                   </>
                 ) : (
-                  <p className="pt-2.5 text-[12px] text-faint">Ustunni bosing — kun tafsiloti chiqadi</p>
+                  <p className="pt-2.5 text-[12px] text-faint">Ustunni bossangiz, o&apos;sha kun ochiladi</p>
                 )}
               </div>
               <div className="relative h-32">

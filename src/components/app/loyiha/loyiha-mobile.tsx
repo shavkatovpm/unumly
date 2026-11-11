@@ -102,7 +102,7 @@ function Barchasi({ onCreate }: { onCreate: () => void }) {
       <MonoEmpty
         icon={Sparkles}
         title="Hali loyiha yo'q"
-        text="Instagram mavzulari, TZ hujjatlar, tasklar jadvali — har biri uchun alohida loyiha oching."
+        text="Instagram mavzulari, TZ hujjatlar, tasklar jadvali: har biri uchun alohida loyiha oching."
         action={<button type="button" onClick={onCreate} className="flex h-[52px] items-center gap-2 rounded-[22px] bg-accent px-5 text-[15px] font-semibold text-accent-ink"><Plus className="size-5" /> Birinchi loyihani yarating</button>}
       />
     );
@@ -239,7 +239,7 @@ function RejaTab() {
         );
       })}
 
-      <PickerModal open={day !== null} onClose={() => setDay(null)} label={day !== null ? `${DAYS_LONG[day]} — sig'im` : "Sig'im"}>
+      <PickerModal open={day !== null} onClose={() => setDay(null)} label={day !== null ? `${DAYS_LONG[day]}: sig'im` : "Sig'im"}>
         {day !== null && (
           <>
             <div className="flex items-center justify-center gap-4 py-3">
@@ -267,7 +267,7 @@ function JadvalTab() {
   const { focus, inc, dec } = useFocusCounts();
   return (
     <>
-      <p className="mt-1 truncate px-1 text-[12.5px] text-faint">Har safar ishlaganingizda «+» bosing — necha marta ishlaganingiz.</p>
+      <p className="mt-1 truncate px-1 text-[12.5px] text-faint">Har safar ishlaganingizda «+» ni bosing, shunda necha marta ishlaganingiz hisoblanadi.</p>
       {GURUHLAR.map((g) => {
         const items = projects.filter((p) => (p.category ?? null) === g.key);
         if (!items.length) return null;
@@ -357,7 +357,7 @@ function AnalitikaTab() {
 
   return (
     <>
-      <MonoLabel className="mt-1">Reja bo&apos;yicha bajarish — kategoriya</MonoLabel>
+      <MonoLabel className="mt-1">Kategoriya bo&apos;yicha bajarilishi</MonoLabel>
       <div className="grid grid-cols-2 gap-2">
         {kats.map((k) => (
           <div key={k.key} className="flex flex-col items-center rounded-[22px] border border-border bg-surface p-3">
@@ -368,7 +368,7 @@ function AnalitikaTab() {
         ))}
       </div>
 
-      <MonoLabel>Reja bo&apos;yicha bajarish — loyiha</MonoLabel>
+      <MonoLabel>Loyiha bo&apos;yicha bajarilishi</MonoLabel>
       {rows.length === 0 ? (
         <p className="rounded-[22px] border border-border bg-surface py-6 text-center text-[14px] text-faint">Hali maqsad yoki belgi kiritilmagan</p>
       ) : (
@@ -391,7 +391,7 @@ function AnalitikaTab() {
         </div>
       )}
 
-      <MonoLabel>Trend — oxirgi 6 hafta</MonoLabel>
+      <MonoLabel>Oxirgi 6 hafta</MonoLabel>
       {projects.length === 0 ? (
         <p className="rounded-[22px] border border-border bg-surface py-6 text-center text-[14px] text-faint">Hali loyiha yo&apos;q</p>
       ) : (
@@ -487,7 +487,7 @@ function FormBody({ initial, onClose }: { initial?: Project; onClose: () => void
             </button>
           ))}
         </div>
-        <p className="mt-2 px-1 text-[12.5px] text-faint">{cat ? `${katMeta(cat).label}: ${katMeta(cat).desc}` : "Kategoriyasiz — bo'sh vaqtdan qo'lda ajratiladi"}</p>
+        <p className="mt-2 px-1 text-[12.5px] text-faint">{cat ? `${katMeta(cat).label}: ${katMeta(cat).desc}` : "Kategoriyasiz: bo'sh vaqtdan qo'lda ajratiladi"}</p>
       </div>
       <div className="rounded-[22px] border border-border bg-surface p-3">
         <p className="mb-1 flex items-center gap-1 text-[11.5px] font-semibold opacity-75"><Shapes className="size-3.5" /> Rangi · {CATEGORY_PALETTE[color].label}</p>

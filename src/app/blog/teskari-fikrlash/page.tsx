@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 const STEPS: Step[] = [
   {
     name: "Maqsadni bitta jumlada yozing",
-    text: "Teskari fikrlash noaniq maqsad bilan ishlamaydi. «Sog'lom bo'lish» emas — «kuzgacha haftasiga 3 marta mashq qilish». Nimani buzish mumkinligini bilish uchun avval nima qurayotganingiz aniq bo'lishi kerak.",
+    text: "Teskari fikrlash noaniq maqsad bilan ishlamaydi. «Sog'lom bo'lish» emas, «kuzgacha haftasiga 3 marta mashq qilish» deb yozing. Nimani buzish mumkinligini bilish uchun avval nima qurayotganingiz aniq bo'lishi kerak.",
   },
   {
     name: "«Buni nima buzadi?» ro'yxatini yozing",
@@ -49,42 +49,42 @@ const STEPS: Step[] = [
   },
   {
     name: "Ro'yxatni ehtimol va zarar bo'yicha saralang",
-    text: "Har bir sabab yoniga ikki savol: bu qanchalik ehtimol? bo'lsa, qanchalik zarar qiladi? Yuqori ehtimol va yuqori zarar bo'lganlari — sizning haqiqiy dushmaningiz. Odatda ular 3-5 tadan oshmaydi.",
+    text: "Har bir sabab yoniga ikki savol: bu qanchalik ehtimol? bo'lsa, qanchalik zarar qiladi? Ehtimoli ham, zarari ham katta bo'lganlari asosiy to'siqlaringiz. Odatda ular 3-5 tadan oshmaydi.",
   },
   {
     name: "Har bir sababga bitta aniq harakat yozing",
-    text: "«Unutaman» — eslatma qo'yaman. «Kechqurun holdan toyaman» — mashqni ertalabga ko'chiraman. «Sherigim tashlab ketadi» — yolg'iz ham bajariladigan variant tayyorlayman. Ro'yxatni yo'q qilish — rejaning birinchi qismi, qo'shimchasi emas.",
+    text: "«Unutaman»: eslatma qo'yaman. «Kechqurun holdan toyaman»: mashqni ertalabga ko'chiraman. «Sherigim tashlab ketadi»: yolg'iz ham qila oladigan variant tayyorlayman. Bu ro'yxatni yopish rejaning qo'shimchasi emas, birinchi qismi.",
   },
   {
     name: "Ro'yxatni haftada bir marta qayta o'qing",
-    text: "Yangi to'siqlar yo'lda paydo bo'ladi, eskilari esa yopiladi. Haftalik sharh paytida ro'yxatni ochib chiqing: qaysi biri hali ham tirik? Bu 5 daqiqalik odat maqsadning yarim yo'lda qolishining oldini oladi.",
+    text: "Yangi to'siqlar yo'lda paydo bo'ladi, eskilari esa yopiladi. Haftalik sharh paytida ro'yxatni ochib ko'ring: qaysi biri hali dolzarb? Shu 5 daqiqalik odat maqsadni yarim yo'lda qolib ketishdan saqlaydi.",
   },
 ];
 
 const FAQ: QA[] = [
   {
     q: "Teskari fikrlash nima?",
-    a: "Teskari fikrlash (inversion) — muammoni oxiridan, ya'ni muvaffaqiyatsizlik tomonidan boshlab yechish usuli. «Bunga qanday erishaman?» o'rniga «bunga erishishimga nima xalaqit beradi?» deb so'raysiz, javoblar ro'yxatini tuzasiz va rejani shu ro'yxatni yo'q qilishdan boshlaysiz.",
+    a: "Teskari fikrlash (inversion) bu muammoni oxiridan, ya'ni muvaffaqiyatsizlik tomonidan boshlab yechish usuli. «Bunga qanday erishaman?» o'rniga «bunga erishishimga nima xalaqit beradi?» deb so'raysiz, javoblar ro'yxatini tuzasiz va rejani shu ro'yxatni yo'q qilishdan boshlaysiz.",
   },
   {
     q: "Teskari fikrlash pessimizmdan nimasi bilan farq qiladi?",
-    a: "Pessimist muammolarni sanab to'xtaydi va shu bilan ish tugaydi. Teskari fikrlovchi ham xuddi shu ro'yxatni yozadi, lekin har bir bandning yoniga qarshi harakat qo'yadi. Farq kayfiyatda emas — ro'yxat bilan nima qilinishida.",
+    a: "Pessimist muammolarni sanaydi-yu, shu bilan to'xtaydi. Teskari fikrlovchi ham xuddi shu ro'yxatni yozadi, lekin har bir band yoniga qarshi harakat qo'yadi. Farq kayfiyatda emas, ro'yxat bilan keyin nima qilishingizda.",
   },
   {
     q: "Inversion usulini kim ommalashtirgan?",
-    a: "«Har doim teskarisiga aylantir» (man muss immer umkehren) tamoyili nemis matematigi Karl Yakobiga nisbat beriladi. Biznes va qaror qabul qilishda uni Charli Manger keng yoyib yubordi: u har bir masalada avval «qayerda xato qilaman?» degan savoldan boshlashni maslahat bergan.",
+    a: "«Har doim teskarisiga aylantir» (man muss immer umkehren) tamoyili nemis matematigi Karl Yakobiga nisbat beriladi. Biznes va qaror qabul qilishda uni Charli Manger ommalashtirdi: u har bir masalada avval «qayerda xato qilaman?» degan savoldan boshlashni maslahat bergan.",
   },
   {
     q: "Premortem nima va teskari fikrlashga qanday aloqasi bor?",
-    a: "Premortem — jamoa ishni boshlashdan oldin «tasavvur qiling, loyiha butunlay barbod bo'ldi; nega?» deb so'raydigan mashq. Uni psixolog Gari Klayn tavsiya qilgan. Bu teskari fikrlashning jamoaviy shakli: xatolar sodir bo'lgunidan oldin ovoz chiqarib aytiladi.",
+    a: "Premortem bu jamoa ishni boshlashdan oldin «tasavvur qiling, loyiha butunlay barbod bo'ldi. Nega?» deb so'raydigan mashq. Uni psixolog Gari Klayn tavsiya qilgan. Bu teskari fikrlashning jamoaviy shakli: xatolar sodir bo'lgunidan oldin ovoz chiqarib aytiladi.",
   },
   {
     q: "Teskari fikrlashni qachon ishlatmaslik kerak?",
-    a: "Yangi g'oya izlayotganda yoki ijodiy ish boshida — u yerda cheklovlar ro'yxati erta to'sqinlik qiladi. Shuningdek ro'yxat 15-20 bandga cho'zilib ketsa, u rejaga emas, xavotirga aylanadi. Eng ta'sirli 3-5 tasini qoldiring, qolganini o'chiring.",
+    a: "Yangi g'oya izlayotganda yoki ijodiy ishning boshida, chunki u paytda cheklovlar ro'yxati fikrga xalaqit beradi. Ro'yxat 15-20 bandga cho'zilib ketsa ham, u reja emas, xavotirga aylanadi. Eng ta'sirli 3-5 tasini qoldiring, qolganini o'chiring.",
   },
   {
     q: "Ro'yxatdagi hamma sabab ham menga bog'liq bo'lmasa-chi?",
-    a: "Nazoratdan tashqaridagi sabablarni alohida belgilang. Ular uchun qarshi harakat emas, zaxira reja yoziladi: «internet uzilsa — oflayn ishlaydigan variant», «mijoz kechiktirsa — ikkinchi manba». Bu ham ro'yxatni yopishning bir usuli.",
+    a: "Nazoratdan tashqaridagi sabablarni alohida belgilang. Ular uchun qarshi harakat emas, zaxira reja yoziladi: «internet uzilsa, oflayn ishlaydigan variant», «mijoz kechiktirsa, ikkinchi manba». Bu ham ro'yxatni yopishning bir usuli.",
   },
   {
     q: "Buni kunlik rejaga qanday qo'shish mumkin?",
@@ -105,11 +105,11 @@ export default function Page() {
       answer={
         <>
           <strong className="text-foreground">Qisqa javob:</strong> Teskari
-          fikrlash — maqsadga qanday erishishni emas, unga erishmaslikning
-          sabablarini aniqlash usuli. «Qanday muvaffaqiyat qozonaman?» o&apos;rniga
+          fikrlashda maqsadga qanday erishish emas, nima uchun erishmasligingiz
+          mumkinligi aniqlanadi. «Qanday muvaffaqiyat qozonaman?» o&apos;rniga
           «meni nima yiqitadi?» deb so&apos;raysiz. Ikkinchi savol qisqa va aniq
-          ro&apos;yxat beradi — rejaning birinchi qismi esa shu ro&apos;yxatni
-          yo&apos;q qilish bo&apos;ladi.
+          ro&apos;yxat beradi. Rejaning birinchi qismi esa shu ro&apos;yxatdagi
+          to&apos;siqlarni yopish bo&apos;ladi.
         </>
       }
       faq={FAQ}
@@ -124,7 +124,7 @@ export default function Page() {
       cta={{
         eyebrow: "Boshlash",
         title: "«Buni nima buzadi?» ro'yxatini bugun yozing",
-        text: "Bitta maqsadni tanlang, uni buzadigan 3 ta sababni yozing va har biriga qarshi bitta vazifa qo'shing. Buni bot yoki saytda boshlang — qaysi biri qulay bo'lsa.",
+        text: "Bitta maqsadni tanlang, uni buzadigan 3 ta sababni yozing va har biriga qarshi bitta vazifa qo'shing. Bot yoki saytda, qaysi biri qulay bo'lsa, o'shanda boshlang.",
         botLabel: "Telegram botda boshlash",
         siteLabel: "Saytda Bugunni ochish",
         siteHref: "/bugun",
@@ -133,7 +133,7 @@ export default function Page() {
       <Section title="Teskari fikrlash nima?">
         <p className="text-muted">
           Teskari fikrlash (ingliz tilida{" "}
-          <em className="not-italic text-foreground">inversion</em>) — bu masalani
+          <em className="not-italic text-foreground">inversion</em>) masalani
           oxiridan boshlab yechish usuli. Odatda biz maqsadga qarab yo&apos;l
           izlaymiz. Teskari fikrlashda esa avval muvaffaqiyatsizlikni tasavvur
           qilamiz va uni keltirib chiqargan sabablarni sanaymiz.
@@ -141,8 +141,8 @@ export default function Page() {
         <p className="mt-3 text-muted">
           Sabab oddiy: muvaffaqiyat retseptini topish qiyin, muvaffaqiyatsizlik
           sabablarini sanash esa osonroq va aniqroq. To&apos;g&apos;ri yo&apos;l
-          bitta emas — o&apos;nlab; ammo yiqitadigan narsalar ko&apos;pincha
-          barmoq bilan sanarli.
+          bitta emas, o&apos;nlab bo&apos;lishi mumkin, yiqitadigan narsalar esa
+          ko&apos;pincha barmoq bilan sanarli.
         </p>
         <p className="mt-3 text-muted">
           Bu yangi fikr emas. Matematik{" "}
@@ -164,8 +164,8 @@ export default function Page() {
           >
             Charli Manger
           </a>{" "}
-          esa buni investitsiya va qaror qabul qilishga olib kirdi: «Men qayerda
-          o&apos;lishimni bilsam bo&apos;lgani — o&apos;sha yerga hech qachon
+          esa buni investitsiya va qaror qabul qilishda qo&apos;lladi: «Qayerda
+          o&apos;lishimni bilsam bo&apos;ldi, o&apos;sha yerga hech qachon
           bormayman».
         </p>
       </Section>
@@ -173,8 +173,8 @@ export default function Page() {
       <Section title="Nega salbiy savol aniqroq javob beradi?">
         <p className="text-muted">
           Ijobiy savol ko&apos;p va noaniq javob beradi. Salbiy savol qisqa va
-          aniq ro&apos;yxat beradi. Ro&apos;yxatni yo&apos;q qilish esa — amaliy
-          ish, uni bugun boshlash mumkin.
+          aniq ro&apos;yxat beradi. Bu ro&apos;yxat ustida ishlash esa amaliy
+          ish, uni bugunoq boshlash mumkin.
         </p>
         <p className="mt-3 text-muted">
           «Qanday qilib pul yig&apos;aman?» degan savol yuzlab maslahatga olib
@@ -193,7 +193,7 @@ export default function Page() {
           <li>5. Xarajatni hisoblamaslik</li>
         </ol>
         <p className="mt-3 text-muted">
-          Shu beshtasini yopish — katta natija. E&apos;tibor bering: bu
+          Shu beshtasini yopsangiz, katta natija bo&apos;ladi. E&apos;tibor bering: bu
           ro&apos;yxatning har bir bandi to&apos;g&apos;ridan-to&apos;g&apos;ri
           vazifaga aylanadi. «Investitsiya qilish» esa vazifa emas, mavzu.
           Teskari savolning kuchi ana shunda: u sizni mavzudan harakatga olib
@@ -201,21 +201,21 @@ export default function Page() {
         </p>
       </Section>
 
-      <Section title="Teskari fikrlash va pessimizm — farqi nimada?">
+      <Section title="Teskari fikrlash va pessimizmning farqi nimada?">
         <p className="text-muted">
           Teskari fikrlash ko&apos;pincha pessimizm bilan aralashtiriladi.
-          Tashqaridan qaraganda ikkalasi ham yomon narsalarni sanaydi. Farqi esa
-          shundaki:{" "}
+          Tashqaridan qaraganda ikkalasi ham yomon narsalarni sanaydi. Farqi
+          shunda:{" "}
           <strong className="text-foreground">
             pessimist muammoni sanab to&apos;xtaydi, teskari fikrlovchi esa
             sanab, keyin har birini yopadi.
           </strong>
         </p>
         <p className="mt-3 text-muted">
-          Ya&apos;ni ro&apos;yxat — yakun emas, boshlanish. Agar
-          yozganlaringizning yoniga bitta ham qarshi harakat qo&apos;ymagan
-          bo&apos;lsangiz, siz teskari fikrlamayapsiz — shunchaki
-          xavotirlanyapsiz. Bu ikkisini ajratadigan test oddiy: ro&apos;yxatni
+          Ya&apos;ni ro&apos;yxat yakun emas, boshlanish. Agar
+          yozganlaringiz yoniga bitta ham qarshi harakat qo&apos;ymagan
+          bo&apos;lsangiz, bu teskari fikrlash emas, oddiy xavotir. Ikkisini
+          ajratish oson: ro&apos;yxatni
           o&apos;qib chiqqach, ertaga qiladigan aniq ishingiz paydo
           bo&apos;ldimi?
         </p>
@@ -228,7 +228,7 @@ export default function Page() {
       <Section title="Amaliy misollar: odatiy savol va teskari savol">
         <p className="mb-3 text-muted">
           Quyidagi jadval bir xil maqsadni ikki savol orqali ko&apos;rsatadi.
-          O&apos;ng ustundagi javob har doim aniqroq va tezroq bajariladi.
+          O&apos;ng ustundagi javob doim aniqroq bo&apos;ladi va uni tezroq bajarasiz.
         </p>
         <TableWrap>
           <thead>
@@ -282,10 +282,10 @@ export default function Page() {
           </tbody>
         </TableWrap>
         <p className="mt-3 text-muted">
-          Oxirgi qatorda ko&apos;rsatilgan yondashuvning jamoaviy nomi bor —{" "}
-          <strong className="text-foreground">premortem</strong>. Loyiha
+          Oxirgi qatordagi yondashuv jamoada qo&apos;llansa,{" "}
+          <strong className="text-foreground">premortem</strong> deyiladi. Loyiha
           boshlanishidan oldin jamoa yig&apos;iladi va «bu ish butunlay barbod
-          bo&apos;ldi deb tasavvur qiling; nega?» degan savolga javob yozadi
+          bo&apos;ldi deb tasavvur qiling. Nega?» degan savolga javob yozadi
           (usul tavsifi:{" "}
           <a
             href="https://hbr.org/2007/09/performing-a-project-premortem"
@@ -302,29 +302,29 @@ export default function Page() {
 
       <Section title="Bu usul qayerda ishlamaydi?">
         <p className="text-muted">
-          Men o&apos;zim buni bir necha marta noto&apos;g&apos;ri ishlatganman —
-          ro&apos;yxat yozganman, keyin shu ro&apos;yxatga qarab ishni butunlay
-          boshlamay qo&apos;yganman. Shuning uchun uch chegarani eslatib
+          Men o&apos;zim buni bir necha marta noto&apos;g&apos;ri ishlatganman:
+          ro&apos;yxat yozganman-u, keyin unga qarab ishni umuman
+          boshlamay qo&apos;yganman. Shuning uchun uchta chegarani aytib
           o&apos;taman:
         </p>
         <ul className="mt-3 space-y-3 text-muted">
           <li>
-            <strong className="text-foreground">G&apos;oya bosqichida</strong> —
-            yangi narsa o&apos;ylab topayotganda cheklovlar ro&apos;yxati erta
+            <strong className="text-foreground">G&apos;oya bosqichida.</strong>{" "}
+            Yangi narsa o&apos;ylab topayotganda cheklovlar ro&apos;yxati juda erta
             keladi va fikrni bo&apos;g&apos;adi. Avval g&apos;oyani yozing,
             teskari savolni keyin bering.
           </li>
           <li>
-            <strong className="text-foreground">Uzun ro&apos;yxat</strong> — 20 ta
+            <strong className="text-foreground">Uzun ro&apos;yxat.</strong> 20 ta
             sabab reja emas, xavotir. Ehtimoli va zarari bo&apos;yicha eng kuchli
             3-5 tasini qoldiring.
           </li>
           <li>
             <strong className="text-foreground">
-              Harakatsiz ro&apos;yxat
+              Harakatsiz ro&apos;yxat.
             </strong>{" "}
-            — qarshi harakati yozilmagan sabab shunchaki ro&apos;yxatda yotadi va
-            kayfiyatni tushiradi. Har bandga bitta vazifa — qoidani buzmang.
+            Qarshi harakati yozilmagan sabab ro&apos;yxatda shunchaki yotadi va
+            kayfiyatni tushiradi. Qoida oddiy: har bandga bitta vazifa.
           </li>
         </ul>
       </Section>
@@ -333,7 +333,7 @@ export default function Page() {
         <p className="text-muted">
           Buni daftarda ham qilsa bo&apos;ladi. Faqat bitta muammo bor: «Buni
           nima buzadi?» ro&apos;yxati daftarda bir marta yoziladi-yu, qayta
-          ochilmaydi. Ish esa aynan qayta ochishda.
+          ochilmaydi. Foydasi esa aynan qayta ochganda bo&apos;ladi.
         </p>
         <p className="mt-3 text-muted">
           Unumly&apos;da men buni shunday yuritaman: maqsadni{" "}
@@ -341,14 +341,14 @@ export default function Page() {
             Maqsad
           </Link>{" "}
           bo&apos;limiga yozaman, ostiga esa qadamlar sifatida oddiy maqsadlarni
-          emas, qarshi harakatlarni qo&apos;yaman — «oyning 1-kuni zaxirani
+          emas, qarshi harakatlarni qo&apos;yaman: «oyning 1-kuni zaxirani
           ajratish», «mashqni 07:00 ga ko&apos;chirish». Ular{" "}
           <Link href="/bugun" className={A}>
             Bugun
           </Link>{" "}
           ro&apos;yxatida kunlik vazifa bo&apos;lib chiqadi, vaqti kelganda
-          Telegram bot eslatma yuboradi. Ya&apos;ni ro&apos;yxat qog&apos;ozda
-          qolib ketmaydi — u kunga tushadi.
+          Telegram bot eslatma yuboradi. Shunday qilib ro&apos;yxat qog&apos;ozda
+          qolib ketmaydi, kundalik ishga aylanadi.
         </p>
         <p className="mt-3 text-muted">
           Katta ish bo&apos;lsa,{" "}
@@ -364,8 +364,8 @@ export default function Page() {
           .
         </p>
         <p className="mt-3 text-muted">
-          Teskari fikrlash rejalashtirish usullariga qarshi emas — ular bilan
-          birga ishlaydi. Ro&apos;yxatni tuzib bo&apos;lgach, qarshi harakatlarga
+          Teskari fikrlash boshqa rejalashtirish usullarining o&apos;rnini
+          bosmaydi, ular bilan birga ishlaydi. Ro&apos;yxatni tuzib bo&apos;lgach, qarshi harakatlarga
           vaqt ajratish uchun{" "}
           <Link href="/blog/time-blocking" className={A}>
             time blocking

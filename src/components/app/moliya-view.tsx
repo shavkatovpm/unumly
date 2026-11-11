@@ -710,7 +710,7 @@ function TransactionsTab({
   }, [filtered]);
 
   const summaryLabel =
-    filter === "INCOME" ? "Bu oy — jami kirim" : filter === "EXPENSE" ? "Bu oy — jami chiqim" : "Bu oy — balans";
+    filter === "INCOME" ? "Bu oydagi kirim" : filter === "EXPENSE" ? "Bu oydagi chiqim" : "Bu oydagi balans";
   const summaryValue = filter === "INCOME" ? totals.income : filter === "EXPENSE" ? totals.expense : totals.balance;
   const summaryColor =
     filter === "INCOME" ? INCOME_COLOR : filter === "EXPENSE" ? EXPENSE_COLOR : totals.balance < 0 ? EXPENSE_COLOR : undefined;
@@ -980,7 +980,7 @@ function CategoriesTab({
       {/* Bu oy bo'yicha jami */}
       <div className="flex items-center justify-between rounded-xl border border-border bg-surface px-3.5 py-2.5">
         <span className="text-[12.5px] text-faint">
-          {type === "EXPENSE" ? "Bu oy — jami chiqim" : "Bu oy — jami kirim"}
+          {type === "EXPENSE" ? "Bu oydagi chiqim" : "Bu oydagi kirim"}
         </span>
         <span className="text-[15px] font-semibold tabular-nums" style={{ color: type === "EXPENSE" ? EXPENSE_COLOR : INCOME_COLOR }}>
           {formatSom(grandTotal)}
@@ -1194,7 +1194,7 @@ function CategoryDetailSheet({
           <div>
             <p className="text-[16px] font-semibold tracking-[-0.01em]">{cat?.label ?? "Kategoriyasiz"}</p>
             <p className="mt-0.5 text-[12px] text-faint">
-              Bu oy — <span className="font-medium" style={{ color: typeColor }}>{formatSom(total)} so&apos;m</span>
+              Bu oy: <span className="font-medium" style={{ color: typeColor }}>{formatSom(total)} so&apos;m</span>
             </p>
           </div>
         </div>
@@ -2269,7 +2269,7 @@ function CategoryForm({
 function txnTitle(t: Transaction, catMap: Map<string, FinanceCategory>): string {
   const cat = t.categoryId ? catMap.get(t.categoryId) : undefined;
   const base = t.note || cat?.label || (t.type === "INCOME" ? "Kirim" : "Chiqim");
-  return `${base} — ${formatSom(t.amount)} so'm`;
+  return `${base}, ${formatSom(t.amount)} so'm`;
 }
 
 const UZ_DAYS = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];

@@ -17,7 +17,7 @@ import type { PlanStatus } from "@/lib/types";
 export const ARCHIVE_AFTER_DAYS = 7;
 
 /** Shu songa yetgach "Bugunga ko'chirish" tugmasi bloklanadi. */
-export const DEFER_LIMIT = 3;
+export const DEFER_LIMIT = 5;
 
 /** Asia/Tashkent — UTC+5, yil bo'yi o'zgarmaydi (DST yo'q). */
 const TASHKENT_OFFSET_MS = 5 * 60 * 60_000;

@@ -229,7 +229,7 @@ function TaskPicker({ value, onPick, onClose }: { value: string | null; onPick: 
         <MonoSave onClick={() => onPick(draft)}>Shu vazifa bilan</MonoSave>
       ) : (
         <>
-          <p className="px-2 pt-1 text-[13px] font-semibold text-muted">{tasks.length ? "Bugungi vazifalardan" : "Bugun ochiq vazifa yo'q — o'zingiz yozing"}</p>
+          <p className="px-2 pt-1 text-[13px] font-semibold text-muted">{tasks.length ? "Bugungi vazifalardan" : "Bugun ochiq vazifa yo'q, o'zingiz yozing"}</p>
           <div className="overflow-hidden rounded-[22px] border border-border bg-surface">
             {options.map((t) => row(t, value === t, () => onPick(t)))}
             {row("Vazifasiz fokus", value === null, () => onPick(null), true)}
@@ -285,7 +285,7 @@ function SettingsBody({ p, onClose }: { p: Pomodoro; onClose: () => void }) {
           <span className="min-w-0 flex-1">
             <span className="block text-[15.5px] font-semibold">Bildirishnoma</span>
             <span className="block text-[13px] text-faint">
-              {perm === "granted" ? "Yoqilgan — vaqt tugaganda xabar keladi" : perm === "denied" ? "Brauzerda bloklangan" : perm === "none" ? "Bu qurilmada mavjud emas" : "Ruxsat berilmagan"}
+              {perm === "granted" ? "Yoqilgan. Vaqt tugaganda xabar keladi" : perm === "denied" ? "Brauzerda bloklangan" : perm === "none" ? "Bu qurilmada mavjud emas" : "Ruxsat berilmagan"}
             </span>
           </span>
           {perm === "default" && (

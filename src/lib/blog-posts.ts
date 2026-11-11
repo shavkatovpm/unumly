@@ -11,9 +11,9 @@ export type BlogPost = {
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "teskari-fikrlash",
-    title: "Teskari fikrlash: inversion usuli va 4 qadamli amaliyot",
+    title: "Teskari fikrlash: inversion usuli va 5 qadamli amaliyot",
     description:
-      "Teskari fikrlash (inversion) — maqsadga erishish yo'lini emas, unga xalaqit beradigan sabablarni topish usuli. Ta'rif, misollar va rejaga qo'shish tartibi.",
+      "Teskari fikrlash (inversion) bu maqsadga olib boradigan yo'lni emas, unga xalaqit beradigan sabablarni izlash usuli. Ta'rifi, misollar va uni rejaga qanday qo'shish.",
     publishedAt: "2026-07-31",
     readingMinutes: 7,
   },
@@ -37,7 +37,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "time-blocking",
     title: "Time blocking: vaqt blok usuli nima va qanday ishlatiladi",
     description:
-      "Kunni soat bloklariga bo'lib rejalashtirish texnikasi. Time blocking nima, qaysi vazifalar uchun mos va Unumly Kalendarida qanday qo'llanadi.",
+      "Kunni soat bloklariga bo'lib rejalashtirish usuli. Time blocking nima, qaysi vazifalarga mos va Unumly Kalendarida qanday qo'llaniladi.",
     publishedAt: "2026-05-21",
     readingMinutes: 6,
   },
@@ -45,7 +45,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "pomodoro-texnikasi",
     title: "Pomodoro texnikasi: 25 daqiqalik fokus sessiyasi",
     description:
-      "Pomodoro nima, qachon foydali va vazifalarni Pomodoro bloklariga qanday bo'lish kerak. O'zbekcha to'liq qo'llanma.",
+      "Pomodoro nima, qachon foyda beradi va vazifalarni Pomodoro bloklariga qanday bo'lish kerak? O'zbekcha to'liq qo'llanma.",
     publishedAt: "2026-05-21",
     readingMinutes: 4,
   },
@@ -57,7 +57,7 @@ export const BLOG_POSTS_RU: BlogPost[] = [
     slug: "obratnoe-myshlenie",
     title: "Обратное мышление (инверсия): как думать от провала",
     description:
-      "Обратное мышление — метод, при котором вы ищете не путь к цели, а причины провала. Определение, примеры, 4 шага и как встроить это в план.",
+      "Обратное мышление — метод, при котором вы ищете не путь к цели, а причины провала. Определение, примеры, 5 шагов и как встроить это в план.",
     publishedAt: "2026-07-31",
     readingMinutes: 7,
   },

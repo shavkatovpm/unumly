@@ -234,8 +234,8 @@ export function TimePicker({
                   ? "O'tib ketgan vaqt"
                   : isBusy
                   ? busyTitle
-                    ? `Band: ${busyTitle} — bosib parallel task qo'shishingiz mumkin`
-                    : "Boshqa reja band qilgan — bosib parallel task qo'shishingiz mumkin"
+                    ? `Band: ${busyTitle}. Bossangiz, shu vaqtga yana bitta task qo'shiladi`
+                    : "Bu vaqt band. Bossangiz, shu vaqtga yana bitta task qo'shiladi"
                   : undefined
               }
             >

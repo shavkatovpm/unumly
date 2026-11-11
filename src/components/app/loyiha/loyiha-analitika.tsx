@@ -60,7 +60,7 @@ export function LoyihaAnalitika() {
     <div className="space-y-4">
       {/* Kategoriya bo'yicha bajarish % */}
       <div className="rounded-xl border border-border bg-surface p-4">
-        <p className="mb-3 text-[12.5px] font-semibold">Reja bo&apos;yicha bajarish — kategoriya</p>
+        <p className="mb-3 text-[12.5px] font-semibold">Kategoriya bo&apos;yicha bajarilishi</p>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {kategoriyalar.map((k) => (
             <div key={k.key} className="flex flex-col items-center rounded-lg border border-border p-3">
@@ -81,7 +81,7 @@ export function LoyihaAnalitika() {
 
       {/* Loyiha bo'yicha bajarish % */}
       <div className="rounded-xl border border-border bg-surface p-4">
-        <p className="mb-3 text-[12.5px] font-semibold">Reja bo&apos;yicha bajarish — loyiha</p>
+        <p className="mb-3 text-[12.5px] font-semibold">Loyiha bo&apos;yicha bajarilishi</p>
         {rows.length === 0 ? (
           <p className="py-4 text-center text-[12.5px] text-faint">Hali maqsad yoki belgi kiritilmagan</p>
         ) : (
@@ -116,7 +116,7 @@ export function LoyihaAnalitika() {
 
       {/* Trend */}
       <div className="rounded-xl border border-border bg-surface p-4">
-        <p className="mb-3 text-[12.5px] font-semibold">Trend — oxirgi 6 hafta</p>
+        <p className="mb-3 text-[12.5px] font-semibold">Oxirgi 6 hafta</p>
         {projects.length === 0 ? (
           <p className="py-4 text-center text-[12.5px] text-faint">Hali loyiha yo&apos;q</p>
         ) : (

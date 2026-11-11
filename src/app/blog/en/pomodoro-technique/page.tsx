@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 const STEPS: Step[] = [
   {
     name: "Pick one task",
-    text: "Exactly one — that is where the focus goes. If the task is too big, cut off a piece you can genuinely close in a single session.",
+    text: "Exactly one, because that is where your focus goes. If the task is too big, cut off a piece you can genuinely close in a single session.",
   },
   {
     name: "Set a 25-minute timer",
@@ -57,14 +57,14 @@ const STEPS: Step[] = [
   },
   {
     name: "After four sessions, take a long break",
-    text: "Following four pomodoros, rest for 15-30 minutes. Your brain needs it — the long breaks are what keep output steady until the end of the day.",
+    text: "Following four pomodoros, rest for 15-30 minutes. Your brain needs it: the long breaks are what keep your output steady until the end of the day.",
   },
 ];
 
 const FAQ: QA[] = [
   {
     q: "Why 25 minutes specifically?",
-    a: "Francesco Cirillo settled on that length through practice: long enough to get real work done, short enough that attention does not drift. Some people prefer 20 minutes, others 45 — both variants are fine.",
+    a: "Francesco Cirillo settled on that length through practice: long enough to get real work done, short enough that attention does not drift. Some people prefer 20 minutes, others 45, and either is fine.",
   },
   {
     q: "What if someone interrupts mid-session?",
@@ -72,7 +72,7 @@ const FAQ: QA[] = [
   },
   {
     q: "How many pomodoros should I do per day?",
-    a: "Four to six is plenty when starting out. Experienced users reach 8-12, but the count is not the goal — the work finished is. Sixteen pomodoros in a row is an endurance test, not productivity.",
+    a: "Four to six is plenty when starting out. Experienced users reach 8-12, but the goal is finished work, not a high count. Sixteen pomodoros in a row is an endurance test, not productivity.",
   },
   {
     q: "Is the Pomodoro Technique tiring?",
@@ -143,7 +143,7 @@ export default function Page() {
           ).
         </p>
         <p className="mt-3 text-muted">
-          &quot;Pomodoro&quot; is Italian for tomato — the name comes from the
+          &quot;Pomodoro&quot; is Italian for tomato. The name comes from the
           tomato-shaped kitchen timer Cirillo used.
         </p>
       </Section>
@@ -155,20 +155,20 @@ export default function Page() {
       <Section title="When it helps most">
         <ul className="space-y-2 text-muted">
           <li>
-            <strong className="text-foreground">Difficult tasks</strong> — when
+            <strong className="text-foreground">Difficult tasks</strong>: when
             starting is the obstacle, &quot;only 25 minutes&quot; lowers the
             psychological barrier.
           </li>
           <li>
-            <strong className="text-foreground">Scattered attention</strong> — the
+            <strong className="text-foreground">Scattered attention</strong>: the
             timer sets a boundary, and the mind wanders less inside it.
           </li>
           <li>
-            <strong className="text-foreground">Tiring quickly</strong> — short
+            <strong className="text-foreground">Tiring quickly</strong>: short
             stretches and forced breaks push fatigue further out.
           </li>
           <li>
-            <strong className="text-foreground">Exam preparation</strong> — long
+            <strong className="text-foreground">Exam preparation</strong>: long
             study sessions are easier to enter through small steps.
           </li>
         </ul>
@@ -176,8 +176,8 @@ export default function Page() {
 
       <Section title="When not to use it">
         <p className="text-muted">
-          Pomodoro does not fit every kind of work. Creative work — writing,
-          design, music — often needs 90-120 minutes of unbroken depth: you are
+          Pomodoro does not fit every kind of work. Creative work (writing,
+          design, music) often needs 90-120 minutes of unbroken depth: you are
           just entering flow when the timer goes off. For that,{" "}
           <Link href="/blog/en/time-blocking" className={A}>
             time blocking

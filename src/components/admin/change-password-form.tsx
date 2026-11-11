@@ -37,7 +37,7 @@ export function ChangePasswordForm({ usingDefault }: { usingDefault: boolean }) 
       {usingDefault && (
         <div className="mb-4 flex items-start gap-2 rounded-md border border-warm/30 bg-warm-soft px-3 py-2 text-[12px] text-warm">
           <AlertCircle className="mt-0.5 size-3.5 shrink-0" />
-          <p>Default parol ishlatilyapti — uni o&apos;zgartirish tavsiya etiladi.</p>
+          <p>Standart parol ishlatilyapti. Uni o&apos;zgartirgan ma&apos;qul.</p>
         </div>
       )}
 

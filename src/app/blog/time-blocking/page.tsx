@@ -38,27 +38,27 @@ export const metadata: Metadata = {
 const FAQ: QA[] = [
   {
     q: "Time blocking va Google Calendar bir xil narsami?",
-    a: "Yo'q. Google Calendar — bu vositadan biri; time blocking esa metodologiya. Calendar'da odatda yig'ilishlar yoziladi. Time blocking'da esa har bir ish (hisobot yozish, dasturlash, o'qish) ham vaqt blokiga ko'chiriladi — go'yo bu ham yig'ilish.",
+    a: "Yo'q. Google Calendar vositalardan biri, time blocking esa usul. Calendar'ga odatda faqat yig'ilishlar yoziladi. Time blocking'da esa har bir ish (hisobot yozish, dasturlash, o'qish) ham vaqt blokiga qo'yiladi, xuddi u ham yig'ilishdek.",
   },
   {
     q: "Bloklar qancha uzunlikda bo'lishi kerak?",
-    a: "Chuqur ish uchun 90–120 daqiqa; yig'ilish uchun 30–60; kichik ishlar uchun 15–30. Eng katta xato — 30 daqiqali bloklar bilan chuqur ish rejalashtirish: shu vaqtda endigina e'tibor jamlana boshlaydi.",
+    a: "Chuqur ish uchun 90–120 daqiqa; yig'ilish uchun 30–60; kichik ishlar uchun 15–30. Eng katta xato chuqur ishni 30 daqiqalik bloklarga rejalashtirish, chunki e'tibor endigina jamlanganda vaqt tugaydi.",
   },
   {
     q: "Time blocking kimga mos kelmaydi?",
-    a: "Kuni butunlay kutilmagan ishlardan iborat odamlarga (qo'ng'iroq markazi operatori, navbatchi shifokor). Bunday ishlarda «qo'riqchi blok» formati ko'proq ishlaydi — kun bo'ylab faqat tanaffus va dam uchun bloklar belgilanadi, qolgani reaktiv.",
+    a: "Kuni butunlay kutilmagan ishlardan iborat odamlarga (qo'ng'iroq markazi operatori, navbatchi shifokor). Bunday ishlarda «qo'riqchi blok» usuli yaxshiroq: kun davomida faqat tanaffus va dam olish uchun bloklar qo'yiladi, qolgan vaqt kelgan ishga qarab o'tadi.",
   },
   {
     q: "Yig'ilish kutilmaganda kelsa nima qilish?",
-    a: "Bloklarni qayta tartiblang, lekin kun rejasini umuman bekor qilmang. Bir blok kechiksa, qolganlari avtomatik suriladi — kalendar buni ko'rsatib turadi. Agar 2–3 ta blok kechiksa, kun yakunida sabablarni yozib qo'ying: bu odatlanish manbai.",
+    a: "Bloklarni qayta tartiblang, lekin kun rejasini umuman bekor qilmang. Bir blok kechiksa, qolganlari ham suriladi, kalendarda buni ko'rib turasiz. Agar 2–3 ta blok kechiksa, kun oxirida sababini yozib qo'ying: keyingi safar shundan saboq olasiz.",
   },
   {
     q: "Time blocking va Pomodoro birga ishlatib bo'ladimi?",
-    a: "Ha, juftlik yaxshi ishlaydi. Time blocking bilan 90 daqiqalik chuqur ish bloki ajratiladi, ichida esa 3 ta Pomodoro sessiyasi o'tkaziladi (25 + 5 + 25 + 5 + 25). Bu kombinatsiya yozish, dasturlash va o'rganishda samarali.",
+    a: "Ha, ikkalasi birga yaxshi ishlaydi. Time blocking bilan 90 daqiqalik chuqur ish bloki ajratiladi, ichida esa 3 ta Pomodoro sessiyasi o'tkaziladi (25 + 5 + 25 + 5 + 25). Bu yozish, dasturlash va o'qish-o'rganishda ayniqsa qulay.",
   },
   {
     q: "Har kuni bloklarni qayta tuzish charchatadimi?",
-    a: "Birinchi 2 haftada — ha. Keyin shablonlar paydo bo'ladi: sport — har kuni ertalab, chuqur ish — 9:00 dan, yig'ilishlar — chorshanba. Shablon bo'lgach, kun tuzish 5–7 daqiqaga qisqaradi.",
+    a: "Birinchi 2 hafta, ha. Keyin tayyor shablonlar paydo bo'ladi: sport har kuni ertalab, chuqur ish 9:00 dan, yig'ilishlar chorshanba kuni. Shablon bo'lgach, kun tuzish 5–7 daqiqaga qisqaradi.",
   },
 ];
 
@@ -75,10 +75,10 @@ export default function Page() {
       answer={
         <>
           <strong className="text-foreground">Qisqa javob:</strong> Time blocking
-          — kun davomidagi har bir soatni oldindan ma&apos;lum vazifa yoki vazifa
-          turiga ajratish usuli. &quot;Bugun nimadir qilaman&quot; o&apos;rniga
+          bu kundagi har bir soatni oldindan aniq bir vazifa yoki vazifa
+          turiga ajratib qo&apos;yish usuli. &quot;Bugun nimadir qilaman&quot; o&apos;rniga
           &quot;soat 09:00 dan 10:30 gacha hisobotni yozaman&quot; deyiladi.
-          Chuqur ish uchun bloklar 90–120 daqiqa; kunning 60–70%i bloklanadi,
+          Chuqur ish uchun bloklar 90–120 daqiqa bo&apos;ladi. Kunning 60–70%i bloklanadi,
           qolgani kutilmagan ishlar uchun bo&apos;sh qoladi.
         </>
       }
@@ -94,17 +94,17 @@ export default function Page() {
     >
       <Section title="Time blocking nima?">
         <p className="text-muted">
-          Time blocking (vaqt bloklash) — kunni soat bloklariga bo&apos;lib
-          rejalashtirish texnikasi. Har bir vazifa go&apos;yo yig&apos;ilishdek —
+          Time blocking (vaqt bloklash) kunni soat bloklariga bo&apos;lib
+          rejalashtirish usuli. Har bir vazifa xuddi yig&apos;ilishdek
           aniq boshlanish va tugash vaqti bilan kalendarga yoziladi. Sababi
           oddiy: vazifaga aniq vaqt belgilanmagan bo&apos;lsa, u kun davomida
           orqaga suriladi va ko&apos;p hollarda bajarilmaydi.
         </p>
         <p className="mt-3 text-muted">
-          Texnikani &quot;Deep Work&quot; muallifi Cal Newport keng
-          ommalashtirgan — uning fikricha, taqvimga yozilmagan ish soatlar
-          davomida miyada &quot;ochiq tab&quot; bo&apos;lib turadi va fokusni
-          susaytiradi (manba:{" "}
+          Bu usulni &quot;Deep Work&quot; kitobi muallifi Cal Newport
+          ommalashtirgan. Uning fikricha, kalendarga yozilmagan ish soatlab
+          xayolda &quot;ochiq tab&quot; bo&apos;lib turadi va diqqatni
+          chalg&apos;itadi (manba:{" "}
           <a
             href="https://calnewport.com/deep-work-rules-for-focused-success-in-a-distracted-world/"
             rel="noopener nofollow"
@@ -120,27 +120,27 @@ export default function Page() {
       <Section title="Qaysi vazifalar uchun mos?">
         <ul className="space-y-2 text-muted">
           <li>
-            <strong className="text-foreground">Chuqur ish</strong> — dasturlash,
-            yozish, dizayn, o&apos;qish. 90–120 daqiqalik bloklar ideal.
+            <strong className="text-foreground">Chuqur ish</strong>: dasturlash,
+            yozish, dizayn, o&apos;qish. Bunga 90–120 daqiqalik bloklar eng mos.
           </li>
           <li>
-            <strong className="text-foreground">Yig&apos;ilishlar</strong> — aniq
+            <strong className="text-foreground">Yig&apos;ilishlar</strong>: aniq
             boshlanish va tugash vaqti bilan.
           </li>
           <li>
-            <strong className="text-foreground">Email va xabarlar</strong> —
-            kuniga 1–2 marta, 30 daqiqalik blok ichida. Qolgan vaqt xabardonlar
-            yopiq.
+            <strong className="text-foreground">Email va xabarlar</strong>:
+            kuniga 1–2 marta, 30 daqiqalik blok ichida. Qolgan vaqtda
+            bildirishnomalar o&apos;chiq turadi.
           </li>
           <li>
-            <strong className="text-foreground">Sport, ovqat, dam</strong> —
-            bog&apos;lanmagandek tuyulsa-da, bu bloklar bo&apos;lmasa kun reja
-            boshqa narsalar bilan to&apos;ladi.
+            <strong className="text-foreground">Sport, ovqat, dam</strong>:
+            ish bilan bog&apos;liq emasdek tuyuladi, lekin bu bloklar bo&apos;lmasa
+            kuningiz boshqa narsalar bilan to&apos;lib ketadi.
           </li>
         </ul>
       </Section>
 
-      <Section title="Time blocking, Pomodoro va to'-do farqi">
+      <Section title="Time blocking, Pomodoro va to-do farqi">
         <TableWrap>
           <thead>
             <tr className="border-b border-border text-left text-muted">
@@ -171,7 +171,7 @@ export default function Page() {
             </tr>
             <tr>
               <td className="py-2.5 pr-3 font-medium text-foreground">
-                To&apos;-do ro&apos;yxat
+                To-do ro&apos;yxat
               </td>
               <td className="py-2.5 pr-3">–</td>
               <td className="py-2.5">Kichik, tez ishlar</td>
@@ -179,11 +179,11 @@ export default function Page() {
           </tbody>
         </TableWrap>
         <p className="mt-3 text-muted">
-          Aralash ishlatish odatiy:{" "}
+          Ko&apos;pincha ularni aralashtirib ishlatishadi:{" "}
           <Link href="/blog/kunlik-rejalashtirish" className={A}>
             kunlik reja
           </Link>{" "}
-          bilan umumiy struktura tuziladi, asosiy ishlar time blocking bilan
+          bilan kunning umumiy tartibi tuziladi, asosiy ishlar time blocking bilan
           kalendarga ko&apos;chiriladi, har blok ichida esa Pomodoro sessiyalari
           o&apos;tkaziladi.
         </p>
@@ -203,8 +203,8 @@ export default function Page() {
         </p>
         <p className="mt-3 text-muted">
           Boshlash uchun: ertaga 3 ta katta vazifani 90 daqiqalik bloklarga
-          joylashtiring. Qolgan vaqt — kichik ishlar, dam va yig&apos;ilishlar
-          uchun.
+          joylashtiring. Qolgan vaqt kichik ishlar, dam olish va yig&apos;ilishlar
+          uchun qoladi.
         </p>
       </Section>
 
@@ -212,18 +212,18 @@ export default function Page() {
         <ol className="space-y-3 text-muted">
           <li>
             <strong className="text-foreground">100% bloklash.</strong> Kunning
-            har bir daqiqasini bloklash — buziluvchan reja. 60–70% bloklang, 30%
+            har bir daqiqasini bloklasangiz, reja tez buziladi. 60–70% bloklang, 30%
             bo&apos;sh qoldiring (kutilmagan ishlar uchun).
           </li>
           <li>
             <strong className="text-foreground">Buferdan voz kechish.</strong>{" "}
-            Har bir blok orasiga 10–15 daqiqa bo&apos;sh joy qo&apos;ying —
-            blokdan blokga o&apos;tish vaqti, kichik tanaffuslar uchun.
+            Bloklar orasida 10–15 daqiqa bo&apos;sh vaqt qoldiring. Bu bir
+            ishdan boshqasiga o&apos;tish va qisqa tanaffus uchun kerak.
           </li>
           <li>
             <strong className="text-foreground">Optimistik baholash.</strong>{" "}
             Vazifaga sarflanadigan vaqtni kamida 25% ortig&apos;i bilan
-            belgilang. Birinchi haftada bu eng katta saboq beradi.
+            belgilang. Birinchi haftada bu sizga ko&apos;p narsani o&apos;rgatadi.
           </li>
         </ol>
         <p className="mt-3 text-muted">

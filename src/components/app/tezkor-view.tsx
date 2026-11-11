@@ -92,7 +92,7 @@ export function TezkorView() {
             </p>
             <p className="mx-auto mt-2 max-w-sm text-[13px] leading-relaxed text-muted">
               Yo&apos;lda esda saqlash kerak narsalar ko&apos;pmi? Har qatorga
-              bittadan yozing — bir ro&apos;yhatga jam bo&apos;ladi.
+              bittadan yozing, hammasi bitta ro&apos;yhatga tushadi.
             </p>
             {/* Desktop: asosiy text ostida kesik chiziqli qo'shish card (mobil FAB) */}
             <button
@@ -456,7 +456,7 @@ function CreateListModalDesktop({
                   <input
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Nom (ixtiyoriy) — masalan, Bozor ro'yhati"
+                    placeholder="Nomi (ixtiyoriy), masalan: Bozor ro'yhati"
                     className="w-full rounded-md border border-border bg-background px-3 py-2 text-[14px] placeholder:text-faint focus:border-border-strong focus:outline-none"
                   />
                   <textarea

@@ -47,51 +47,51 @@ const SIGN_UP_STEPS = [
 const FAQS = [
   {
     q: "Unumly nima?",
-    a: "Unumly: kunlik, haftalik, oylik va yillik vazifalarni rejalashtirish, boshqarish va bajarish uchun mo'ljallangan o'zbek tilidagi minimalistik productivity ilovasi. Brauzer orqali ishlaydi yoki Telegram Mini App sifatida ochiladi.",
+    a: "Unumly o'zbek tilidagi sodda reja ilovasi. Unda kunlik, haftalik, oylik va yillik vazifalarni rejalashtirib, bajarib borasiz. Brauzerda ishlaydi, Telegram Mini App sifatida ham ochiladi.",
   },
   {
-    q: "Ro'yxatdan o'tish qanday amalga oshiriladi?",
-    a: "Ro'yxatdan o'tish Telegram bot (@unumlybot) orqali. Botda telefon raqamingizni ulasangiz, bot 6-xonali kod yuboradi. Shu kodni saytda kiritib kirish amalga oshiriladi. Veb-saytda telefon raqami yozish maydoni yo'q.",
+    q: "Qanday ro'yxatdan o'taman?",
+    a: "Ro'yxatdan o'tish Telegram bot (@unumlybot) orqali bo'ladi. Botga telefon raqamingizni ulashsangiz, u 6-xonali kod yuboradi. Shu kodni saytga kiritasiz va kirasiz. Saytda telefon raqami yoziladigan joy yo'q.",
   },
   {
     q: "Ma'lumotlarim qaerda saqlanadi?",
-    a: "Kirgan foydalanuvchilar uchun rejalar bulutda (Postgres) saqlanadi va qurilmalar orasida sinxronlanadi. Kirmagan holatda esa rejalar faqat brauzer xotirasida (localStorage) saqlanadi va sinxronlanmaydi. Birinchi marta kirganingizda localStorage'dagi rejalar avtomatik ravishda bulutga ko'chiriladi.",
+    a: "Kirgan foydalanuvchilar uchun rejalar bulutda (Postgres) saqlanadi va qurilmalar orasida sinxronlanadi. Kirmagan holatda esa rejalar faqat brauzer xotirasida (localStorage) saqlanadi va sinxronlanmaydi. Birinchi marta kirganingizda localStorage'dagi rejalar o'zi bulutga ko'chadi.",
   },
   {
     q: "Pul to'lash kerakmi?",
-    a: "Yo'q. Unumly to'liq bepul. Asosiy funksiyalar (rejalashtirish, kalendar, bot bildirishnomalari) doimo bepul qoladi.",
+    a: "Yo'q, Unumly bepul. Asosiy imkoniyatlar (rejalashtirish, kalendar, bot bildirishnomalari) doim bepul bo'lib qoladi.",
   },
   {
     q: "Qanday qurilmalarda ishlaydi?",
-    a: "Zamonaviy brauzerga ega bo'lgan har qanday qurilmada: kompyuter, telefon, planshet. Telegram'da Mini App sifatida ham ochish mumkin. Chrome, Safari, Firefox, Edge: barchasida bir xil ishlaydi.",
+    a: "Zamonaviy brauzeri bor har qanday qurilmada: kompyuter, telefon yoki planshetda. Telegram'da Mini App sifatida ham ochsa bo'ladi. Chrome, Safari, Firefox va Edge'da bir xil ishlaydi.",
   },
   {
-    q: "Vazifalarni o'chirsam, ular qaytib kelmaydimi?",
-    a: "Kelishadi. Unumly yumshoq o'chirish (soft delete) ishlatadi: o'chirilgan vazifalar 30 kun davomida \"O'chirilgan\" bo'limida saqlanadi va qaytarish mumkin. 30 kundan keyin avtomatik butunlay o'chiriladi.",
+    q: "O'chirgan vazifamni qaytarsa bo'ladimi?",
+    a: "Ha. Unumly yumshoq o'chirish (soft delete) ishlatadi: o'chirilgan vazifa 30 kun \"O'chirilgan\" bo'limida turadi, shu muddat ichida uni qaytarish mumkin. 30 kundan keyin u butunlay o'chib ketadi.",
   },
   {
     q: "Telegram bot orqali nima qila olaman?",
-    a: "Bot vaqt belgilangan vazifalar uchun bildirishnoma yuboradi va Tezkor ro'yhatlar uchun item qabul qiladi. Bildirishnomaning ostida \"Bajarildi\" tugmasi bo'ladi: to'g'ridan-to'g'ri Telegram ichidan vazifani bajarilgan deb belgilash mumkin. Botga oddiy matn yuborsangiz, u Tezkor ro'yhatga item bo'lib qo'shiladi.",
+    a: "Bot vaqt belgilangan vazifalar uchun bildirishnoma yuboradi va Tezkor ro'yhatlar uchun item qabul qiladi. Bildirishnoma ostida \"Bajarildi\" tugmasi bor, vazifani Telegramdan chiqmasdan belgilab qo'yasiz. Botga oddiy matn yozsangiz, u Tezkor ro'yhatga qo'shiladi.",
   },
   {
     q: "Tezkor nima va Reja'dan farqi nimada?",
-    a: "Tezkor — yengil, vaqtsiz ro'yhatlar uchun (bozor, sumka, esda saqlash). Bitta ro'yhatga ko'p item kiradi, ularning har biri checkbox bilan belgilanadi. Reja esa sana/vaqt bog'langan vazifalar uchun, ularning eslatmasi botdan keladi.",
+    a: "Tezkor vaqti yo'q oddiy ro'yhatlar uchun: bozorlik, sumkaga solinadigan narsalar, esdan chiqmasligi kerak ishlar. Bitta ro'yhatga ko'p narsa yoziladi va har birini belgilab borasiz. Reja esa sanasi va vaqti bor vazifalar uchun, ular haqida bot eslatib turadi.",
   },
   {
     q: "Bildirishnomalarni qanday boshqarish mumkin?",
-    a: "Sozlamalar bo'limida muhimlik darajasi bo'yicha bildirishnomalarni alohida-alohida yoqib-o'chirish mumkin: Yuqori, O'rta, Past va Vaqtsiz vazifalar uchun.",
+    a: "Sozlamalarda bildirishnomalarni muhimlik darajasiga qarab alohida yoqib-o'chirasiz: Yuqori, O'rta, Past va Vaqtsiz vazifalar uchun.",
   },
   {
     q: "Bot eslatmasi qachon yetib keladi?",
-    a: "Default holatda eslatma vazifa vaqtidan 10 daqiqa oldin yuboriladi — tayyorlanishga ulgurish uchun. Sozlamalardan account-darajadagi defaultni O'z vaqtida, 10, 20 yoki 30 daqiqa avval qilib o'zgartirishingiz mumkin. Har bir alohida reja uchun esa Batafsil dialogida \"Eslatma\" tugmasini bosib shu 4 ta variantdan tanlash mumkin.",
+    a: "Odatda eslatma vazifa vaqtidan 10 daqiqa oldin keladi, shunda tayyorlanishga ulgurasiz. Sozlamalarda buni barcha rejalar uchun o'zgartirish mumkin: O'z vaqtida, 10, 20 yoki 30 daqiqa avval. Bitta rejaga alohida vaqt kerak bo'lsa, Batafsil oynasida \"Eslatma\" tugmasini bosib shu 4 ta variantdan birini tanlang.",
   },
   {
     q: "Unumly boshqa to-do ilovalardan nimasi bilan farq qiladi?",
-    a: "Unumly o'zbek tilida, minimalistik dizaynga ega va Telegram bilan chuqur integratsiyalashgan. Todoist yoki TickTick'dan farqli o'laroq, ortiqcha imkoniyatlar va plitalar yo'q: faqat reja tuzish, ko'rish va bajarish.",
+    a: "Unumly o'zbek tilida, dizayni sodda va Telegram bilan yaxshi bog'langan. Todoist yoki TickTick'dagidek ortiqcha imkoniyatlar yo'q: faqat reja tuzasiz, ko'rasiz va bajarasiz.",
   },
   {
     q: "Internetsiz ishlaydimi?",
-    a: "Brauzerda ochilgan holatda saytni qisman ko'ra olasiz, lekin yangi rejalarni saqlash va sinxronlash uchun internet kerak. Telegram Mini App rejimida ham internet zarur.",
+    a: "Brauzerda ochiq turgan saytni qisman ko'ra olasiz, lekin yangi rejani saqlash va sinxronlash uchun internet kerak. Telegram Mini App ham internetsiz ishlamaydi.",
   },
 ];
 
@@ -129,8 +129,8 @@ export default function HaqidaPage() {
           <p className="mt-5 max-w-2xl text-[15.5px] leading-relaxed text-muted">
             Unumly ilovasidan foydalanish bo&apos;yicha to&apos;liq qo&apos;llanma:
             ro&apos;yxatdan o&apos;tishdan tortib har bir bo&apos;limning aniq
-            imkoniyatlarigacha. Hujjat mavjud xususiyatlarni tavsiflaydi:
-            kelajakdagi rejalar alohida belgilanadi.
+            imkoniyatlarigacha. Bu yerda hozir bor imkoniyatlar yozilgan,
+            kelajakdagi rejalar alohida belgilab qo&apos;yilgan.
           </p>
         </header>
 
@@ -140,18 +140,17 @@ export default function HaqidaPage() {
         {/* ─── 1. Umumiy ─────────────────────────────────────── */}
         <Section id="umumiy" title="1. Umumiy ma'lumot">
           <p>
-            <strong>Unumly</strong>: o&apos;zbek tilidagi minimalistik
-            productivity ilovasi. Asosiy maqsadi: kunlik, haftalik, oylik va
-            yillik vazifalarni bir joyda rejalashtirish, boshqarish va
-            bajarish. Ilovada ortiqcha imkoniyatlar, murakkab sozlamalar yoki
-            plitalar yo&apos;q: faqat reja tuzish va bajarish bilan bog&apos;liq
-            asosiy ish oqimlari.
+            <strong>Unumly</strong> o&apos;zbek tilidagi sodda reja
+            ilovasi. U kunlik, haftalik, oylik va yillik vazifalarni bir
+            joyda rejalashtirish va bajarish uchun yaratilgan. Ilovada
+            ortiqcha imkoniyatlar va murakkab sozlamalar yo&apos;q: faqat
+            reja tuzish va uni bajarish uchun kerakli narsalar bor.
           </p>
           <p>
             Ilova ikki rejimda ishlaydi:{" "}
             <strong>brauzerda</strong> (unumly.uz manzilida) va{" "}
             <strong>Telegram Mini App</strong> sifatida (bot ichidan).
-            Foydalanuvchi tomonida hech narsa o&apos;rnatish kerak emas.
+            Hech narsa o&apos;rnatish shart emas.
           </p>
 
           <h3>Kim uchun?</h3>
@@ -159,13 +158,13 @@ export default function HaqidaPage() {
             <li>O&apos;quvchi va talabalar: darslar va loyihalarni rejalashtirish uchun</li>
             <li>Freelancer va mustaqil mutaxassislar: mijoz ishlarini kuzatish uchun</li>
             <li>Kichik biznes egalari: kundalik vazifalarni tartibga solish uchun</li>
-            <li>Kundalik hayotini tartibli olib borishni xohlovchi har kim</li>
+            <li>Kunini tartibli o&apos;tkazmoqchi bo&apos;lgan har bir kishi</li>
           </ul>
 
-          <h3>Asosiy farqlovchi xususiyatlar</h3>
+          <h3>Nimasi bilan farq qiladi</h3>
           <ul>
             <li>O&apos;zbek tilida (boshqa rejalashtirish ilovalarining ko&apos;pchiligi inglizcha)</li>
-            <li>Telegram bilan chuqur integratsiya: bot bildirishnomalari, Mini App, bot ichidan bajarish</li>
+            <li>Telegram bilan yaxshi bog&apos;langan: bot bildirishnomalari, Mini App, vazifani botning o&apos;zida belgilash</li>
             <li>Minimalistik dizayn: ortiqcha tugmalar va menyular yo&apos;q</li>
             <li>Telefon raqami saytda emas, Telegram orqali tasdiqlanadi</li>
             <li>Bepul, reklamasiz</li>
@@ -175,10 +174,10 @@ export default function HaqidaPage() {
         {/* ─── 2. Boshlash ───────────────────────────────────── */}
         <Section id="boshlash" title="2. Boshlash (Kirish)">
           <p>
-            Unumly Telegram orqali kirish tizimini ishlatadi. Bu degani:
-            veb-saytda telefon raqami yozish maydoni <strong>yo&apos;q</strong>;
-            barcha tasdiqlash Telegram bot ichida amalga oshadi. Bu:
-            xavfsizroq va SMS narxidan tashqari ishlaydi.
+            Unumly&apos;ga Telegram orqali kiriladi. Ya&apos;ni saytda
+            telefon raqami yoziladigan joy <strong>yo&apos;q</strong>, hamma
+            tasdiqlash Telegram bot ichida bo&apos;ladi. Bu xavfsizroq va
+            SMS uchun pul ketmaydi.
           </p>
 
           <h3>5 qadamda kirish</h3>
@@ -198,10 +197,10 @@ export default function HaqidaPage() {
 
           <h3>Telegram Mini App rejimi</h3>
           <p>
-            Botda Mini App tugmasini bossangiz, Unumly Telegram ichida to&apos;la
-            interfeys bilan ochiladi. Bu holatda kod kiritish shart emas:
-            Telegram&apos;ning <code>initData</code> mexanizmi orqali avtomatik
-            kirasiz. Bu eng tezkor yo&apos;l.
+            Botda Mini App tugmasini bossangiz, Unumly Telegram ichida to&apos;liq
+            ochiladi. Bunda kod kiritish shart emas: Telegram&apos;ning
+            <code>initData</code> mexanizmi orqali o&apos;zingiz kirib
+            qolasiz. Bu eng tez yo&apos;l.
           </p>
 
           <h3>Sessiya muddati va xavfsizlik</h3>
@@ -217,7 +216,7 @@ export default function HaqidaPage() {
         <Section id="tushunchalar" title="3. Asosiy tushunchalar">
           <h3>Reja (Plan)</h3>
           <p>
-            <strong>Reja</strong>: aniq bir vaqt yoki kunga bog&apos;langan
+            <strong>Reja</strong> bu aniq bir kun yoki vaqtga bog&apos;langan
             vazifa. Misol: &quot;Ertaga soat 10:00 da yig&apos;ilish&quot;.
             Rejalarda sarlavha, sana, vaqt (ixtiyoriy), muhimlik darajasi va
             status bo&apos;ladi. Rejalar <em>Bugun</em>, <em>Agenda</em> va{" "}
@@ -226,7 +225,7 @@ export default function HaqidaPage() {
 
           <h3>G&apos;oya (Ideya)</h3>
           <p>
-            <strong>G&apos;oya</strong>: vaqt belgilanmagan, lekin uzoq
+            <strong>G&apos;oya</strong> bu vaqti belgilanmagan, uzoq
             muddatli niyat. Misol: &quot;Ingliz tilini o&apos;rganish&quot;.
             G&apos;oyalar <em>Reja</em> bo&apos;limida kategoriyalar
             bo&apos;yicha tartiblanadi. G&apos;oyaga sana belgilansa, u
@@ -251,7 +250,7 @@ export default function HaqidaPage() {
           </ul>
           <p>
             Vazifaga muhimlik belgilamaslik ham mumkin:{" "}
-            <strong>Vaqtsiz/belgisiz</strong> deb hisoblanadi.
+            <strong>Vaqtsiz/belgisiz</strong> bo&apos;lib qoladi.
           </p>
 
           <h3>Status</h3>
@@ -266,17 +265,17 @@ export default function HaqidaPage() {
         <Section id="bugun" title="4. Bugun bo'limi">
           <p className="text-faint">URL: <code>/bugun</code></p>
           <p>
-            <strong>Bugun</strong>: bir kunlik vazifalarning markaziy
-            ko&apos;rinishi. Sahifa ochilganda darhol bugungi rejalarni ko&apos;rasiz,
-            vaqt bo&apos;ylab guruhlangan holda.
+            <strong>Bugun</strong> bo&apos;limida shu kunning vazifalari
+            jamlangan. Sahifani ochishingiz bilan bugungi rejalarni vaqt
+            bo&apos;yicha guruhlangan holda ko&apos;rasiz.
           </p>
 
           <h3>Vazifalar qanday guruhlangan</h3>
           <ul>
             <li>
-              <strong>Kechikkan</strong>: bugungi, vaqti belgilangan va
-              belgilangan davomiyligi ham o&apos;tib ketgan, hali bajarilmagan
-              rejalar — qizil belgi bilan eng tepada chiqadi
+              <strong>Kechikkan</strong>: vaqti va davomiyligi o&apos;tib
+              ketgan, lekin hali bajarilmagan bugungi rejalar. Ular qizil
+              belgi bilan eng tepada turadi
             </li>
             <li><strong>Yarim kechasi</strong>: 00:00 dan 03:59 gacha</li>
             <li><strong>Ertalab</strong>: 04:00 dan 11:59 gacha</li>
@@ -296,42 +295,42 @@ export default function HaqidaPage() {
             Kun tugagach bajarilmay qolgan reja ertasiga bugungi
             ro&apos;yxatni to&apos;ldirib yubormaydi. U sahifaning eng
             pastidagi yopiq <strong>&laquo;Bajarilmagan: N&raquo;</strong>{" "}
-            bo&apos;limiga tushadi — bosilganda ochiladi. Har bir vazifa uchun
+            bo&apos;limiga tushadi, uni bosib ochasiz. Har bir vazifa uchun
             uch amal bor:
           </p>
           <ul>
             <li>
-              <strong>Bajarildi belgisi</strong> — chapdagi doira. Vazifani
-              haqiqatda bajargan, lekin belgilashni esdan chiqargan
-              bo&apos;lsangiz shu yerdan belgilaysiz: vazifa{" "}
+              <strong>Bajarildi belgisi</strong> (chapdagi doira). Vazifani
+              bajargan-u, belgilashni unutgan bo&apos;lsangiz, shu yerdan
+              belgilaysiz: vazifa{" "}
               <em>Bajarilgan</em> bo&apos;limiga o&apos;tadi
             </li>
             <li>
-              <strong>Bugunga ko&apos;chirish</strong> — vazifa bugungi sanaga
+              <strong>Bugunga ko&apos;chirish</strong>: vazifa bugungi sanaga
               o&apos;tadi va yana odatdagi ro&apos;yxatda paydo bo&apos;ladi
             </li>
             <li>
-              <strong>Kerak emas ekan</strong> — vazifa yopiladi, lekin
-              o&apos;chirilmaydi: <em>Arxiv</em> bo&apos;limida saqlanib qoladi
+              <strong>Kerak emas ekan</strong>: vazifa yopiladi, lekin
+              o&apos;chirilmaydi, <em>Arxiv</em> bo&apos;limida saqlanib qoladi
             </li>
           </ul>
           <p>
             Nechanchi marta ko&apos;chirayotganingiz kartochkada
             ko&apos;rinadi (&laquo;2-marta ko&apos;chirilyapti&raquo;).
             Hisoblagich faqat <em>muddati kelgan yoki o&apos;tgan</em> vazifani
-            kechroqqa surganda oshadi — kelajakdagi rejani boshqa kunga
-            tartiblash bunga kirmaydi. Uch martadan keyin ko&apos;chirish
+            kechroqqa surganda oshadi. Kelajakdagi rejani boshqa kunga
+            o&apos;tkazish hisobga olinmaydi. Uch martadan keyin ko&apos;chirish
             tugmasi bloklanadi: vazifani bajarish yoki kerak emas deb belgilash
             kerak bo&apos;ladi.
           </p>
           <p>
             Yetti kundan ortiq bajarilmay qolgan vazifa avtomatik ravishda{" "}
             <em>Arxiv</em> bo&apos;limiga o&apos;tadi. Hech narsa
-            o&apos;chirilmaydi — arxivdan istagan vaqtda bugunga qaytarish
+            o&apos;chirilmaydi, arxivdan uni istalgan vaqtda bugunga qaytarish
             mumkin.
           </p>
 
-          <h3>Foydalanuvchi nima qila oladi</h3>
+          <h3>Nima qila olasiz</h3>
           <ul>
             <li>
               <strong>Yangi reja qo&apos;shish</strong>: yuqoridagi input
@@ -373,9 +372,9 @@ export default function HaqidaPage() {
         <Section id="agenda" title="5. Agenda bo'limi">
           <p className="text-faint">URL: <code>/agenda</code></p>
           <p>
-            <strong>Agenda</strong>: ertangi kun va undan keyingi bir necha
-            kunlardagi rejalarni bir nuqtadan ko&apos;rish uchun. Har bir kun
-            o&apos;z bo&apos;limiga ega, ichida vazifalar vaqt bo&apos;yicha
+            <strong>Agenda</strong> ertaga va undan keyingi bir necha kundagi
+            rejalarni bir joyda ko&apos;rish uchun. Har bir kunning o&apos;z
+            bo&apos;limi bor, ichidagi vazifalar vaqt bo&apos;yicha
             tartiblangan.
           </p>
 
@@ -388,8 +387,8 @@ export default function HaqidaPage() {
             <li>Bo&apos;sh kunlar uchun &quot;Hozircha reja yo&apos;q&quot; xabari ko&apos;rinadi</li>
           </ul>
           <p>
-            Agenda: &quot;ertangi haftaga kuchli boshlanish&quot; uchun
-            ko&apos;rib chiqish bo&apos;limi.
+            Agenda keyingi kunlarni oldindan ko&apos;rib chiqib, haftani
+            yaxshi boshlashga yordam beradi.
           </p>
         </Section>
 
@@ -397,11 +396,11 @@ export default function HaqidaPage() {
         <Section id="tezkor" title="6. Tezkor bo'limi">
           <p className="text-faint">URL: <code>/tezkor</code></p>
           <p>
-            <strong>Tezkor</strong>: yengil, vaqt belgilanmaydigan
-            ro&apos;yhatlar uchun (bozor ro&apos;yhati, sumka ro&apos;yhati,
-            esda saqlash kerak narsalar). Har bir narsani alohida vazifa
-            qilib yaratish o&apos;rniga, bittagina ro&apos;yhat ichiga
-            checkbox ko&apos;rinishida joylanadi.
+            <strong>Tezkor</strong> vaqti yo&apos;q oddiy ro&apos;yhatlar
+            uchun: bozorlik, sumkaga solinadigan narsalar, esdan chiqmasligi
+            kerak ishlar. Har bir narsani alohida vazifa qilib o&apos;tirmaysiz,
+            hammasi bitta ro&apos;yhatga belgilanadigan qatorlar bo&apos;lib
+            tushadi.
           </p>
 
           <h3>Web yoki Mini App orqali</h3>
@@ -417,8 +416,8 @@ Pomidor
 Gugurt`}</pre>
             </li>
             <li>
-              Saqlasangiz bitta ro&apos;yhat sifatida saqlanadi. Default nom:{" "}
-              <em>&quot;Ro&apos;yhat — 23-may 14:30&quot;</em> (istalgan
+              Saqlaganingizda hammasi bitta ro&apos;yhat bo&apos;ladi. Default nom:{" "}
+              <em>&quot;Ro&apos;yhat, 23-may 14:30&quot;</em> (istalgan
               vaqtda o&apos;zgartirish mumkin)
             </li>
             <li>
@@ -440,18 +439,18 @@ Gugurt`}</pre>
             </li>
             <li>
               Oxirgi xabardan ~<strong>20 soniya</strong> jim turilsa, bot
-              ro&apos;yhat summarysini yuboradi 4 ta tugma bilan:
+              ro&apos;yhatni 4 ta tugma bilan qayta yuboradi:
               <ul>
-                <li><strong>✅ Tasdiqlash</strong> — ro&apos;yhatni shu nom bilan saqlab yopadi</li>
-                <li><strong>➕ Davom etish</strong> — ro&apos;yhatni qayta ochadi, yana 20s kutadi</li>
-                <li><strong>✏️ Nom kiritish</strong> — navbatdagi xabaringiz ro&apos;yhat nomi bo&apos;ladi</li>
-                <li><strong>🗑 O&apos;chirish</strong> — ro&apos;yhatni soft-delete qiladi</li>
+                <li><strong>✅ Tasdiqlash</strong>: ro&apos;yhatni shu nom bilan saqlab yopadi</li>
+                <li><strong>➕ Davom etish</strong>: ro&apos;yhatni qayta ochadi, yana 20s kutadi</li>
+                <li><strong>✏️ Nom kiritish</strong>: keyingi xabaringiz ro&apos;yhat nomi bo&apos;ladi</li>
+                <li><strong>🗑 O&apos;chirish</strong>: ro&apos;yhatni yumshoq o&apos;chiradi (soft delete)</li>
               </ul>
             </li>
             <li>
               <em>Davom etish</em> bosgan bo&apos;lsangiz va keyin yana
-              jim tursangiz, bot bir xil xabarni tahrirlaydi (yangi xabar
-              yubormaydi) — chat bezovta bo&apos;lmaydi.
+              jim tursangiz, bot o&apos;sha xabarning o&apos;zini yangilaydi (yangi
+              xabar yubormaydi), shuning uchun chat to&apos;lib ketmaydi.
             </li>
           </ul>
 
@@ -462,8 +461,8 @@ Gugurt`}</pre>
               muhimlik darajasi bor, eslatma kelib turadi
             </li>
             <li>
-              <strong>Tezkor</strong>: shunchaki ro&apos;yhat — sotib olish,
-              olib borish, eslab qolish kerak narsalar. Sana yo&apos;q,
+              <strong>Tezkor</strong>: oddiy ro&apos;yhat. Sotib olish, olib
+              borish yoki eslab qolish kerak narsalar uchun. Sana yo&apos;q,
               priority yo&apos;q, eslatma yo&apos;q
             </li>
           </ul>
@@ -473,9 +472,9 @@ Gugurt`}</pre>
         <Section id="kalendar" title="7. Kalendar bo'limi">
           <p className="text-faint">URL: <code>/kalendar</code></p>
           <p>
-            <strong>Kalendar</strong>: vaqt bo&apos;yicha to&apos;liq vizual
-            ko&apos;rinish. 4 ta ko&apos;rinish rejimi mavjud, har biri turli
-            masshtabga mo&apos;ljallangan.
+            <strong>Kalendar</strong> rejalaringizni vaqt bo&apos;yicha
+            ko&apos;rsatadi. 4 xil ko&apos;rinishi bor: kun, hafta, oy va
+            yil.
           </p>
 
           <h3>Kun ko&apos;rinishi</h3>
@@ -514,7 +513,7 @@ Gugurt`}</pre>
         <Section id="reja" title="8. Reja bo'limi">
           <p className="text-faint">URL: <code>/reja</code></p>
           <p>
-            <strong>Reja</strong> bo&apos;limi: uzoq muddatli niyatlar va
+            <strong>Reja</strong> bo&apos;limi uzoq muddatli niyatlar va
             g&apos;oyalar uchun. Bu yerda vaqt belgilanmagan g&apos;oyalar
             kategoriyalar bo&apos;ylab guruhlanadi. Vaqt belgilangan rejalar
             esa <em>Bugun</em>, <em>Agenda</em> va <em>Kalendar</em>&apos;da
@@ -562,20 +561,20 @@ Gugurt`}</pre>
         <Section id="odat" title="9. Odat bo'limi">
           <p className="text-faint">URL: <code>/odat</code></p>
           <p>
-            <strong>Odat</strong> bo&apos;limi: muntazam takrorlanadigan ishlarni
-            kuzatish uchun. Reja&apos;dan farqi: Reja — bir martalik vazifa,
-            Odat — <strong>hafta kunlari bo&apos;yicha takrorlanadigan</strong>
-            ish (masalan &quot;Du, Se, Ju — sport&quot; yoki &quot;har kuni suv
-            ichish&quot;). Maqsad — har kuni belgilab borib izchillikni ko&apos;rish.
+            <strong>Odat</strong> bo&apos;limi muntazam takrorlanadigan ishlarni
+            kuzatish uchun. Rejadan farqi shuki, Reja bir martalik vazifa,
+            Odat esa <strong>hafta kunlari bo&apos;yicha takrorlanadigan</strong>
+            ish (masalan &quot;Du, Se, Ju kunlari sport&quot; yoki &quot;har kuni suv
+            ichish&quot;). Har kuni belgilab borsangiz, qanchalik izchil ekaningiz ko&apos;rinib turadi.
           </p>
 
-          <h3>Plan tizimi bilan integratsiya</h3>
+          <h3>Rejalar bilan bog&apos;liqligi</h3>
           <p>
-            Odat yaratilganda u <strong>avtomatik vazifa</strong> bo&apos;lib,
+            Odat yaratilganda u o&apos;zi <strong>vazifaga aylanadi</strong> va
             belgilangan kunlari (va vaqtida) <em>Bugun</em>, <em>Agenda</em> va{" "}
             <em>Kalendar</em>&apos;da ♻ belgisi bilan ko&apos;rinadi. Vaqt
             belgilangan bo&apos;lsa, Telegram bot eslatmasi ham keladi. O&apos;sha
-            kundagi vazifa vaqtini Agenda/Bugun&apos;da o&apos;zgartirsangiz —{" "}
+            kundagi vazifa vaqtini Agenda/Bugun&apos;da o&apos;zgartirsangiz,{" "}
             <strong>faqat o&apos;sha kunga</strong> ta&apos;sir qiladi, odatning
             umumiy jadvali o&apos;zgarmaydi. Agenda&apos;dagi odat vazifalari fon
             rangi bilan ham biroz farqlanadi.
@@ -600,9 +599,9 @@ Gugurt`}</pre>
           <ul>
             <li>Odatlar toifalar (ikonali) bo&apos;yicha guruhlanadi; tepada &quot;Barchasi&quot; + toifa tablari</li>
             <li>Yangi odat: nom, toifa (majburiy yoki &quot;Toifasiz&quot;), qaysi kunlari, ixtiyoriy vaqt, Agendada ko&apos;rinish toggle&apos;i</li>
-            <li>Odatni ochib tahrirlash: nom, toifa, kunlar, vaqt, Agendada ko&apos;rinish &mdash; <strong>Saqlash</strong> bilan</li>
+            <li>Odatni ochib tahrirlash: nom, toifa, kunlar, vaqt, Agendada ko&apos;rinish; so&apos;ng <strong>Saqlash</strong> tugmasini bosasiz</li>
             <li>Toifa qo&apos;shish; toifani tahrirlash/o&apos;chirish: faol tab&apos;ni qayta bosib</li>
-            <li>Arxivlash (vaqtincha to&apos;xtatish) va qaytarish; o&apos;chirish &mdash; tasdiq bilan</li>
+            <li>Arxivlash (vaqtincha to&apos;xtatish) va qaytarish; o&apos;chirishdan oldin tasdiq so&apos;raladi</li>
           </ul>
         </Section>
 
@@ -629,7 +628,7 @@ Gugurt`}</pre>
             <li>Kartadagi tugma («Bugunga», «Haftaga», «Oyga», «3 oyga») maqsadni bir pog&apos;ona pastga o&apos;tkazadi</li>
             <li>Maqsadni bossangiz, oyna ochiladi: qadam qo&apos;shish, belgilash, o&apos;tkazish, nomini tahrirlash, o&apos;chirish shu yerda</li>
             <li>Hamma qadam bajarilsa, maqsad ham bajarilgan bo&apos;ladi</li>
-            <li>3 oylik davr — kalendar choragi: yanvar–mart, aprel–iyun, iyul–sentabr, oktabr–dekabr</li>
+            <li>3 oylik davr kalendar choragiga teng: yanvar–mart, aprel–iyun, iyul–sentabr, oktabr–dekabr</li>
           </ul>
         </Section>
 
@@ -637,37 +636,37 @@ Gugurt`}</pre>
         <Section id="moliya" title="11. Moliya bo'limi">
           <p className="text-faint">URL: <code>/moliya</code></p>
           <p>
-            Kunlik moliyani bir joyda boshqarish: kirim/chiqim, kategoriyalar,
-            limitlar, yig&apos;im maqsadlari va qarzdorlik. Barcha summalar{" "}
+            Kundalik pul ishlarini bir joyda yuritasiz: kirim/chiqim, kategoriyalar,
+            limitlar, yig&apos;im maqsadlari va qarzlar. Barcha summalar{" "}
             <strong>so&apos;m</strong>da. Bo&apos;lim 5 ta tabga bo&apos;lingan,
             yuqorida <strong>oy bo&apos;yicha</strong> navigatsiya bor.
           </p>
           <h3>Umumiy</h3>
           <ul>
             <li><strong>Oylik balans</strong> (kirim − chiqim), kirim va chiqim jami</li>
-            <li><strong>Kirim taqsimoti</strong> va <strong>Chiqim taqsimoti</strong> — kategoriya bo&apos;yicha donut grafik va foizlar</li>
-            <li>Taqsimot kartasini bossangiz — «Kirim-chiqim» tabidagi tegishli (kirim/chiqim) qismiga o&apos;tadi</li>
+            <li><strong>Kirim taqsimoti</strong> va <strong>Chiqim taqsimoti</strong>: kategoriyalar bo&apos;yicha donut grafik va foizlar</li>
+            <li>Taqsimot kartasini bossangiz, «Kirim-chiqim» tabining kerakli (kirim yoki chiqim) qismi ochiladi</li>
           </ul>
 
           <h3>Tarix</h3>
           <p>
             Barcha kirim/chiqim yozuvlari sana bo&apos;yicha guruhlangan. Har
-            birini bosib tahrirlash yoki o&apos;chirish mumkin. Yangi yozuv —
-            pastdagi <strong>+</strong> (mobil) yoki kesik chiziqli tugma (desktop).
+            birini bosib tahrirlash yoki o&apos;chirish mumkin. Yangi yozuv
+            pastdagi <strong>+</strong> (mobil) yoki kesik chiziqli tugma (desktop) bilan qo&apos;shiladi.
           </p>
 
           <h3>Kirim-chiqim (kategoriyalar)</h3>
           <ul>
             <li><strong>Kirim / Chiqim</strong> toggle orqali turni tanlash</li>
-            <li>Kategoriya <strong>qo&apos;shish</strong>, tahrirlash, o&apos;chirish (ikona va rang bilan) — boshida 18 ta tayyor kategoriya</li>
-            <li>Har kategoriyada <strong>shu oydagi jami summa</strong>; ko&apos;pi tepada turadi; yuqorida «Bu oy — jami kirim/chiqim»</li>
-            <li>Chiqim kategoriyasiga <strong>oylik limit</strong> — sarf limitga nisbatan progress bar, oshsa qizil ogohlantirish</li>
+            <li>Kategoriya <strong>qo&apos;shish</strong>, tahrirlash, o&apos;chirish (ikona va rang bilan); boshida 18 ta tayyor kategoriya bor</li>
+            <li>Har kategoriyada <strong>shu oydagi jami summa</strong>; ko&apos;pi tepada turadi; yuqorida «Bu oydagi kirim/chiqim»</li>
+            <li>Chiqim kategoriyasiga <strong>oylik limit</strong> qo&apos;yish mumkin: sarf progress bar bilan ko&apos;rinadi, limitdan oshsa qizil ogohlantirish chiqadi</li>
           </ul>
 
           <h3>Yig&apos;im</h3>
           <p>
-            Moliyaviy maqsadlar (masalan «Mashina — 50 mln»). Har maqsadga nom,
-            maqsad summa, ixtiyoriy muddat va belgi. <strong>Hissa qo&apos;shish</strong>{" "}
+            Pul yig&apos;ish maqsadlari (masalan «Mashina uchun 50 mln»). Har maqsadga nom,
+            kerakli summa, ixtiyoriy muddat va belgi qo&apos;yiladi. <strong>Hissa qo&apos;shish</strong>{" "}
             yoki <strong>yechish</strong> bilan yig&apos;ilgan summa o&apos;zgaradi
             (0 dan past tushmaydi); progress va «yana qancha qoldi» ko&apos;rinadi;
             maqsadga yetganda <strong>«Bajarildi»</strong> belgisi chiqadi.
@@ -678,7 +677,7 @@ Gugurt`}</pre>
             <li>Ikki tur: <strong>Men oldim</strong> (qarzdorman) va <strong>Men berdim</strong> (menga qarzdor)</li>
             <li>Yuqorida: menga qancha qarzdor, men qancha qarzdorman; filtr orqali ajratish</li>
             <li><strong>Qisman qaytarish</strong> (qoldiq kamayadi, progress) yoki to&apos;liq hal qilish</li>
-            <li>Muddat qo&apos;ysangiz — <strong>muddat kuni ertalab Telegram bot eslatma</strong> yuboradi; muddat o&apos;tsa qizil belgi</li>
+            <li>Muddat qo&apos;ysangiz, <strong>muddat kuni ertalab Telegram bot eslatma</strong> yuboradi; muddat o&apos;tsa qizil belgi</li>
             <li>Hal qilinganlar pastda alohida; qayta ochish yoki o&apos;chirish mumkin</li>
           </ul>
         </Section>
@@ -699,7 +698,7 @@ Gugurt`}</pre>
           <h3>Arxiv bo&apos;limi</h3>
           <p className="text-faint">URL: <code>/arxiv</code></p>
           <p>
-            Bajarilmay qolgan vazifalar yo&apos;qolmaydi — ular shu yerga
+            Bajarilmay qolgan vazifalar yo&apos;qolib ketmaydi, ular shu yerga
             to&apos;planadi. Ikki guruhga bo&apos;lingan:
           </p>
           <ul>
@@ -742,8 +741,8 @@ Gugurt`}</pre>
         {/* ─── 9. Sozlamalar ─────────────────────────────────── */}
         <Section id="sozlamalar" title="13. Sozlamalar">
           <p>
-            Sozlamalar dialogini ochish: yuqori-o&apos;ng burchakdagi
-            sozlamalar ikonkasini bosib. Dialog 4 qism bo&apos;limga ega:
+            Sozlamalarni ochish uchun yuqori o&apos;ng burchakdagi
+            sozlamalar ikonkasini bosing. Oyna 4 qismdan iborat:
           </p>
 
           <h3>Tovush effektlari</h3>
@@ -757,21 +756,20 @@ Gugurt`}</pre>
           <h3>Bildirishnoma sozlamalari (Telegram orqali)</h3>
           <p>
             <strong>Necha daqiqa oldin (account default)</strong>: bot xabari
-            vazifa vaqtidan qancha vaqt oldin yuborilishini tanlash —{" "}
+            vazifa vaqtidan qancha oldin kelishini tanlaysiz:{" "}
             <strong>O&apos;z vaqtida</strong>, <strong>10</strong>,{" "}
             <strong>20</strong> yoki <strong>30 daqiqa</strong> avval.
-            Default qiymat: 10 daqiqa avval. Bu barcha rejalarga taalluqli —
-            agar reja Batafsilida boshqacha qiymat tanlanmagan bo&apos;lsa.
-            O&apos;zgartirsangiz, hozircha yuborilmagan va alohida override
-            qo&apos;yilmagan rejalarning eslatmalari yangi sozlamaga moslab
-            qayta hisoblanadi.
+            Odatiy qiymat: 10 daqiqa avval. Bu Batafsil oynasida boshqa qiymat
+            tanlanmagan barcha rejalarga ta&apos;sir qiladi. Sozlamani
+            o&apos;zgartirsangiz, hali yuborilmagan va alohida vaqt qo&apos;yilmagan
+            rejalarning eslatmalari yangi qiymatga qarab qayta hisoblanadi.
           </p>
           <p className="text-faint">
             <strong>Per-task override</strong>: reja Batafsil dialogida{" "}
-            <code>Eslatma: 5 daq. oldin</code> tugmasi bor — bosib 4 ta
+            <code>Eslatma: 5 daq. oldin</code> tugmasi bor, uni bosib 4 ta
             variant (O&apos;z vaqtida / 5 / 15 / 30 daqiqa avval) orasidan
-            tanlash mumkin. Bu faqat shu rejaga taalluqli va account
-            defaultidan ustun turadi.
+            tanlash mumkin. Bu faqat shu rejaga ta&apos;sir qiladi va umumiy
+            sozlamadan ustun turadi.
           </p>
           <p>Muhimlik darajasi bo&apos;yicha alohida boshqarish:</p>
           <ul>
@@ -810,14 +808,14 @@ Gugurt`}</pre>
         {/* ─── 10. Telegram bot ─────────────────────────────── */}
         <Section id="telegram-bot" title="14. Telegram bot">
           <p>
-            Unumly bot: <code>@unumlybot</code>: uch ish bajaradi: kirish
-            uchun OTP yuborish, vaqt belgilangan rejalar uchun bildirishnoma
-            jo&apos;natish va <strong>Tezkor ro&apos;yhatlar</strong>{" "}
-            uchun item qabul qilish.
+            Unumly boti (<code>@unumlybot</code>) uch ish qiladi: kirish
+            uchun OTP yuboradi, vaqt belgilangan rejalar haqida bildirishnoma
+            jo&apos;natadi va <strong>Tezkor ro&apos;yhatlar</strong>{" "}
+            uchun yozuvlarni qabul qiladi.
           </p>
           <p>
-            <strong>/start</strong> komandasini bossangiz xush kelibsiz
-            xabari + Mini App tugmasi keladi. Boshqa har qanday oddiy matn
+            <strong>/start</strong> buyrug&apos;ini bossangiz, salomlashish
+            xabari va Mini App tugmasi keladi. Boshqa har qanday oddiy matn
             esa <strong>Tezkor ro&apos;yhatga item</strong> sifatida
             qo&apos;shiladi (login bo&apos;lgan foydalanuvchilar uchun).
           </p>
@@ -826,13 +824,13 @@ Gugurt`}</pre>
           <ul>
             <li>
               Vaqt belgilangan reja belgilangan vaqtga yaqinlashganda bot
-              xabar yuboradi — <strong>default 5 daqiqa oldin</strong>{" "}
+              xabar yuboradi, <strong>odatda 5 daqiqa oldin</strong>{" "}
               (Sozlamalardan O&apos;z vaqtida, 5, 15 yoki 30 daqiqaga
               o&apos;zgartirish mumkin)
             </li>
             <li>
               Xabar matnida vazifaning asl vaqti va &quot;X daq. qoldi&quot;
-              hisobi ko&apos;rsatiladi — tayyorlanishga ulgurish uchun
+              hisobi ko&apos;rsatiladi, shunda tayyorlanishga ulgurasiz
             </li>
             <li>
               Har bildirishnoma ostida ikkita tugma bo&apos;ladi:{" "}
@@ -871,9 +869,9 @@ Gugurt`}</pre>
               bo&apos;ladi
             </li>
             <li>
-              Oxirgi xabardan 3 daqiqa o&apos;tgach, bot summarysini
-              yuboradi: <strong>[Nom kiritish]</strong> va{" "}
-              <strong>[O&apos;chirish]</strong> tugmalari bilan
+              Oxirgi xabardan 3 daqiqa o&apos;tgach, bot ro&apos;yhatni
+              <strong>[Nom kiritish]</strong> va{" "}
+              <strong>[O&apos;chirish]</strong> tugmalari bilan yuboradi
             </li>
             <li>
               Tafsilotlar 6-bo&apos;limda (Tezkor)
@@ -903,15 +901,15 @@ Gugurt`}</pre>
           <p>
             Mehmon sifatida ishlatib turgan paytda{" "}
             <code>localStorage</code>&apos;da rejalar to&apos;plangan bo&apos;lsa,
-            birinchi kirishda ular avtomatik ravishda bulutga ko&apos;chiriladi:
-            hech narsa yo&apos;qolmaydi.
+            birinchi kirishda ular o&apos;zi bulutga ko&apos;chadi, hech
+            narsa yo&apos;qolmaydi.
           </p>
 
           <h3>Sinxronlash</h3>
           <ul>
             <li>O&apos;zgarish darhol UI&apos;da ko&apos;rinadi (optimistik UI)</li>
             <li>Keyin serverga jo&apos;natiladi</li>
-            <li>Server xato qaytarsa: UI o&apos;zgarish bekor qilinadi (rollback)</li>
+            <li>Server xato qaytarsa, o&apos;zgarish bekor qilinadi (rollback)</li>
             <li>Har 20 sekundda fonda yangi ma&apos;lumotlar tortib olinadi</li>
           </ul>
 
@@ -920,7 +918,7 @@ Gugurt`}</pre>
             <li>Login Telegram orqali: saytda parol yoki SMS yo&apos;q</li>
             <li>Sessiya JWT bilan (httpOnly cookie, 30 kun)</li>
             <li>Telegram Mini App&apos;dagi <code>initData</code> server tomonda imzosi tekshiriladi</li>
-            <li>OTP 10 daqiqada eskiradi, 5 ta noto&apos;g&apos;ri urinish: kod bloklanadi</li>
+            <li>OTP 10 daqiqada eskiradi, 5 marta noto&apos;g&apos;ri kiritilsa kod bloklanadi</li>
             <li>O&apos;chirish: yumshoq (30 kun qaytarish oynasi)</li>
           </ul>
         </Section>

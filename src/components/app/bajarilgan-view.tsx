@@ -464,7 +464,7 @@ function BajarilganMobile({ groups, total, loading, onRestore, onRemove }: {
             </section>
           ))
         )}
-        {total > 0 && <p className="mt-4 px-1 text-center text-[12.5px] text-faint">Belgini bossangiz — ish joyiga qaytadi.</p>}
+        {total > 0 && <p className="mt-4 px-1 text-center text-[12.5px] text-faint">Belgini bossangiz, ish joyiga qaytadi.</p>}
       </div>
 
       <MonoSheet open={!!found} onClose={() => setOpenKey(null)} label={detail ? entryTitle(detail) : "Bajarilgan"}>

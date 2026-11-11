@@ -19,7 +19,7 @@ const uz = {
   modal: {
     title: "Qanday boshlaymiz?",
     telegramTitle: "Telegram bot orqali",
-    telegramDesc: "Eng qulay yoʻl — eslatmalar va tezkor kirish bot orqali.",
+    telegramDesc: "Eng qulay yoʻl: eslatmalar ham, tez kirish ham bot orqali.",
     recommended: "Tavsiya",
     webTitle: "Saytda davom etish",
     webDesc: "Toʻgʻridan-toʻgʻri brauzerda ilovaga oʻting.",
@@ -28,8 +28,8 @@ const uz = {
     line1: "Kunlik ishlarni rejalashtirish",
     line2a: "Shaxsiy moliyani",
     line2b: "boshqarish",
-    sub: "unumly bilan vazifa, odat va maqsadlaringizni yuriting hamda daromad, xarajat va byudjetingizni bir joyda kuzating — sodda, tez va chiroyli.",
-    subShort: "Reja, odat, maqsad va shaxsiy moliya — hammasi bitta ilovada.",
+    sub: "unumly bilan vazifa, odat va maqsadlaringizni rejalashtirasiz, daromad, xarajat va byudjetingizni ham shu yerda kuzatasiz. Sodda, tez va chiroyli.",
+    subShort: "Reja, odat, maqsad va shaxsiy moliya bitta ilovada.",
     ctaStart: "Boshlash",
     ctaFeatures: "Imkoniyatlar",
   },
@@ -52,7 +52,7 @@ const uz = {
   ctaSec: {
     eyebrow: "Hoziroq boshlang",
     title: "Bugundan boshlang",
-    sub: "Roʻyxatdan oʻtish yoki karta shart emas — shunchaki oching va boshlang.",
+    sub: "Roʻyxatdan oʻtish ham, karta ham shart emas. Oching va boshlang.",
     cta: "Boshlash",
     note: "Bepul · Reklama yoʻq · Qurilmangizda",
   },
@@ -92,7 +92,7 @@ const uz = {
       {
         label: "Vaqtsiz",
         tasks: [
-          { priority: "medium", title: "Kitob oʻqish — 30 daqiqa" },
+          { priority: "medium", title: "30 daqiqa kitob oʻqish" },
           { priority: "low", title: "Haftalik rejani koʻrib chiqish" },
           { priority: "none", title: "Doʻstga qoʻngʻiroq qilish" },
           { priority: "low", title: "Xaridlar roʻyxatini tuzish" },
@@ -152,7 +152,7 @@ const en: Translation = {
   modal: {
     title: "How would you like to start?",
     telegramTitle: "Via Telegram bot",
-    telegramDesc: "The easiest way — reminders and quick access through the bot.",
+    telegramDesc: "The easiest way: reminders and quick sign-in through the bot.",
     recommended: "Recommended",
     webTitle: "Continue on the website",
     webDesc: "Go straight to the app in your browser.",
@@ -161,8 +161,8 @@ const en: Translation = {
     line1: "Plan your daily tasks,",
     line2a: "manage personal finance",
     line2b: "",
-    sub: "With unumly, run your tasks, habits and goals while tracking income, expenses and budget — all in one place. Simple, fast and beautiful.",
-    subShort: "Plans, habits, goals and personal finance — all in one app.",
+    sub: "Keep your tasks, habits and goals in unumly, and track income, expenses and budget in the same place. Simple, fast and beautiful.",
+    subShort: "Plans, habits, goals and personal finance in one app.",
     ctaStart: "Get started",
     ctaFeatures: "Features",
   },
@@ -185,7 +185,7 @@ const en: Translation = {
   ctaSec: {
     eyebrow: "Start now",
     title: "A productive day starts today",
-    sub: "No sign-up or card required — just open it and go.",
+    sub: "No sign-up, no card. Just open it and start.",
     cta: "Get started",
     note: "Free · No ads · Stored on your device",
   },
@@ -225,7 +225,7 @@ const en: Translation = {
       {
         label: "Anytime",
         tasks: [
-          { priority: "medium", title: "Read — 30 minutes" },
+          { priority: "medium", title: "Read for 30 minutes" },
           { priority: "low", title: "Review weekly plan" },
           { priority: "none", title: "Call a friend" },
           { priority: "low", title: "Make a shopping list" },
@@ -283,7 +283,7 @@ const ru: Translation = {
   modal: {
     title: "Как начнём?",
     telegramTitle: "Через Telegram-бот",
-    telegramDesc: "Самый удобный способ — напоминания и быстрый вход через бота.",
+    telegramDesc: "Самый удобный способ: напоминания и быстрый вход через бота.",
     recommended: "Рекомендуем",
     webTitle: "Продолжить на сайте",
     webDesc: "Перейти в приложение прямо в браузере.",
@@ -292,12 +292,12 @@ const ru: Translation = {
     line1: "Планируйте дела,",
     line2a: "управляйте финансами",
     line2b: "",
-    sub: "С unumly ведите задачи, привычки и цели и отслеживайте доходы, расходы и бюджет — всё в одном месте. Просто, быстро и красиво.",
-    subShort: "Планы, привычки, цели и финансы — всё в одном приложении.",
+    sub: "В unumly удобно вести задачи, привычки и цели, а заодно следить за доходами, расходами и бюджетом. Просто, быстро и красиво.",
+    subShort: "Планы, привычки, цели и финансы в одном приложении.",
     ctaStart: "Начать",
     ctaFeatures: "Возможности",
   },
-  showcase1: { eyebrow: "Планы на день", title: "Ваш день с одного взгляда" },
+  showcase1: { eyebrow: "Планы на день", title: "Весь день перед глазами" },
   showcase2: {
     eyebrow: "Личные финансы",
     title: "Управляйте деньгами",
@@ -316,7 +316,7 @@ const ru: Translation = {
   ctaSec: {
     eyebrow: "Начните прямо сейчас",
     title: "Продуктивный день начинается сегодня",
-    sub: "Регистрация и карта не нужны — просто откройте и начните.",
+    sub: "Без регистрации и без карты. Просто откройте и начните.",
     cta: "Начать",
     note: "Бесплатно · Без рекламы · На вашем устройстве",
   },
@@ -356,7 +356,7 @@ const ru: Translation = {
       {
         label: "Без времени",
         tasks: [
-          { priority: "medium", title: "Чтение — 30 минут" },
+          { priority: "medium", title: "Почитать 30 минут" },
           { priority: "low", title: "Просмотреть план недели" },
           { priority: "none", title: "Позвонить другу" },
           { priority: "low", title: "Составить список покупок" },

@@ -779,7 +779,7 @@ function TabView(props: ViewProps) {
                   setV("");
                   setAdding(false);
                 }}
-                placeholder={`${active.label} bo'limiga reja yozing... (Shift+Enter — yangi qator)`}
+                placeholder={`${active.label} bo'limiga reja yozing... (yangi qator: Shift+Enter)`}
                 className="flex-1 bg-transparent text-[13.5px] placeholder:text-faint focus:outline-none"
               />
             </form>
@@ -901,7 +901,7 @@ function TabView(props: ViewProps) {
               value={mobileV}
               onChange={setMobileV}
               onSubmit={submitMobileAdd}
-              placeholder={`${active.label} bo'limiga reja yozing... (Shift+Enter — yangi qator)`}
+              placeholder={`${active.label} bo'limiga reja yozing... (yangi qator: Shift+Enter)`}
               className="w-full rounded-lg border border-border bg-subtle/30 px-3 py-2.5 text-[14px] outline-none placeholder:text-faint/50 focus:border-foreground/30"
             />
           </form>
@@ -1469,7 +1469,7 @@ function KanbanColumn({
                 setAdding(false);
               }}
               onEscape={() => { setV(""); setAdding(false); }}
-              placeholder="G'oya... (Shift+Enter — yangi qator)"
+              placeholder="G'oya... (yangi qator: Shift+Enter)"
               className="flex-1 bg-transparent text-[12px] placeholder:text-faint focus:outline-none"
             />
           </form>

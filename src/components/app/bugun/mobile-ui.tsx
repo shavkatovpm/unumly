@@ -181,8 +181,8 @@ export function Glide({ className, children }: { className?: string; children: R
 }
 
 /** Pastdagi "Bajarilgan" ro'yxati. Ochiq/yopiqligi eslab qolinadi (storageKey). */
-export function DoneList({ label, count, storageKey, defaultOpen = true, className, children }: {
-  label: string; count: number; storageKey: string; defaultOpen?: boolean; className?: string; children: React.ReactNode;
+export function DoneList({ label, hint, count, storageKey, defaultOpen = true, className, children }: {
+  label: string; hint?: string; count: number; storageKey: string; defaultOpen?: boolean; className?: string; children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(defaultOpen);
   useEffect(() => {
@@ -206,6 +206,7 @@ export function DoneList({ label, count, storageKey, defaultOpen = true, classNa
             <span className="flex items-center gap-2 text-[14px] font-semibold text-muted">
               {label}
               <motion.span key={count} initial={{ scale: 1.5 }} animate={{ scale: 1 }} transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }} className="tabular-nums text-faint">{count}</motion.span>
+              {hint && <span className="text-[12.5px] font-medium text-faint">· {hint}</span>}
             </span>
             <ChevronDown className={cn("size-5 text-faint transition-transform duration-200", open && "rotate-180")} />
           </button>

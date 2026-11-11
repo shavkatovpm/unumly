@@ -50,11 +50,11 @@ export function CategoriesTab() {
       <div className="mt-2.5 flex min-h-[52px] items-center justify-between rounded-[20px] border border-border bg-surface px-4">
         <span className="flex items-center gap-2 text-[14px] text-muted">
           <span className="grid size-6 place-items-center rounded-full text-white" style={{ background: meta.color }}><meta.icon className="size-3.5" strokeWidth={2.6} /></span>
-          Bu oy — jami {meta.label.toLowerCase()}
+          Bu oydagi {meta.label.toLowerCase()}
         </span>
         <span className="text-[17px] font-bold tabular-nums">{formatSom(grand)}</span>
       </div>
-      <SectionLabel aside={type === "EXPENSE" ? "limit — oylik" : undefined}>Kategoriyalar</SectionLabel>
+      <SectionLabel aside={type === "EXPENSE" ? "oylik limit" : undefined}>Kategoriyalar</SectionLabel>
       {rows.length === 0 ? (
         <p className="rounded-[22px] border border-border bg-surface py-8 text-center text-[14px] text-faint">Kategoriya yo&apos;q</p>
       ) : (
@@ -64,7 +64,7 @@ export function CategoriesTab() {
           ))}
         </List>
       )}
-      {type === "EXPENSE" && <p className="mt-2 px-1 text-[12.5px] text-faint">Har chiqim kategoriyasiga oylik limit qo&apos;ysangiz bo&apos;ladi — kategoriyani oching.</p>}
+      {type === "EXPENSE" && <p className="mt-2 px-1 text-[12.5px] text-faint">Har bir chiqim kategoriyasiga oylik limit qo&apos;yish mumkin. Buning uchun kategoriyani oching.</p>}
       <DashedButton onClick={newCategory}>Yangi kategoriya</DashedButton>
     </>
   );

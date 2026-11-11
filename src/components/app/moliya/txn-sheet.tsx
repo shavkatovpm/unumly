@@ -70,7 +70,7 @@ export function TxnSheet({ state }: { state: SheetState }) {
       <ConfirmDialog
         open={confirm}
         title="Yozuvni o'chirish"
-        description={t ? `"${t.note || cat?.label || meta.label} — ${formatSom(t.amount)} so'm" o'chiriladi. Bu amalni qaytarib bo'lmaydi.` : undefined}
+        description={t ? `"${t.note || cat?.label || meta.label}, ${formatSom(t.amount)} so'm" o'chiriladi. Bu amalni qaytarib bo'lmaydi.` : undefined}
         confirmLabel="O'chirish"
         destructive
         onClose={() => setConfirm(false)}

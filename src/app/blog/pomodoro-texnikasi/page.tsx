@@ -41,42 +41,42 @@ export const metadata: Metadata = {
 const STEPS: Step[] = [
   {
     name: "Vazifani tanlang",
-    text: "Faqat bitta vazifani tanlang — fokus shu yerga qaratiladi. Vazifa juda katta bo'lsa, kichikroq qismga bo'lib oling.",
+    text: "Faqat bitta vazifani tanlang, butun diqqatingiz shunga qaratiladi. Vazifa juda katta bo'lsa, uni kichikroq qismlarga bo'ling.",
   },
   {
     name: "25 daqiqa taymerini sozlang",
-    text: "Telefon yoki kompyuterda taymer qo'ying. 25 daqiqa davomida boshqa hech narsaga bormaslik — bu eng muhim qoida.",
+    text: "Telefon yoki kompyuterda taymer qo'ying. 25 daqiqa davomida boshqa hech narsaga chalg'imang. Eng muhim qoida shu.",
   },
   {
     name: "Faqat shu vazifa bilan ishlang",
-    text: "Email kelmasin, telefon ovozsiz, ijtimoiy tarmoqlar yopiq. Kimdir gaplashmoqchi bo'lsa: «25 daqiqadan keyin» deb javob bering.",
+    text: "Emailni yoping, telefonni ovozsiz qiling, ijtimoiy tarmoqlardan chiqing. Kimdir gaplashmoqchi bo'lsa: «25 daqiqadan keyin» deb javob bering.",
   },
   {
     name: "5 daqiqa dam",
-    text: "Taymer tugagach, o'rningdan turing. Suv iching, oyna oldiga boring, qo'l-oyoqni cho'zing. Ekrandan uzoqlashing.",
+    text: "Taymer chalingach, o'rningizdan turing. Suv iching, deraza oldiga boring, qo'l-oyoqni yozing. Ekrandan uzoqlashing.",
   },
   {
     name: "Har 4 pomodorodan keyin uzun dam",
-    text: "4 ta sessiyadan keyin 15–30 daqiqa uzun dam oling. Miya bunga muhtoj — samaradorlikni saqlash kaliti shu joyda.",
+    text: "4 ta sessiyadan keyin 15–30 daqiqa uzoqroq dam oling. Miyaga bu kerak, samaradorlik aynan shu tufayli saqlanib qoladi.",
   },
 ];
 
 const FAQ: QA[] = [
   {
     q: "Pomodoro nima uchun aynan 25 daqiqa?",
-    a: "Francesco Cirillo bu vaqtni o'z tajribasi orqali tanlagan — yetarli darajada uzun bo'lib, jiddiy ishga ulgursin, lekin shunchalik qisqaki, e'tibor susaymasin. Ba'zilarga 25 kam, ba'zilarga ko'p tuyuladi: 20 yoki 45 daqiqali variantlar ham bor.",
+    a: "Francesco Cirillo bu vaqtni o'z tajribasidan kelib chiqib tanlagan: jiddiy ish qilishga yetadigan darajada uzun, lekin e'tibor susayib qolmaydigan darajada qisqa. Ba'zilarga 25 kam, ba'zilarga ko'p tuyuladi: 20 yoki 45 daqiqali variantlar ham bor.",
   },
   {
     q: "Ish vaqtida boshqalar gaplashsa nima qilish kerak?",
-    a: "Eng samarali javob: «25 daqiqadan keyin to'liq diqqat bilan tinglayman». Aksariyat hollarda odam kuta oladi. Shoshilinch bo'lsa — pomodoroni to'xtating va keyin yangidan boshlang (yarmidan davom etmang).",
+    a: "Eng samarali javob: «25 daqiqadan keyin to'liq diqqat bilan tinglayman». Aksariyat hollarda odam kuta oladi. Ish shoshilinch bo'lsa, pomodoroni to'xtating va keyin boshidan boshlang (yarmidan davom ettirmang).",
   },
   {
     q: "Kuniga nechta pomodoro qilish kerak?",
-    a: "Boshlovchi uchun 4–6 ta yetadi. Tajribali odamlar 8–12 tagacha chiqaradi, lekin bu chiqarish maqsad emas — bajarilgan ish hajmi. Kuniga 16 ta pomodoro qilish — chidamlilik tajribasi, samaradorlik emas.",
+    a: "Boshlovchi uchun 4–6 ta yetadi. Tajribali odamlar 8–12 tagacha yetkazadi, lekin maqsad pomodorolar soni emas, bajarilgan ish. Kuniga 16 ta pomodoro qilish samaradorlik emas, chidamlilik sinovi.",
   },
   {
     q: "Pomodoro charchatadimi?",
-    a: "Aksincha — to'g'ri qo'llanganda kam charchatadi. Majburiy 5 daqiqalik damlar miyaga toza kislorod beradi. Charchoq sezsangiz, sabab boshqa: ko'p pomodoro orqama-orqa qilingan yoki uzun damlar tushirib qoldirilgan.",
+    a: "Aksincha, to'g'ri qo'llansa kamroq charchatadi. Har 5 daqiqalik dam miyaga nafas rostlash imkonini beradi. Agar charchasangiz, sabab boshqa: pomodorolar ketma-ket juda ko'p qilingan yoki uzun damlar tashlab ketilgan.",
   },
   {
     q: "Pomodoro o'rganish va imtihonga tayyorgarlik uchun ishlaydimi?",
@@ -84,7 +84,7 @@ const FAQ: QA[] = [
   },
   {
     q: "Pomodoro ilova kerakmi yoki telefon taymeri yetarli?",
-    a: "Boshlovchi uchun oddiy telefon taymeri yetadi. Ilova faqat shunda kerak: pomodorolar tarixi, vazifa bilan bog'lanish va statistikani ko'rmoqchi bo'lsangiz. Ilovaga pul to'lashdan oldin kamida 2 hafta oddiy taymer bilan sinab ko'ring.",
+    a: "Boshlovchi uchun oddiy telefon taymeri yetadi. Ilova faqat pomodorolar tarixi, vazifalar bilan bog'lanish va statistikani ko'rmoqchi bo'lsangiz kerak bo'ladi. Ilovaga pul to'lashdan oldin kamida 2 hafta oddiy taymer bilan sinab ko'ring.",
   },
 ];
 
@@ -100,10 +100,10 @@ export default function Page() {
       h1="Pomodoro texnikasi: 25 daqiqalik fokus sessiyasi"
       answer={
         <>
-          <strong className="text-foreground">Qisqa javob:</strong> Pomodoro —
-          ish 25 daqiqalik fokus sessiyalariga (har biri &quot;pomodoro&quot;)
-          bo&apos;linadigan vaqt boshqarish usuli. Har sessiya orasida 5 daqiqa
-          dam beriladi, 4 ta pomodorodan keyin 15–30 daqiqalik uzun dam. Texnika
+          <strong className="text-foreground">Qisqa javob:</strong> Pomodoro
+          vaqtni boshqarish usuli bo&apos;lib, unda ish 25 daqiqalik fokus
+          sessiyalariga (har biri &quot;pomodoro&quot;) bo&apos;linadi. Sessiyalar orasida 5 daqiqa
+          dam olinadi, 4 ta pomodorodan keyin esa 15–30 daqiqalik uzun dam. Texnika
           1980-yillar oxirida Francesco Cirillo tomonidan ishlab chiqilgan.
         </>
       }
@@ -128,8 +128,8 @@ export default function Page() {
     >
       <Section title="Pomodoro nima?">
         <p className="text-muted">
-          Pomodoro texnikasi — 1980-yillar oxirida italiyalik tadqiqotchi
-          Francesco Cirillo tomonidan ishlab chiqilgan oddiy fokus usuli. Asosi:
+          Pomodoro texnikasi diqqatni jamlashning oddiy usuli. Uni 1980-yillar
+          oxirida italiyalik Francesco Cirillo o&apos;ylab topgan. Mohiyati shunda:
           ish 25 daqiqalik kichik bloklarga bo&apos;linadi (har biri
           &quot;pomodoro&quot; deyiladi), bloklar orasida 5 daqiqalik dam
           beriladi (manba:{" "}
@@ -144,9 +144,9 @@ export default function Page() {
           ).
         </p>
         <p className="mt-3 text-muted">
-          &quot;Pomodoro&quot; italyancha &quot;pomidor&quot; degani —
-          Cirillo&apos;ning oshxonadagi pomidor shaklidagi taymeridan kelib
-          chiqqan. Texnikaning nomi shundan.
+          &quot;Pomodoro&quot; italyancha &quot;pomidor&quot; degani.
+          Cirillo oshxonadagi pomidor shaklidagi taymerdan foydalangan,
+          texnikaning nomi ham shundan.
         </p>
       </Section>
 
@@ -157,23 +157,23 @@ export default function Page() {
       <Section title="Qachon foydali?">
         <ul className="space-y-2 text-muted">
           <li>
-            <strong className="text-foreground">Murakkab vazifalar</strong> —
-            boshlash qiyin bo&apos;lganda, &quot;atigi 25 daqiqa&quot; deyish
-            psixologik to&apos;siqni kamaytiradi.
+            <strong className="text-foreground">Murakkab vazifalar.</strong>{" "}
+            Boshlash qiyin bo&apos;lganda &quot;atigi 25 daqiqa&quot; deb o&apos;ylash
+            ishga kirishishni osonlashtiradi.
           </li>
           <li>
-            <strong className="text-foreground">E&apos;tibor tarqalganda</strong>{" "}
-            — taymer cheklov beradi, miya boshqa narsalarga ko&apos;chmaydi.
+            <strong className="text-foreground">E&apos;tibor tarqalganda.</strong>{" "}
+            Taymer chegara qo&apos;yadi va fikr boshqa narsalarga qochmaydi.
           </li>
           <li>
-            <strong className="text-foreground">Tezda charchaganda</strong> —
-            qisqa bloklar va majburiy damlar charchoq kelishini kechiktiradi.
+            <strong className="text-foreground">Tez charchaganda.</strong>{" "}
+            Qisqa bloklar va majburiy damlar charchoqni kechiktiradi.
           </li>
           <li>
             <strong className="text-foreground">
-              Imtihonga tayyorlanayotganda
+              Imtihonga tayyorlanayotganda.
             </strong>{" "}
-            — uzun o&apos;qish sessiyalariga kichik qadamlardan kirish osonroq.
+            Uzoq o&apos;qishni kichik qadamlardan boshlash osonroq.
           </li>
         </ul>
       </Section>
@@ -181,9 +181,9 @@ export default function Page() {
       <Section title="Qachon ishlatmaslik kerak?">
         <p className="text-muted">
           Pomodoro hamma vazifaga mos emas. Ijodiy ishlar (yozish, dizayn,
-          musiqa) ko&apos;pincha 90–120 daqiqalik chuqur fokus talab qiladi — 25
-          daqiqada endigina &quot;flow&quot; holatiga kirayotganingizda taymer
-          chalinadi. Bunday vazifalar uchun{" "}
+          musiqa) ko&apos;pincha 90–120 daqiqalik chuqur fokus talab qiladi. 25
+          daqiqada esa endigina &quot;flow&quot; holatiga kirganingizda taymer
+          chalinib qoladi. Bunday vazifalar uchun{" "}
           <Link href="/blog/time-blocking" className={A}>
             time blocking
           </Link>{" "}
@@ -225,7 +225,7 @@ export default function Page() {
           </tbody>
         </TableWrap>
         <p className="mt-3 text-muted">
-          Ikkalasi bir-biriga zid emas — odatda{" "}
+          Ikkalasi bir-biriga zid emas. Odatda{" "}
           <Link href="/blog/kunlik-rejalashtirish" className={A}>
             kunlik rejada
           </Link>{" "}
@@ -237,7 +237,7 @@ export default function Page() {
       <Section title="Unumly bilan birga">
         <p className="text-muted">
           Hozircha Unumly&apos;da ichki Pomodoro taymeri yo&apos;q (rejada bor).
-          Lekin texnikani qo&apos;llash uchun:{" "}
+          Lekin texnikani hozir ham qo&apos;llasa bo&apos;ladi:{" "}
           <Link href="/bugun" className={A}>
             Bugun
           </Link>{" "}

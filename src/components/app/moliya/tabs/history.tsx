@@ -29,7 +29,7 @@ export function HistoryTab() {
     return [...m.entries()].sort((a, b) => (a[0] < b[0] ? 1 : -1));
   }, [list]);
 
-  const label = filter === "INCOME" ? "Bu oy — jami kirim" : filter === "EXPENSE" ? "Bu oy — jami chiqim" : "Bu oy — balans";
+  const label = filter === "INCOME" ? "Bu oydagi kirim" : filter === "EXPENSE" ? "Bu oydagi chiqim" : "Bu oydagi balans";
   const value = filter === "INCOME" ? totals.income : filter === "EXPENSE" ? totals.expense : totals.income - totals.expense;
   const color = filter === "INCOME" ? INCOME_COLOR : filter === "EXPENSE" ? EXPENSE_COLOR : value < 0 ? EXPENSE_COLOR : undefined;
   const empty = filter === "INCOME" ? "Bu oyda kirim yo'q" : filter === "EXPENSE" ? "Bu oyda chiqim yo'q" : "Bu oyda yozuv yo'q";

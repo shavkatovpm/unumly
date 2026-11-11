@@ -329,7 +329,7 @@ function HabitsTab({ hydrated, cats, habits, archived, onOpen, onAddHabit, onAdd
         <button type="button" onClick={() => onAddHabit(cur === "all" ? undefined : cur)} className="mt-4 flex w-full flex-col items-center rounded-2xl border border-dashed border-border py-12 text-center transition-colors hover:border-border-strong hover:bg-hover/30">
           <span className="grid size-12 place-items-center rounded-2xl bg-subtle text-foreground"><Plus className="size-6" /></span>
           <span className="mt-3 text-[14.5px] font-medium">Odat qo&apos;shish</span>
-          <span className="mt-1 text-[12.5px] text-faint">Hali odat yo&apos;q — birinchisini qo&apos;shing</span>
+          <span className="mt-1 text-[12.5px] text-faint">Hali odat yo&apos;q. Birinchisini qo&apos;shing</span>
         </button>
       ) : (
         <div className="mt-4 overflow-hidden rounded-2xl border border-border bg-surface">
