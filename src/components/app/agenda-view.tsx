@@ -645,7 +645,6 @@ export function AgendaView() {
         onClose={() => setMobileSheet(false)}
         plans={plans}
         defaultDate={tomorrow}
-        placeholder="Yaqin kunlarga reja..."
         onCreate={(input) => markCreated(create(input))}
         onDetail={setDraftPlan}
       />

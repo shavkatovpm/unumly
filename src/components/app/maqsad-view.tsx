@@ -20,6 +20,7 @@ import {
   moveTargetPeriod,
   periodName,
   periodRange,
+  periodLeft,
   periodStartOf,
   shiftPeriod,
   shortDate,
@@ -27,9 +28,11 @@ import {
 } from "@/lib/horizon-goals";
 import type { GoalHorizon, HorizonGoal, HorizonGoalStep } from "@/lib/types";
 import { Dialog } from "./widgets/dialog";
-import { MonoActions, MonoBlock, MonoExpand, MonoHeader, MonoSave, MonoSheet, useIsMobile } from "./widgets/mono-sheet";
+import { MonoActions, MonoBlock, MonoExpand, MonoSave, MonoSheet, useIsMobile } from "./widgets/mono-sheet";
 import { ConfirmDialog } from "./widgets/confirm-dialog";
 import { ListLoader } from "./widgets/list-loader";
+import { EmptyHero, IdeaRows } from "./widgets/empty-hero";
+import { ADD_ROWS, AddBody, AddButtons, AddSheet, AddTitle, addRowCls } from "./widgets/add-sheet";
 import { DoneMark } from "./widgets/done-mark";
 
 const SPRING = { type: "spring", stiffness: 420, damping: 36 } as const;
@@ -48,6 +51,14 @@ const PROMPTS: Record<GoalHorizon, { question: string; placeholder: string }> = 
   MONTH: { question: "Bu oy qanday natija bo'lsin?", placeholder: "Masalan: Ilk 10 ta mijozni topish" },
   QUARTER: { question: "3 oyda nimaga erishasiz?", placeholder: "Masalan: Mahsulotni bozorga chiqarish" },
   YEAR: { question: "Bu yil qanday bo'lsin?", placeholder: "Masalan: Oyiga 50 mln daromad" },
+};
+
+/** Bo'sh ekrandagi misollar (mobil): bosilsa oynaga tayyor holda tushadi. */
+const IDEAS: Record<GoalHorizon, { title: string }[]> = {
+  WEEK: [{ title: "Sayt bosh sahifasini tugatish" }, { title: "Uch marta sport qilish" }, { title: "Kitobdan 100 bet o'qish" }],
+  MONTH: [{ title: "Ilk 10 ta mijozni topish" }, { title: "Ikkita kitob o'qish" }, { title: "Xarajatni 20% kamaytirish" }],
+  QUARTER: [{ title: "Ingliz tilini B2 ga yetkazish" }, { title: "Mahsulotni ishga tushirish" }, { title: "5 kg vazn tashlash" }],
+  YEAR: [{ title: "O'z biznesimni ochish" }, { title: "12 ta kitob o'qish" }, { title: "Yangi kasb o'rganish" }],
 };
 
 const stepProgress = (g: HorizonGoal) => ({ done: g.steps.filter((s) => s.done).length, total: g.steps.length });
@@ -69,7 +80,7 @@ export function MaqsadView() {
     YEAR: periodStartOf("YEAR", today),
   }));
   const [openId, setOpenId] = useState<string | null>(null);
-  const [form, setForm] = useState<{ goal?: HorizonGoal } | null>(null);
+  const [form, setForm] = useState<{ goal?: HorizonGoal; title?: string } | null>(null);
   const [removing, setRemoving] = useState<HorizonGoal | null>(null);
 
   const period = periods[horizon];
@@ -167,7 +178,7 @@ export function MaqsadView() {
           {!ready && list.length === 0 ? (
             <ListLoader label="Maqsadlar yuklanmoqda…" />
           ) : active.length === 0 ? (
-            <EmptyState horizon={horizon} onAdd={() => setForm({})} />
+            <EmptyState horizon={horizon} onAdd={(title) => setForm({ title })} />
           ) : (
             <>
               <div className="mb-2 mt-2 hidden items-baseline justify-between px-1 md:flex">
@@ -200,6 +211,7 @@ export function MaqsadView() {
           key={form.goal?.id ?? "new"}
           horizon={horizon}
           goal={form.goal}
+          title={form.title}
           periodStart={period}
           today={today}
           onCreatedIn={selectHorizon}
@@ -232,7 +244,7 @@ export function MaqsadView() {
 /* Mobil davr tanlovi: faqat nomlar, tanlangani to'liq rangda. */
 function PeriodTiles({ value, onChange }: { value: GoalHorizon; onChange: (h: GoalHorizon) => void }) {
   return (
-    <div role="radiogroup" aria-label="Davr" className="grid grid-cols-4 gap-2">
+    <div role="radiogroup" aria-label="Davr" className="grid grid-cols-4 rounded-full border border-border p-1">
       {HORIZONS.map((h) => {
         const on = h.id === value;
         return (
@@ -243,7 +255,7 @@ function PeriodTiles({ value, onChange }: { value: GoalHorizon; onChange: (h: Go
             aria-checked={on}
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => onChange(h.id)}
-            className={cn("h-10 rounded-[16px] border text-[14.5px] font-semibold transition-colors", on ? "border-accent bg-accent text-accent-ink" : "border-border bg-surface text-muted")}
+            className={cn("h-10 rounded-full text-[14.5px] font-semibold transition-colors", on ? "bg-accent text-accent-ink" : "text-muted")}
           >
             {h.label}
           </button>
@@ -291,15 +303,21 @@ function stepMoved(step: HorizonGoalStep, goal: HorizonGoal, goals: HorizonGoal[
   return movedLabel(goal.horizon, step.scheduledFor, today, hasChild);
 }
 
-function EmptyState({ horizon, onAdd }: { horizon: GoalHorizon; onAdd: () => void }) {
+function EmptyState({ horizon, onAdd }: { horizon: GoalHorizon; onAdd: (title?: string) => void }) {
   const p = PROMPTS[horizon];
   return (
-    <div className="px-6 py-14 text-center">
+    <>
+    <div className="md:hidden">
+      <EmptyHero kicker="Maqsad hali yo'q" title="Bitta aniq maqsad tanlang" action="Maqsad qo'shish" onAction={() => onAdd()} />
+      <IdeaRows label="Masalan" ideas={IDEAS[horizon]} onPick={(x) => onAdd(x.title)} />
+    </div>
+    <div className="hidden px-6 py-14 text-center md:block">
       <p className="text-[18px] font-semibold tracking-[-0.01em]">{p.question}</p>
-      <button type="button" onClick={onAdd} className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-accent px-5 py-2.5 text-[14px] font-semibold text-accent-ink transition-transform active:scale-[0.97]">
+      <button type="button" onClick={() => onAdd()} className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-accent px-5 py-2.5 text-[14px] font-semibold text-accent-ink transition-transform active:scale-[0.97]">
         <Plus className="size-4" strokeWidth={2.6} /> Maqsad yozish
       </button>
     </div>
+    </>
   );
 }
 
@@ -643,6 +661,8 @@ type GoalFormProps = {
   periodStart: string;
   today: string;
   goal?: HorizonGoal;
+  /** Namunadan ochilganda tayyor nom. */
+  title?: string;
   onCreatedIn: (h: GoalHorizon) => void;
   onClose: () => void;
 };
@@ -652,10 +672,12 @@ function GoalForm(props: GoalFormProps) {
   return mobile ? <GoalFormMobile {...props} /> : <GoalFormDesktop {...props} />;
 }
 
-/* Mobil: davr katakchalarda, tanlangan davr nomi ostida. */
-function GoalFormMobile({ horizon, periodStart, today, goal, onCreatedIn, onClose }: GoalFormProps) {
-  const [title, setTitle] = useState(goal?.title ?? "");
+/* Mobil: nom, davr tanlovi, tanlangan davr sanasi va qolgan vaqt. */
+function GoalFormMobile({ horizon, periodStart, today, goal, title: initial, onCreatedIn, onClose }: GoalFormProps) {
+  const [title, setTitle] = useState(goal?.title ?? initial ?? "");
   const [picked, setPicked] = useState(horizon);
+  // Ochiq tabda tanlangan davr, boshqa darajada — joriy davr.
+  const start = picked === horizon ? periodStart : periodStartOf(picked, today);
 
   function save() {
     const t = title.trim();
@@ -663,26 +685,28 @@ function GoalFormMobile({ horizon, periodStart, today, goal, onCreatedIn, onClos
     if (goal) {
       api.rename(goal.id, t);
     } else {
-      // Ochiq tabda tanlangan davr, boshqa darajada — joriy davr.
-      api.create({ horizon: picked, periodStart: picked === horizon ? periodStart : periodStartOf(picked, today), title: t });
+      api.create({ horizon: picked, periodStart: start, title: t });
       onCreatedIn(picked);
     }
     onClose();
   }
 
   return (
-    <MonoSheet open onClose={onClose} label={goal ? "Maqsadni tahrirlash" : "Yangi maqsad"}>
-      <MonoHeader label={goal ? "Tahrirlash" : "Yangi maqsad"} value={title} onChange={setTitle} placeholder={PROMPTS[picked].question} onEnter={save} onClose={onClose} />
+    <AddSheet open onClose={onClose} label={goal ? "Maqsadni tahrirlash" : "Yangi maqsad"}>
+      <AddBody>
+      <AddTitle value={title} onChange={setTitle} placeholder="Maqsad nomi" autoFocus={!initial} onEnter={save} />
       {!goal && (
         <>
           <PeriodTiles value={picked} onChange={setPicked} />
-          <p className="px-2 text-center text-[13px] text-muted">
-            {periodName(picked, picked === horizon ? periodStart : periodStartOf(picked, today), today)} · {periodRange(picked, picked === horizon ? periodStart : periodStartOf(picked, today))}
-          </p>
+          <dl className={cn(ADD_ROWS, "mt-3")}>
+            <div className={addRowCls}><dt className="text-muted">Davr</dt><dd className="font-semibold">{periodRange(picked, start)}</dd></div>
+            <div className={addRowCls}><dt className="text-muted">Qolgan vaqt</dt><dd className="font-semibold">{periodLeft(picked, start, today)}</dd></div>
+          </dl>
         </>
       )}
-      <MonoSave disabled={!title.trim()} onClick={save}>{goal ? "Saqlash" : undefined}</MonoSave>
-    </MonoSheet>
+      </AddBody>
+      <AddButtons disabled={!title.trim()} save={goal ? "Saqlash" : "Maqsadni saqlash"} onSave={save} onClose={onClose} />
+    </AddSheet>
   );
 }
 

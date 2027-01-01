@@ -1,24 +1,30 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { CalendarDays, Clock, Flag, SlidersHorizontal } from "lucide-react";
+import { ChevronRight, X } from "lucide-react";
 import type { Plan, PlanPriority } from "@/lib/types";
 import { occupiedTimeSlots, startOfDay, toDateInputValue } from "@/lib/dates";
-import { MonoHeader, MonoSave, MonoSheet, MonoTile } from "./mono-sheet";
+import { cn } from "@/lib/utils";
+import { ADD_ROWS, AddBody, AddButtons, AddSheet, AddTitle, addRowCls } from "./add-sheet";
 import { DatePickerPopover } from "./date-picker-popover";
 import { TimePickerPopover } from "./time-picker-popover";
 
-/* Mobil: Bugun va Agenda uchun yangi task oynasi. Izoh, kichik vazifalar va
-   eslatma — "Batafsil"da (TaskDetail). */
+/* Mobil: yangi reja oynasi (Bugun, Agenda, Kalendar va nav'dagi "+"). Izoh,
+   kichik vazifalar va eslatma — "Batafsil"da (TaskDetail). */
 
-type CreateInput = { title: string; scope: "DAILY"; scheduledFor: string; time?: string; priority?: PlanPriority };
+type CreateInput = { title: string; scope: "DAILY"; scheduledFor: string; time?: string; duration?: number; priority?: PlanPriority };
+/** Bo'sh ekrandagi namunadan ochilganda tayyor qiymatlar. */
+export type TaskDraft = { title: string; duration?: number };
 
-const PRIORITIES: { id: PlanPriority; label: string }[] = [
-  { id: "HIGH", label: "Muhim" },
-  { id: "MEDIUM", label: "O'rta" },
-  { id: "LOW", label: "Past" },
+const PRIORITIES: { id: PlanPriority; label: string; dot: string }[] = [
+  { id: "HIGH", label: "Muhim", dot: "bg-priority-high" },
+  { id: "MEDIUM", label: "O'rta", dot: "bg-priority-medium" },
+  { id: "LOW", label: "Past", dot: "bg-priority-low" },
 ];
 const MONTHS = ["yan", "fev", "mar", "apr", "may", "iyun", "iyul", "avg", "sen", "okt", "noy", "dek"];
+
+/** Qator bosilganda nom maydoni fokusi va klaviatura saqlanadi. */
+const keepFocus = (e: React.MouseEvent) => e.preventDefault();
 
 function pad(n: number) {
   return String(n).padStart(2, "0");
@@ -35,19 +41,20 @@ function dateLabel(d: Date, today: Date) {
 function Form({
   plans,
   defaultDate,
-  placeholder,
+  initial,
   onClose,
   onCreate,
   onDetail,
 }: {
   plans: Plan[];
   defaultDate: Date;
-  placeholder: string;
+  initial?: TaskDraft;
   onClose: () => void;
   onCreate: (input: CreateInput) => void;
   onDetail: (draft: Plan) => void;
 }) {
-  const [title, setTitle] = useState("");
+  const [title, setTitle] = useState(initial?.title ?? "");
+  const [duration, setDuration] = useState(initial?.duration);
   const [date, setDate] = useState(defaultDate);
   const [time, setTime] = useState("");
   const [priority, setPriority] = useState<PlanPriority | null>(null);
@@ -66,14 +73,9 @@ function Form({
   const isTimePast = isToday && !!time && time < nowHm;
   const canSave = !!title.trim() && !isTimePast && !isDatePast;
 
-  function cyclePriority() {
-    const list = [null, ...PRIORITIES.map((p) => p.id)];
-    setPriority(list[(list.indexOf(priority) + 1) % list.length]);
-  }
-
   function save() {
     if (!canSave) return;
-    onCreate({ title: title.trim(), scope: "DAILY", scheduledFor: iso, time: time || undefined, priority: priority ?? undefined });
+    onCreate({ title: title.trim(), scope: "DAILY", scheduledFor: iso, time: time || undefined, duration, priority: priority ?? undefined });
     onClose();
   }
 
@@ -81,7 +83,7 @@ function Form({
     const t = title.trim();
     if (!t) return;
     onDetail({
-      id: "__draft__", title: t, deferCount: 0, scope: "DAILY", scheduledFor: iso, time: time || undefined,
+      id: "__draft__", title: t, deferCount: 0, scope: "DAILY", scheduledFor: iso, time: time || undefined, duration,
       priority: priority ?? undefined, status: "TODO", createdAt: new Date().toISOString(), order: 0,
     });
     onClose();
@@ -89,14 +91,43 @@ function Form({
 
   return (
     <>
-      <MonoHeader label="Yangi task" value={title} onChange={setTitle} placeholder={placeholder} onEnter={save} onClose={onClose} />
-      <div className="grid grid-cols-2 gap-2">
-        <MonoTile icon={CalendarDays} label="Sana" value={dateLabel(date, today)} filled danger={isDatePast} buttonRef={dateRef} onClick={() => setPicker((p) => (p === "date" ? null : "date"))} />
-        <MonoTile icon={Clock} label="Vaqt" value={time || undefined} filled={!!time} danger={isTimePast} buttonRef={timeRef} onClick={() => setPicker((p) => (p === "time" ? null : "time"))} />
-        <MonoTile icon={Flag} label="Muhimlik" value={PRIORITIES.find((p) => p.id === priority)?.label} filled={!!priority} onClick={cyclePriority} />
-        <MonoTile icon={SlidersHorizontal} label="Batafsil" value="Izoh, eslatma" disabled={!title.trim()} onClick={openDetail} className="[&>span:last-child]:text-[14.5px]" />
+      <AddBody>
+      <AddTitle value={title} onChange={setTitle} placeholder="Reja nomi" autoFocus={!initial} onEnter={save} />
+      <div className={ADD_ROWS}>
+        <button ref={dateRef} type="button" onMouseDown={keepFocus} onClick={() => setPicker("date")} className={addRowCls}>
+          <span className="text-muted">Kun</span>
+          <span className={cn("font-semibold", isDatePast && "text-danger")}>{dateLabel(date, today)}{isDatePast && ", o'tgan kun"}</span>
+        </button>
+        <button ref={timeRef} type="button" onMouseDown={keepFocus} onClick={() => setPicker("time")} className={addRowCls}>
+          <span className="text-muted">Vaqt</span>
+          <span className={cn("tabular-nums", !time ? "text-faint" : isTimePast ? "font-semibold text-danger" : "font-semibold")}>{time ? `${time}${isTimePast ? ", o'tib ketgan" : ""}` : "Tanlanmagan"}</span>
+        </button>
+        {duration !== undefined && (
+          <div className={addRowCls}>
+            <span className="text-muted">Davomiyligi</span>
+            <span className="flex items-center font-semibold">
+              {duration} daqiqa
+              <button type="button" aria-label="Davomiylikni olib tashlash" onMouseDown={keepFocus} onClick={() => setDuration(undefined)} className="-mr-3 grid size-11 place-items-center text-faint"><X className="size-4" /></button>
+            </span>
+          </div>
+        )}
+        <div role="group" aria-label="Muhimlik" className="grid grid-cols-3 gap-1.5 py-3">
+          {PRIORITIES.map((p) => {
+            const on = p.id === priority;
+            return (
+              <button key={p.id} type="button" aria-pressed={on} onMouseDown={keepFocus} onClick={() => setPriority(on ? null : p.id)} className={cn("flex h-11 items-center justify-center gap-2 rounded-full border text-[14.5px] font-semibold transition-colors", on ? "border-foreground text-foreground" : "border-border text-muted")}>
+                <span aria-hidden className={cn("size-2 rounded-full", p.dot)} />{p.label}
+              </button>
+            );
+          })}
+        </div>
+        <button type="button" disabled={!title.trim()} onClick={openDetail} className={cn(addRowCls, "disabled:opacity-45")}>
+          <span className="text-muted">Batafsil</span>
+          <span className="flex items-center gap-1 text-[14.5px] text-muted">Izoh, eslatma <ChevronRight className="size-4" /></span>
+        </button>
       </div>
-      <MonoSave disabled={!canSave} onClick={save} />
+      </AddBody>
+      <AddButtons disabled={!canSave} save="Saqlash" onSave={save} onClose={onClose} />
       <DatePickerPopover
         open={picker === "date"}
         triggerRef={dateRef}
@@ -129,13 +160,13 @@ export function TaskAddSheet({
   onClose: () => void;
   plans: Plan[];
   defaultDate: Date;
-  placeholder: string;
+  initial?: TaskDraft;
   onCreate: (input: CreateInput) => void;
   onDetail: (draft: Plan) => void;
 }) {
   return (
-    <MonoSheet open={open} onClose={onClose} label="Yangi task">
+    <AddSheet open={open} onClose={onClose} label="Yangi reja">
       <Form {...form} onClose={onClose} />
-    </MonoSheet>
+    </AddSheet>
   );
 }

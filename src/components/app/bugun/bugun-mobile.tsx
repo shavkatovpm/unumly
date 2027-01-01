@@ -7,8 +7,8 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import {
-  AlertCircle, Ban, CalendarPlus, Check, ChevronRight, Coffee, HandCoins, Inbox,
-  Moon, Plus, Sun, Sunrise, Sunset, Wallet, X, type LucideIcon,
+  AlertCircle, Ban, CalendarPlus, Check, ChevronRight, Coffee, HandCoins,
+  Moon, Sun, Sunrise, Sunset, Wallet, X, type LucideIcon,
 } from "lucide-react";
 import type { Plan } from "@/lib/types";
 import type { DebtReminder } from "@/lib/debt-reminders";
@@ -21,6 +21,8 @@ import { cn } from "@/lib/utils";
 import { TodayPanel } from "./today-panel";
 import { MonoSheet } from "../widgets/mono-sheet";
 import { ListLoader } from "../widgets/list-loader";
+import { EmptyHero, IdeaRows } from "../widgets/empty-hero";
+import type { TaskDraft } from "../widgets/task-add-sheet";
 import {
   DoneList, Glide, MobileHeader, MoveCard, PRIORITY_COLOR, PriorityDot, ROW_MOTION, Ring, TaskBadges, Tick, byCompletedDesc, groupCls,
   hasBadges, usePendingDone,
@@ -30,6 +32,13 @@ export type BucketKey = "overdue" | "midnight" | "morning" | "noon" | "evening" 
 const ICONS: Record<BucketKey, LucideIcon> = {
   overdue: AlertCircle, midnight: Moon, morning: Sunrise, noon: Sun, evening: Sunset, anytime: Coffee,
 };
+
+/** Bo'sh kunda taklif qilinadigan rejalar. */
+const IDEAS = [
+  { title: "Sport qilish", duration: 30 },
+  { title: "Kitob o'qish", duration: 20 },
+  { title: "Ertangi kunni rejalash", duration: 10 },
+].map((x) => ({ ...x, note: `${x.duration} daqiqa` }));
 
 type RejaMap = Map<string, { label: string; color: string }>;
 
@@ -50,7 +59,7 @@ export function BugunMobile({
   rejaCatMap: RejaMap;
   onToggle: (id: string) => void;
   onOpen: (id: string) => void;
-  onAdd: () => void;
+  onAdd: (draft?: TaskDraft) => void;
   onMoveUntimed: (draggedId: string, beforeId: string | null) => void;
   onDefer: (id: string) => void;
   onCancel: (id: string) => void;
@@ -103,13 +112,9 @@ export function BugunMobile({
         {total === 0 && !hydrated ? (
           <ListLoader />
         ) : total === 0 ? (
-          <div className="px-6 py-12 text-center">
-            <span className="mx-auto grid size-14 place-items-center rounded-full bg-subtle text-faint"><Inbox className="size-6" /></span>
-            <p className="mt-3 text-[17px] font-semibold">Ro&apos;yxat bo&apos;sh</p>
-            <p className="mx-auto mt-1 max-w-[260px] text-[14px] leading-relaxed text-muted">Pastdagi + tugmasi orqali birinchi rejangizni qo&apos;shing. Vaqt bersangiz, kun bo&apos;laklariga o&apos;zi joylashadi.</p>
-            <button type="button" onClick={onAdd} className="mx-auto mt-5 flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-[14.5px] font-semibold text-accent-ink">
-              <Plus className="size-4" strokeWidth={2.6} /> Reja qo&apos;shish
-            </button>
+          <div className="mt-3">
+            <EmptyHero kicker="Reja hali yo'q" title="Kunni bitta ishdan boshlang" action="Reja qo'shish" onAction={() => onAdd()} />
+            <IdeaRows label="Yoki tayyorini tanlang" ideas={IDEAS} onPick={({ title, duration }) => onAdd({ title, duration })} />
           </div>
         ) : active === 0 ? (
           <div className="mt-4 rounded-[24px] border border-dashed border-border px-6 py-8 text-center">

@@ -37,7 +37,7 @@ import { TaskRow } from "./widgets/task-row";
 import { TaskAnalytics } from "./widgets/task-analytics";
 import { TimePickerPopover } from "./widgets/time-picker-popover";
 import { TaskDetail } from "./widgets/task-detail";
-import { TaskAddSheet } from "./widgets/task-add-sheet";
+import { TaskAddSheet, type TaskDraft } from "./widgets/task-add-sheet";
 import { useConfirmRemove } from "./widgets/confirm-dialog";
 import { ListLoader } from "./widgets/list-loader";
 import { BugunMobile } from "./bugun/bugun-mobile";
@@ -182,8 +182,14 @@ export function BugunView() {
   const [justCreatedId, setJustCreatedId] = useState<string | null>(null);
   const [detailId, setDetailId] = useState<string | null>(null);
   const [mobileSheet, setMobileSheet] = useState(false);
+  // Bo'sh ekrandagi namuna bosilgan bo'lsa — oyna shu bilan ochiladi.
+  const [taskDraft, setTaskDraft] = useState<TaskDraft | undefined>();
+  function openMobileAdd(draft?: TaskDraft) {
+    setTaskDraft(draft);
+    setMobileSheet(true);
+  }
   // Glass nav'dagi "+" shu sahifaning qo'shish oynasini ochadi (FAB yashiriladi).
-  useMobileAdd(() => setMobileSheet(true));
+  useMobileAdd(() => openMobileAdd());
   const [draftPlan, setDraftPlan] = useState<Plan | null>(null);
   const detailPlan = detailId ? plans.find((p) => p.id === detailId) ?? null : null;
   const inputRef = useRef<HTMLInputElement>(null);
@@ -285,7 +291,7 @@ export function BugunView() {
         rejaCatMap={rejaCatMap}
         onToggle={toggleStatus}
         onOpen={setDetailId}
-        onAdd={() => setMobileSheet(true)}
+        onAdd={openMobileAdd}
         onMoveUntimed={moveUntimed}
         onDefer={deferToToday}
         onCancel={(id) => setCancelled(id, true)}
@@ -642,10 +648,10 @@ export function BugunView() {
 
       <TaskAddSheet
         open={mobileSheet}
+        initial={taskDraft}
         onClose={() => setMobileSheet(false)}
         plans={plans}
         defaultDate={startOfDay()}
-        placeholder="Bugun nima qilmoqchisiz?"
         onCreate={(input) => markCreated(create(input))}
         onDetail={setDraftPlan}
       />

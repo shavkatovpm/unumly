@@ -51,6 +51,14 @@ export function shiftPeriod(h: GoalHorizon, start: string, delta: number): strin
   return toIso(d);
 }
 
+/** Davr oxirigacha qolgan vaqt, bugunni ham qo'shib: "3 kun". */
+export function periodLeft(h: GoalHorizon, start: string, today: string): string {
+  const days = (a: string, b: string) => Math.round((fromIso(b).getTime() - fromIso(a).getTime()) / 86_400_000);
+  if (start > today) return `${days(today, start)} kundan keyin boshlanadi`;
+  const left = days(today, shiftPeriod(h, start, 1));
+  return left > 0 ? `${left} kun` : "Davr tugagan";
+}
+
 /** Bir pog'ona past daraja; haftalikdan keyin — kunlik task (null). */
 export function lowerHorizon(h: GoalHorizon): GoalHorizon | null {
   return h === "YEAR" ? "QUARTER" : h === "QUARTER" ? "MONTH" : h === "MONTH" ? "WEEK" : null;

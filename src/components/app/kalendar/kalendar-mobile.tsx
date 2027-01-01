@@ -191,7 +191,6 @@ export function KalendarMobile({ plans, onCreate, onUpdate, onToggle, onRemove, 
         onClose={() => setAdding(false)}
         plans={plans}
         defaultDate={selected < today ? today : selected}
-        placeholder="Yangi reja..."
         onCreate={(input) => { onCreate(input); }}
         onDetail={setDraft}
       />

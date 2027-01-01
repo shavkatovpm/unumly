@@ -30,7 +30,6 @@ export function MobileNewTask() {
         onClose={() => setOpen(false)}
         plans={plans}
         defaultDate={startOfDay()}
-        placeholder="Bugun nima qilmoqchisiz?"
         onCreate={(input) => { create(input); }}
         onDetail={setDraft}
       />
