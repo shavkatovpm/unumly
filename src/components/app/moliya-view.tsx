@@ -46,6 +46,7 @@ import { QarzPanel } from "./qarz-view";
 import { MoliyaQuickAdd, MoliyaTypeCapsule } from "./moliya-quick-add";
 import { useIsMobile } from "./widgets/mono-sheet";
 import { MoliyaMobile } from "./moliya/moliya-mobile";
+import { MonthRingsWide } from "./moliya/rings";
 
 const INCOME_COLOR = "oklch(0.62 0.13 158)"; // yashil
 const EXPENSE_COLOR = "oklch(0.62 0.17 22)"; // qizil
@@ -333,6 +334,8 @@ function MoliyaDesktop() {
               {tab === "umumiy" ? (
                 <OverviewTab
                   summary={summary}
+                  transactions={transactions}
+                  month={month}
                   catMap={catMap}
                   realBalance={realBalance}
                   debtNet={debtNet}
@@ -457,6 +460,8 @@ function TabButton({
 
 function OverviewTab({
   summary,
+  transactions,
+  month,
   catMap,
   realBalance,
   debtNet,
@@ -464,6 +469,8 @@ function OverviewTab({
   onOpenCategory,
 }: {
   summary: ReturnType<typeof summarize>;
+  transactions: Transaction[];
+  month: string;
   catMap: Map<string, FinanceCategory>;
   /** Barcha vaqtdagi kirim-chiqim, hali qaytmagan qarzlarga va yig'imga ajratilgan summaga moslashtirilgan. */
   realBalance: number;
@@ -473,15 +480,6 @@ function OverviewTab({
   savingsTotal: number;
   onOpenCategory: (type: TransactionType) => void;
 }) {
-  const incomeSlices = useMemo(
-    () => summary.byCategory.filter((b) => b.type === "INCOME"),
-    [summary]
-  );
-  const expenseSlices = useMemo(
-    () => summary.byCategory.filter((b) => b.type === "EXPENSE"),
-    [summary]
-  );
-
   return (
     <div className="space-y-4">
       {/* Balans kartasi — joriy (oyga bog'liq emas), hali qaytmagan qarzlarga moslashtirilgan */}
@@ -512,87 +510,8 @@ function OverviewTab({
         </div>
       </div>
 
-      {/* Kirim / chiqim taqsimoti — mobilda ustma-ust, desktopda yonma-yon (chapda kirim, o'ngda chiqim) */}
-      <div className="grid gap-4 md:grid-cols-2">
-        <DistributionCard
-          title="Kirim taqsimoti"
-          slices={incomeSlices}
-          total={summary.income}
-          catMap={catMap}
-          emptyText="Bu oyda kirim yo'q"
-          onClick={() => onOpenCategory("INCOME")}
-        />
-
-        <DistributionCard
-          title="Chiqim taqsimoti"
-          slices={expenseSlices}
-          total={summary.expense}
-          catMap={catMap}
-          emptyText="Bu oyda chiqim yo'q"
-          onClick={() => onOpenCategory("EXPENSE")}
-        />
-      </div>
-    </div>
-  );
-}
-
-function DistributionCard({
-  title,
-  slices,
-  total,
-  catMap,
-  emptyText,
-  onClick,
-}: {
-  title: string;
-  slices: Array<{ categoryId: string | null; type: TransactionType; total: number }>;
-  total: number;
-  catMap: Map<string, FinanceCategory>;
-  emptyText: string;
-  onClick?: () => void;
-}) {
-  return (
-    <div
-      onClick={onClick}
-      className={cn(
-        "rounded-xl border border-border bg-surface p-4",
-        onClick && "cursor-pointer transition-colors hover:border-border-strong"
-      )}
-    >
-      <div className="mb-3 flex items-center justify-between">
-        <p className="text-[13px] font-medium">{title}</p>
-        {onClick && <ChevronRight className="size-4 text-faint" />}
-      </div>
-      {total === 0 ? (
-        <p className="py-6 text-center text-[13px] text-faint">{emptyText}</p>
-      ) : (
-        <div className="flex flex-col items-center gap-4">
-          <Donut
-            slices={slices.map((s) => ({
-              value: s.total,
-              color: colorWithAlpha(catColor(s.categoryId ? catMap.get(s.categoryId) : undefined), 1),
-            }))}
-            total={total}
-          />
-          <ul className="w-full min-w-0 space-y-2">
-            {slices.map((s) => {
-              const c = s.categoryId ? catMap.get(s.categoryId) : undefined;
-              const pct = Math.round((s.total / total) * 100);
-              return (
-                <li key={`${s.type}:${s.categoryId ?? "none"}`} className="flex items-center gap-2 text-[13px]">
-                  <span
-                    className="size-2.5 shrink-0 rounded-full"
-                    style={{ background: colorWithAlpha(catColor(c), 1) }}
-                  />
-                  <span className="min-w-0 flex-1 truncate text-muted">{c?.label ?? "Kategoriyasiz"}</span>
-                  <span className="shrink-0 tabular-nums text-faint">{pct}%</span>
-                  <span className="shrink-0 tabular-nums font-medium">{formatSom(s.total)}</span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
+      {/* Kirim va chiqim halqalari, har birining kategoriyalari ostida */}
+      <MonthRingsWide transactions={transactions} catMap={catMap} month={month} onOpenCategory={onOpenCategory} />
     </div>
   );
 }
@@ -617,46 +536,6 @@ function Stat({
       <p className="mt-0.5 text-[15px] font-semibold tabular-nums" style={{ color }}>
         {formatSom(value)}
       </p>
-    </div>
-  );
-}
-
-function Donut({
-  slices,
-  total,
-}: {
-  slices: Array<{ value: number; color: string }>;
-  total: number;
-}) {
-  const R = 42;
-  const C = 2 * Math.PI * R;
-  let offset = 0;
-  return (
-    <div className="relative grid size-[120px] shrink-0 place-items-center">
-      <svg viewBox="0 0 100 100" className="size-[120px] -rotate-90">
-        <circle cx="50" cy="50" r={R} fill="none" stroke="var(--border)" strokeWidth="12" />
-        {slices.map((s, i) => {
-          const len = total > 0 ? (s.value / total) * C : 0;
-          const el = (
-            <circle
-              key={i}
-              cx="50"
-              cy="50"
-              r={R}
-              fill="none"
-              stroke={s.color}
-              strokeWidth="12"
-              strokeDasharray={`${len} ${C - len}`}
-              strokeDashoffset={-offset}
-            />
-          );
-          offset += len;
-          return el;
-        })}
-      </svg>
-      <div className="absolute text-center">
-        <p className="text-[15px] font-semibold tabular-nums leading-none">{formatSom(total)}</p>
-      </div>
     </div>
   );
 }

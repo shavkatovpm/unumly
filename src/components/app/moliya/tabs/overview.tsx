@@ -1,93 +1,38 @@
 "use client";
 
-/* Umumiy: Kirim | Chiqim donutlari yonma-yon (bosilgani ostida izohi),
+/* Umumiy: Kirim va Chiqim halqalari (MonthRings),
    Yig'im va Qarz kartalari, byudjet limitlari va so'nggi yozuvlar. */
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { ChevronRight, HandCoins, Vault } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { TransactionType } from "@/lib/types";
-import { formatMoney, formatMonthLabel, monthKey } from "@/lib/money";
+import { formatMoney } from "@/lib/money";
 import { useMoliya } from "../context";
-import { Donut, DonutCenter, Legend, type Slice } from "../donut";
+import { MonthRings } from "../rings";
 import { TxnRow } from "../txn-sheet";
-import { BudgetBar, List, SectionLabel, catSolid, short } from "../shared";
+import { BudgetBar, List, SectionLabel, short } from "../shared";
 
 export function OverviewTab() {
-  const { fin, catMap, month, setCatType, selectTab, openTxn } = useMoliya();
-  const [open, setOpen] = useState<TransactionType>("EXPENSE");
-  const [active, setActive] = useState<string | null>(null);
+  const { fin, month, selectTab, openTxn } = useMoliya();
 
   const monthTxns = useMemo(() => fin.transactions.filter((t) => t.date.startsWith(month)), [fin.transactions, month]);
   const totals = useMemo(() => {
     const byCat = new Map<string, { type: TransactionType; categoryId: string | null; total: number }>();
-    let income = 0;
-    let expense = 0;
     for (const t of monthTxns) {
-      if (t.type === "INCOME") income += t.amount; else expense += t.amount;
       const key = `${t.type}:${t.categoryId ?? "none"}`;
       const e = byCat.get(key) ?? { type: t.type, categoryId: t.categoryId, total: 0 };
       e.total += t.amount;
       byCat.set(key, e);
     }
-    return { income, expense, rows: [...byCat.values()].sort((a, b) => b.total - a.total) };
+    return [...byCat.values()];
   }, [monthTxns]);
-
-  const slicesOf = (type: TransactionType): Slice[] =>
-    totals.rows
-      .filter((r) => r.type === type)
-      .map((r) => {
-        const c = r.categoryId ? catMap.get(r.categoryId) : undefined;
-        return { id: r.categoryId ?? "none", label: c?.label ?? "Kategoriyasiz", value: r.total, color: c ? catSolid(c.color) : "var(--faint)" };
-      });
-  const inc = slicesOf("INCOME");
-  const exp = slicesOf("EXPENSE");
-  const list = open === "EXPENSE" ? exp : inc;
-  const isCurrent = month === monthKey();
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-2">
-        {([["INCOME", inc, "Kirim", totals.income], ["EXPENSE", exp, "Chiqim", totals.expense]] as const).map(([k, sl, label, total]) => {
-          const on = open === k;
-          return (
-            <div
-              key={k}
-              role="button"
-              tabIndex={0}
-              aria-pressed={on}
-              onClick={() => { setOpen(k); setActive(null); }}
-              onKeyDown={(e) => { if (e.key === "Enter") { setOpen(k); setActive(null); } }}
-              className={cn("flex cursor-pointer flex-col items-center rounded-[22px] border bg-surface p-3 transition-colors", on ? "border-foreground/40" : "border-border")}
-            >
-              <Donut
-                slices={[...sl]}
-                active={on ? active : null}
-                onPick={on ? setActive : undefined}
-                center={on ? <DonutCenter slices={[...sl]} active={active} label={label} total={total} /> : <><span className="block text-[11.5px] font-medium text-muted">{label}</span><span className="block text-[15px] font-bold tabular-nums">{short(total)}</span></>}
-              />
-              <span className={cn("mt-2 text-[12px] font-semibold", on ? "text-foreground" : "text-faint")}>{on ? "Ochiq" : "Ko'rish"}</span>
-            </div>
-          );
-        })}
-      </div>
-
-      <div className="mt-2 rounded-[22px] border border-border bg-surface p-3">
-        <div className="flex items-center justify-between px-1.5 pb-1">
-          <p className="text-[13px] font-semibold text-muted">{open === "EXPENSE" ? "Chiqim" : "Kirim"} bo&apos;yicha{isCurrent ? "" : ` · ${formatMonthLabel(month)}`}</p>
-          <button type="button" onClick={() => { setCatType(open); selectTab("kategoriya"); }} className="-mr-1 flex h-8 items-center gap-0.5 rounded-full px-2 text-[12.5px] font-semibold text-muted active:bg-hover">
-            Barchasi <ChevronRight className="size-3.5" />
-          </button>
-        </div>
-        {list.length === 0 ? (
-          <p className="py-5 text-center text-[13.5px] text-faint">{open === "EXPENSE" ? "Bu oyda chiqim yo'q" : "Bu oyda kirim yo'q"}</p>
-        ) : (
-          <Legend slices={list} active={active} onPick={setActive} />
-        )}
-      </div>
-
+      <MonthRings />
       <SideCards />
-      <Budgets totals={totals.rows} />
+      <Budgets totals={totals} />
 
       <SectionLabel aside={monthTxns.length > 0 ? <button type="button" onClick={() => selectTab("tarix")} className="-my-1 flex h-8 items-center gap-0.5 px-1 font-semibold text-muted">Barchasi <ChevronRight className="size-3.5" /></button> : undefined}>Tarix</SectionLabel>
       {monthTxns.length === 0 ? (
