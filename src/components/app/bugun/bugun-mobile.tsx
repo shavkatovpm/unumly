@@ -21,8 +21,7 @@ import { cn } from "@/lib/utils";
 import { TodayPanel } from "./today-panel";
 import { MonoSheet } from "../widgets/mono-sheet";
 import { ListLoader } from "../widgets/list-loader";
-import { EmptyHero, IdeaRows } from "../widgets/empty-hero";
-import type { TaskDraft } from "../widgets/task-add-sheet";
+import { EmptyHero } from "../widgets/empty-hero";
 import {
   DoneList, Glide, MobileHeader, MoveCard, PRIORITY_COLOR, PriorityDot, ROW_MOTION, Ring, TaskBadges, Tick, byCompletedDesc, groupCls,
   hasBadges, usePendingDone,
@@ -32,13 +31,6 @@ export type BucketKey = "overdue" | "midnight" | "morning" | "noon" | "evening" 
 const ICONS: Record<BucketKey, LucideIcon> = {
   overdue: AlertCircle, midnight: Moon, morning: Sunrise, noon: Sun, evening: Sunset, anytime: Coffee,
 };
-
-/** Bo'sh kunda taklif qilinadigan rejalar. */
-const IDEAS = [
-  { title: "Sport qilish", duration: 30 },
-  { title: "Kitob o'qish", duration: 20 },
-  { title: "Ertangi kunni rejalash", duration: 10 },
-].map((x) => ({ ...x, note: `${x.duration} daqiqa` }));
 
 type RejaMap = Map<string, { label: string; color: string }>;
 
@@ -59,7 +51,7 @@ export function BugunMobile({
   rejaCatMap: RejaMap;
   onToggle: (id: string) => void;
   onOpen: (id: string) => void;
-  onAdd: (draft?: TaskDraft) => void;
+  onAdd: () => void;
   onMoveUntimed: (draggedId: string, beforeId: string | null) => void;
   onDefer: (id: string) => void;
   onCancel: (id: string) => void;
@@ -113,8 +105,7 @@ export function BugunMobile({
           <ListLoader />
         ) : total === 0 ? (
           <div className="mt-3">
-            <EmptyHero kicker="Reja hali yo'q" title="Kunni bitta ishdan boshlang" action="Reja qo'shish" onAction={() => onAdd()} />
-            <IdeaRows label="Yoki tayyorini tanlang" ideas={IDEAS} onPick={({ title, duration }) => onAdd({ title, duration })} />
+            <EmptyHero kicker="Reja hali yo'q" title="Kunni bitta ishdan boshlang" action="Reja qo'shish" onAction={onAdd} />
           </div>
         ) : active === 0 ? (
           <div className="mt-4 rounded-[24px] border border-dashed border-border px-6 py-8 text-center">

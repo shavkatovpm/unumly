@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ChevronRight, X } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import type { Plan, PlanPriority } from "@/lib/types";
 import { occupiedTimeSlots, startOfDay, toDateInputValue } from "@/lib/dates";
 import { cn } from "@/lib/utils";
@@ -12,9 +12,7 @@ import { TimePickerPopover } from "./time-picker-popover";
 /* Mobil: yangi reja oynasi (Bugun, Agenda, Kalendar va nav'dagi "+"). Izoh,
    kichik vazifalar va eslatma — "Batafsil"da (TaskDetail). */
 
-type CreateInput = { title: string; scope: "DAILY"; scheduledFor: string; time?: string; duration?: number; priority?: PlanPriority };
-/** Bo'sh ekrandagi namunadan ochilganda tayyor qiymatlar. */
-export type TaskDraft = { title: string; duration?: number };
+type CreateInput = { title: string; scope: "DAILY"; scheduledFor: string; time?: string; priority?: PlanPriority };
 
 const PRIORITIES: { id: PlanPriority; label: string; dot: string }[] = [
   { id: "HIGH", label: "Muhim", dot: "bg-priority-high" },
@@ -41,20 +39,17 @@ function dateLabel(d: Date, today: Date) {
 function Form({
   plans,
   defaultDate,
-  initial,
   onClose,
   onCreate,
   onDetail,
 }: {
   plans: Plan[];
   defaultDate: Date;
-  initial?: TaskDraft;
   onClose: () => void;
   onCreate: (input: CreateInput) => void;
   onDetail: (draft: Plan) => void;
 }) {
-  const [title, setTitle] = useState(initial?.title ?? "");
-  const [duration, setDuration] = useState(initial?.duration);
+  const [title, setTitle] = useState("");
   const [date, setDate] = useState(defaultDate);
   const [time, setTime] = useState("");
   const [priority, setPriority] = useState<PlanPriority | null>(null);
@@ -75,7 +70,7 @@ function Form({
 
   function save() {
     if (!canSave) return;
-    onCreate({ title: title.trim(), scope: "DAILY", scheduledFor: iso, time: time || undefined, duration, priority: priority ?? undefined });
+    onCreate({ title: title.trim(), scope: "DAILY", scheduledFor: iso, time: time || undefined, priority: priority ?? undefined });
     onClose();
   }
 
@@ -83,7 +78,7 @@ function Form({
     const t = title.trim();
     if (!t) return;
     onDetail({
-      id: "__draft__", title: t, deferCount: 0, scope: "DAILY", scheduledFor: iso, time: time || undefined, duration,
+      id: "__draft__", title: t, deferCount: 0, scope: "DAILY", scheduledFor: iso, time: time || undefined,
       priority: priority ?? undefined, status: "TODO", createdAt: new Date().toISOString(), order: 0,
     });
     onClose();
@@ -92,7 +87,7 @@ function Form({
   return (
     <>
       <AddBody>
-      <AddTitle value={title} onChange={setTitle} placeholder="Reja nomi" autoFocus={!initial} onEnter={save} />
+      <AddTitle value={title} onChange={setTitle} placeholder="Reja nomi" autoFocus onEnter={save} />
       <div className={ADD_ROWS}>
         <button ref={dateRef} type="button" onMouseDown={keepFocus} onClick={() => setPicker("date")} className={addRowCls}>
           <span className="text-muted">Kun</span>
@@ -102,15 +97,6 @@ function Form({
           <span className="text-muted">Vaqt</span>
           <span className={cn("tabular-nums", !time ? "text-faint" : isTimePast ? "font-semibold text-danger" : "font-semibold")}>{time ? `${time}${isTimePast ? ", o'tib ketgan" : ""}` : "Tanlanmagan"}</span>
         </button>
-        {duration !== undefined && (
-          <div className={addRowCls}>
-            <span className="text-muted">Davomiyligi</span>
-            <span className="flex items-center font-semibold">
-              {duration} daqiqa
-              <button type="button" aria-label="Davomiylikni olib tashlash" onMouseDown={keepFocus} onClick={() => setDuration(undefined)} className="-mr-3 grid size-11 place-items-center text-faint"><X className="size-4" /></button>
-            </span>
-          </div>
-        )}
         <div role="group" aria-label="Muhimlik" className="grid grid-cols-3 gap-1.5 py-3">
           {PRIORITIES.map((p) => {
             const on = p.id === priority;
@@ -160,7 +146,6 @@ export function TaskAddSheet({
   onClose: () => void;
   plans: Plan[];
   defaultDate: Date;
-  initial?: TaskDraft;
   onCreate: (input: CreateInput) => void;
   onDetail: (draft: Plan) => void;
 }) {

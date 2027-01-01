@@ -31,7 +31,7 @@ import { Dialog } from "./widgets/dialog";
 import { MonoActions, MonoBlock, MonoExpand, MonoSave, MonoSheet, useIsMobile } from "./widgets/mono-sheet";
 import { ConfirmDialog } from "./widgets/confirm-dialog";
 import { ListLoader } from "./widgets/list-loader";
-import { EmptyHero, IdeaRows } from "./widgets/empty-hero";
+import { EmptyHero } from "./widgets/empty-hero";
 import { ADD_ROWS, AddBody, AddButtons, AddSheet, AddTitle, addRowCls } from "./widgets/add-sheet";
 import { DoneMark } from "./widgets/done-mark";
 
@@ -53,14 +53,6 @@ const PROMPTS: Record<GoalHorizon, { question: string; placeholder: string }> = 
   YEAR: { question: "Bu yil qanday bo'lsin?", placeholder: "Masalan: Oyiga 50 mln daromad" },
 };
 
-/** Bo'sh ekrandagi misollar (mobil): bosilsa oynaga tayyor holda tushadi. */
-const IDEAS: Record<GoalHorizon, { title: string }[]> = {
-  WEEK: [{ title: "Sayt bosh sahifasini tugatish" }, { title: "Uch marta sport qilish" }, { title: "Kitobdan 100 bet o'qish" }],
-  MONTH: [{ title: "Ilk 10 ta mijozni topish" }, { title: "Ikkita kitob o'qish" }, { title: "Xarajatni 20% kamaytirish" }],
-  QUARTER: [{ title: "Ingliz tilini B2 ga yetkazish" }, { title: "Mahsulotni ishga tushirish" }, { title: "5 kg vazn tashlash" }],
-  YEAR: [{ title: "O'z biznesimni ochish" }, { title: "12 ta kitob o'qish" }, { title: "Yangi kasb o'rganish" }],
-};
-
 const stepProgress = (g: HorizonGoal) => ({ done: g.steps.filter((s) => s.done).length, total: g.steps.length });
 
 export function MaqsadView() {
@@ -80,7 +72,7 @@ export function MaqsadView() {
     YEAR: periodStartOf("YEAR", today),
   }));
   const [openId, setOpenId] = useState<string | null>(null);
-  const [form, setForm] = useState<{ goal?: HorizonGoal; title?: string } | null>(null);
+  const [form, setForm] = useState<{ goal?: HorizonGoal } | null>(null);
   const [removing, setRemoving] = useState<HorizonGoal | null>(null);
 
   const period = periods[horizon];
@@ -178,7 +170,7 @@ export function MaqsadView() {
           {!ready && list.length === 0 ? (
             <ListLoader label="Maqsadlar yuklanmoqda…" />
           ) : active.length === 0 ? (
-            <EmptyState horizon={horizon} onAdd={(title) => setForm({ title })} />
+            <EmptyState horizon={horizon} onAdd={() => setForm({})} />
           ) : (
             <>
               <div className="mb-2 mt-2 hidden items-baseline justify-between px-1 md:flex">
@@ -211,7 +203,6 @@ export function MaqsadView() {
           key={form.goal?.id ?? "new"}
           horizon={horizon}
           goal={form.goal}
-          title={form.title}
           periodStart={period}
           today={today}
           onCreatedIn={selectHorizon}
@@ -303,17 +294,16 @@ function stepMoved(step: HorizonGoalStep, goal: HorizonGoal, goals: HorizonGoal[
   return movedLabel(goal.horizon, step.scheduledFor, today, hasChild);
 }
 
-function EmptyState({ horizon, onAdd }: { horizon: GoalHorizon; onAdd: (title?: string) => void }) {
+function EmptyState({ horizon, onAdd }: { horizon: GoalHorizon; onAdd: () => void }) {
   const p = PROMPTS[horizon];
   return (
     <>
     <div className="md:hidden">
-      <EmptyHero kicker="Maqsad hali yo'q" title="Bitta aniq maqsad tanlang" action="Maqsad qo'shish" onAction={() => onAdd()} />
-      <IdeaRows label="Masalan" ideas={IDEAS[horizon]} onPick={(x) => onAdd(x.title)} />
+      <EmptyHero kicker="Maqsad hali yo'q" title="Bitta aniq maqsad tanlang" action="Maqsad qo'shish" onAction={onAdd} />
     </div>
     <div className="hidden px-6 py-14 text-center md:block">
       <p className="text-[18px] font-semibold tracking-[-0.01em]">{p.question}</p>
-      <button type="button" onClick={() => onAdd()} className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-accent px-5 py-2.5 text-[14px] font-semibold text-accent-ink transition-transform active:scale-[0.97]">
+      <button type="button" onClick={onAdd} className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-accent px-5 py-2.5 text-[14px] font-semibold text-accent-ink transition-transform active:scale-[0.97]">
         <Plus className="size-4" strokeWidth={2.6} /> Maqsad yozish
       </button>
     </div>
@@ -661,8 +651,6 @@ type GoalFormProps = {
   periodStart: string;
   today: string;
   goal?: HorizonGoal;
-  /** Namunadan ochilganda tayyor nom. */
-  title?: string;
   onCreatedIn: (h: GoalHorizon) => void;
   onClose: () => void;
 };
@@ -673,8 +661,8 @@ function GoalForm(props: GoalFormProps) {
 }
 
 /* Mobil: nom, davr tanlovi, tanlangan davr sanasi va qolgan vaqt. */
-function GoalFormMobile({ horizon, periodStart, today, goal, title: initial, onCreatedIn, onClose }: GoalFormProps) {
-  const [title, setTitle] = useState(goal?.title ?? initial ?? "");
+function GoalFormMobile({ horizon, periodStart, today, goal, onCreatedIn, onClose }: GoalFormProps) {
+  const [title, setTitle] = useState(goal?.title ?? "");
   const [picked, setPicked] = useState(horizon);
   // Ochiq tabda tanlangan davr, boshqa darajada — joriy davr.
   const start = picked === horizon ? periodStart : periodStartOf(picked, today);
@@ -694,7 +682,7 @@ function GoalFormMobile({ horizon, periodStart, today, goal, title: initial, onC
   return (
     <AddSheet open onClose={onClose} label={goal ? "Maqsadni tahrirlash" : "Yangi maqsad"}>
       <AddBody>
-      <AddTitle value={title} onChange={setTitle} placeholder="Maqsad nomi" autoFocus={!initial} onEnter={save} />
+      <AddTitle value={title} onChange={setTitle} placeholder="Maqsad nomi" autoFocus onEnter={save} />
       {!goal && (
         <>
           <PeriodTiles value={picked} onChange={setPicked} />
