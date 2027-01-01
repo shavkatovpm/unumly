@@ -46,11 +46,12 @@ const SWIPE_VARIANTS = {
 };
 
 
-const PROMPTS: Record<GoalHorizon, { question: string; placeholder: string }> = {
-  WEEK: { question: "Bu hafta nimaga erishmoqchisiz?", placeholder: "Masalan: Landing sahifani tugatish" },
-  MONTH: { question: "Bu oy qanday natija bo'lsin?", placeholder: "Masalan: Ilk 10 ta mijozni topish" },
-  QUARTER: { question: "3 oyda nimaga erishasiz?", placeholder: "Masalan: Mahsulotni bozorga chiqarish" },
-  YEAR: { question: "Bu yil qanday bo'lsin?", placeholder: "Masalan: Oyiga 50 mln daromad" },
+/** Davrga mos savol (desktop). */
+const QUESTIONS: Record<GoalHorizon, string> = {
+  WEEK: "Bu hafta nimaga erishmoqchisiz?",
+  MONTH: "Bu oy qanday natija bo'lsin?",
+  QUARTER: "3 oyda nimaga erishasiz?",
+  YEAR: "Bu yil qanday bo'lsin?",
 };
 
 const stepProgress = (g: HorizonGoal) => ({ done: g.steps.filter((s) => s.done).length, total: g.steps.length });
@@ -295,14 +296,13 @@ function stepMoved(step: HorizonGoalStep, goal: HorizonGoal, goals: HorizonGoal[
 }
 
 function EmptyState({ horizon, onAdd }: { horizon: GoalHorizon; onAdd: () => void }) {
-  const p = PROMPTS[horizon];
   return (
     <>
     <div className="md:hidden">
       <EmptyHero kicker="Maqsad hali yo'q" title="Bitta aniq maqsad tanlang" action="Maqsad qo'shish" onAction={onAdd} />
     </div>
     <div className="hidden px-6 py-14 text-center md:block">
-      <p className="text-[18px] font-semibold tracking-[-0.01em]">{p.question}</p>
+      <p className="text-[18px] font-semibold tracking-[-0.01em]">{QUESTIONS[horizon]}</p>
       <button type="button" onClick={onAdd} className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-accent px-5 py-2.5 text-[14px] font-semibold text-accent-ink transition-transform active:scale-[0.97]">
         <Plus className="size-4" strokeWidth={2.6} /> Maqsad yozish
       </button>
@@ -700,7 +700,6 @@ function GoalFormMobile({ horizon, periodStart, today, goal, onCreatedIn, onClos
 
 function GoalFormDesktop({ horizon, periodStart, goal, onClose }: GoalFormProps) {
   const [title, setTitle] = useState(goal?.title ?? "");
-  const prompt = PROMPTS[horizon];
 
   function save() {
     const t = title.trim();
@@ -716,7 +715,7 @@ function GoalFormDesktop({ horizon, periodStart, goal, onClose }: GoalFormProps)
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <p className="text-[12px] font-medium text-muted">{horizonMeta(horizon).adjective} maqsad</p>
-            <p className="text-[17px] font-semibold tracking-[-0.01em]">{goal ? "Tahrirlash" : prompt.question}</p>
+            <p className="text-[17px] font-semibold tracking-[-0.01em]">{goal ? "Tahrirlash" : QUESTIONS[horizon]}</p>
           </div>
           <button type="button" onClick={onClose} aria-label="Yopish" className="grid size-9 shrink-0 place-items-center rounded-full bg-subtle text-foreground">
             <X className="size-4" strokeWidth={2.4} />
@@ -726,7 +725,7 @@ function GoalFormDesktop({ horizon, periodStart, goal, onClose }: GoalFormProps)
           autoFocus
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder={prompt.placeholder}
+          placeholder="Maqsad nomi"
           enterKeyHint="done"
           className="w-full rounded-xl border border-border bg-subtle/40 px-3.5 py-3 text-[16px] outline-none placeholder:text-faint focus:border-foreground/30"
         />
