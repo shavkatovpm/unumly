@@ -60,7 +60,7 @@ try {
   document.documentElement.style.setProperty('--font-sans', fv);
 } catch(e) {}
 try {
-  var fams = ['mono','ocean','graphite','raspberry','honey'];
+  var fams = ['mono','ocean','graphite','raspberry','honey','chiziq'];
   var fam = localStorage.getItem('unumly:theme:family');
   if (fams.indexOf(fam) === -1) fam = 'mono';
   var md = localStorage.getItem('unumly:theme:mode');

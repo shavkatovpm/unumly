@@ -43,6 +43,7 @@ function Panel({ onClose, label, children }: { onClose: () => void; label: strin
       ref={panelRef}
       role="dialog"
       aria-modal="true"
+      data-sheet=""
       aria-label={label}
       initial={{ y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}

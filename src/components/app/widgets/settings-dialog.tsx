@@ -58,6 +58,7 @@ const TABS: { id: TabId; label: string; mobileOnly?: boolean }[] = [
 /* Oila ko'rsatkichi uchun namuna rang (accent, light) — vizual swatch. */
 const THEME_SWATCH: Record<string, string> = {
   mono: "oklch(0.16 0 0)",
+  chiziq: "linear-gradient(135deg, #000 50%, #fff 50%)",
   ocean: "oklch(0.52 0.13 245)",
   graphite: "oklch(0.4 0.03 255)",
   raspberry: "oklch(0.52 0.19 358)",
@@ -673,6 +674,7 @@ const noopSubscribe = () => () => {};
 
 const FAMILY_DESC: Record<string, string> = {
   mono: "Qora-oq, toza",
+  chiziq: "Keskin qora-oq, ingichka chiziq",
   ocean: "Sokin ko'k",
   graphite: "Yumshoq kulrang",
   raspberry: "Yorqin malina",

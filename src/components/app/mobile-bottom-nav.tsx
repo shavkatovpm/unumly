@@ -197,6 +197,7 @@ function GlassTab({
       {e.active && (
         <motion.span
           layoutId={layoutId}
+          data-nav-chip=""
           transition={{ type: "spring", damping: 30, stiffness: 380 }}
           className="absolute inset-0 rounded-[22px] bg-surface/70 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.25)]"
         />
@@ -227,11 +228,11 @@ function GlassTab({
     e.active ? "text-foreground" : "text-muted"
   );
   return e.href ? (
-    <Link href={e.href} onClick={e.onClick} aria-label={e.label} className={cls}>
+    <Link href={e.href} onClick={e.onClick} aria-label={e.label} data-nav-item={e.active ? "on" : "off"} className={cls}>
       {inner}
     </Link>
   ) : (
-    <button type="button" onClick={e.onClick} aria-label={e.label} className={cls}>
+    <button type="button" onClick={e.onClick} aria-label={e.label} data-nav-item={e.active ? "on" : "off"} className={cls}>
       {inner}
     </button>
   );
@@ -250,6 +251,7 @@ function GlassDockNav({ entries, hidden, plusOpen, onPlus }: GlassNavProps) {
   const mid = Math.ceil(entries.length / 2);
   return (
     <nav
+      data-nav=""
       className={cn(
         "fixed inset-x-3 z-30 flex items-center rounded-[28px] p-1.5 md:hidden",
         "transition-[transform,opacity] duration-200 ease-out",
@@ -266,6 +268,7 @@ function GlassDockNav({ entries, hidden, plusOpen, onPlus }: GlassNavProps) {
         <button
           type="button"
           onClick={onPlus}
+          data-plus=""
           aria-label={plusOpen ? "Yopish" : "Qo'shish"}
           className="-mt-9 grid size-14 place-items-center rounded-full bg-foreground text-background shadow-[0_10px_24px_-6px_rgba(0,0,0,0.5)] ring-[5px] ring-white/40 backdrop-blur transition-transform active:scale-95 dark:ring-white/10"
         >
@@ -365,6 +368,7 @@ function BoshqaruvSheet({
             onClose();
           }
         }}
+        data-sheet=""
         className="fixed inset-x-0 bottom-0 z-50 flex max-h-[min(92vh,calc(var(--tg-vh,100dvh)-var(--modal-safe-top)))] flex-col rounded-t-[30px] bg-background shadow-2xl md:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
       >

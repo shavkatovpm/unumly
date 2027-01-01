@@ -5,11 +5,12 @@ import { useCallback, useEffect, useSyncExternalStore } from "react";
 /* Theme = oila (rang palitrasi) × rejim (light/dark). Oilalar globals.css'da
    [data-theme="..."][data-mode="..."] orqali belgilangan. */
 
-export type ThemeFamily = "mono" | "ocean" | "graphite" | "raspberry" | "honey";
+export type ThemeFamily = "mono" | "ocean" | "graphite" | "raspberry" | "honey" | "chiziq";
 export type ThemeMode = "light" | "dark";
 
 export const THEME_FAMILIES: { id: ThemeFamily; name: string }[] = [
   { id: "mono", name: "Mono" },
+  { id: "chiziq", name: "Chiziq" },
   { id: "ocean", name: "Ocean" },
   { id: "graphite", name: "Graphite" },
   { id: "raspberry", name: "Raspberry" },

@@ -131,7 +131,7 @@ export function BugunMobile({
                       // Vaqti kelgan, davomiyligi tugamagan — "Hozir".
                       const activeNow = !!p.time && nowMin !== null && parseTimeToMinutes(p.time) <= nowMin && nowMin <= parseTimeToMinutes(p.time) + (p.duration ?? 0);
                       return (
-                        <MoveCard key={p.id} id={p.id} className={cn(b.danger && "border-danger/40")}>
+                        <MoveCard key={p.id} id={p.id} data-now={activeNow && !b.danger ? "" : undefined} data-late={b.danger ? "" : undefined} className={cn(b.danger && "border-danger/40")}>
                           <TaskRow plan={p} reja={rejaCatMap.get(p.id)} overdue={b.danger} activeNow={activeNow} onToggle={() => onToggle(p.id)} onOpen={() => onOpen(p.id)} />
                         </MoveCard>
                       );
